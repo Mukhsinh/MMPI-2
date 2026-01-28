@@ -13,6 +13,39 @@ import type {
 } from './scoring.service';
 import { logAction, logSensitiveDataAccess } from './audit.service';
 
+interface AppSettings {
+  app_name: string;
+  institution_name: string | null;
+  institution_address: string | null;
+  responsible_doctor: string | null;
+  footer_text: string;
+  logo_url: string | null;
+}
+
+/**
+ * Fetch app settings from database
+ */
+async function getAppSettings(): Promise<AppSettings> {
+  const { data, error } = await supabase
+    .from('app_settings')
+    .select('*')
+    .single();
+
+  if (error || !data) {
+    // Return default settings if not found
+    return {
+      app_name: 'MMPI-2 Klinis',
+      institution_name: 'Portal Asesmen Nasional',
+      institution_address: null,
+      responsible_doctor: null,
+      footer_text: '© 2024 Portal Asesmen Nasional. All rights reserved.',
+      logo_url: null,
+    };
+  }
+
+  return data;
+}
+
 export type ReportType = 'clinical' | 'forensic' | 'employment';
 
 export interface ClinicalReport {
@@ -411,6 +444,9 @@ export async function generatePDFReport(
   reportType: ReportType = 'clinical'
 ): Promise<{ pdfBlob: Blob; error?: string }> {
   try {
+    // Fetch app settings
+    const settings = await getAppSettings();
+    
     const doc = new jsPDF();
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -449,24 +485,46 @@ export async function generatePDFReport(
       checkPageBreak(10);
     };
 
-    // Header dengan gradient effect
+    // Header dengan gradient effect dan logo
     doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.rect(0, 0, pageWidth, 50, 'F');
+    doc.rect(0, 0, pageWidth, 55, 'F');
+    
+    // Add logo if available
+    if (settings.logo_url) {
+      try {
+        const img = new Image();
+        img.src = settings.logo_url;
+        await new Promise((resolve) => {
+          img.onload = resolve;
+          img.onerror = resolve; // Continue even if logo fails to load
+        });
+        doc.addImage(img, 'PNG', 15, 10, 20, 20);
+      } catch (e) {
+        console.error('Failed to load logo:', e);
+      }
+    }
     
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(24);
     doc.setFont('helvetica', 'bold');
-    doc.text('LAPORAN KLINIS MMPI-2', pageWidth / 2, 20, { align: 'center' });
+    doc.text('LAPORAN KLINIS MMPI-2', pageWidth / 2, 18, { align: 'center' });
     
     doc.setFontSize(11);
     doc.setFont('helvetica', 'normal');
-    doc.text(`Laporan ${reportType === 'clinical' ? 'Klinis' : reportType === 'forensic' ? 'Forensik' : 'Kepegawaian'}`, pageWidth / 2, 30, { align: 'center' });
+    doc.text(`Laporan ${reportType === 'clinical' ? 'Klinis' : reportType === 'forensic' ? 'Forensik' : 'Kepegawaian'}`, pageWidth / 2, 27, { align: 'center' });
     
     doc.setFontSize(9);
-    doc.text('Sistem Informasi Psikometri MMPI-2', pageWidth / 2, 38, { align: 'center' });
-    doc.text(`Tanggal Cetak: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, pageWidth / 2, 45, { align: 'center' });
+    doc.text(settings.institution_name || 'Portal Asesmen Nasional', pageWidth / 2, 35, { align: 'center' });
+    
+    if (settings.institution_address) {
+      doc.setFontSize(7);
+      doc.text(settings.institution_address, pageWidth / 2, 41, { align: 'center' });
+    }
+    
+    doc.setFontSize(8);
+    doc.text(`Tanggal Cetak: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, pageWidth / 2, 48, { align: 'center' });
 
-    yPosition = 60;
+    yPosition = 65;
 
     // Informasi Peserta Section
     doc.setFillColor(245, 245, 245);
@@ -670,6 +728,66 @@ export async function generatePDFReport(
       });
     }
 
+    // Signature Section
+    checkPageBreak(80);
+    yPosition += 10;
+    
+    // Fetch app settings for signature
+    const { data: appSettingsData } = await supabase
+      .from('app_settings')
+      .select('*')
+      .single();
+
+    const appSettings = appSettingsData || {
+      institution_name: 'Portal Asesmen Nasional',
+      institution_address: '',
+      responsible_doctor: 'Dokter Penanggung Jawab',
+      footer_text: '© 2026 Portal Asesmen Nasional. All rights reserved.'
+    };
+
+    doc.setFillColor(245, 245, 245);
+    doc.rect(15, yPosition - 5, pageWidth - 30, 10, 'F');
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'bold');
+    doc.text('PENANDATANGANAN', 20, yPosition);
+    yPosition += 15;
+
+    // Signature area
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+    
+    const currentDate = new Date().toLocaleDateString('id-ID', { 
+      day: 'numeric', 
+      month: 'long', 
+      year: 'numeric' 
+    });
+    
+    doc.text(`${appSettings.institution_name || 'Portal Asesmen Nasional'}, ${currentDate}`, pageWidth - 25, yPosition, { align: 'right' });
+    yPosition += 10;
+    
+    doc.setFontSize(9);
+    doc.text('Pemeriksa Spesialis,', pageWidth - 25, yPosition, { align: 'right' });
+    yPosition += 25; // Space for signature
+    
+    // Signature line
+    doc.setDrawColor(0, 0, 0);
+    doc.setLineWidth(0.5);
+    doc.line(pageWidth - 70, yPosition, pageWidth - 25, yPosition);
+    yPosition += 5;
+    
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(10);
+    doc.text(appSettings.responsible_doctor || 'Dokter Penanggung Jawab', pageWidth - 25, yPosition, { align: 'right' });
+    yPosition += 5;
+    
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+    doc.text('Psikolog/Psikiater Klinis', pageWidth - 25, yPosition, { align: 'right' });
+
     // Footer on all pages
     const totalPages = doc.getNumberOfPages();
     for (let i = 1; i <= totalPages; i++) {
@@ -677,22 +795,41 @@ export async function generatePDFReport(
       
       // Footer background
       doc.setFillColor(245, 245, 245);
-      doc.rect(0, pageHeight - 20, pageWidth, 20, 'F');
+      doc.rect(0, pageHeight - 25, pageWidth, 25, 'F');
       
       // Footer line
       doc.setDrawColor(primaryColor[0], primaryColor[1], primaryColor[2]);
       doc.setLineWidth(0.5);
-      doc.line(15, pageHeight - 19, pageWidth - 15, pageHeight - 19);
+      doc.line(15, pageHeight - 24, pageWidth - 15, pageHeight - 24);
       
       // Footer content
       doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
       doc.setFontSize(7);
       doc.setFont('helvetica', 'normal');
-      doc.text('MMPI-2 Sistem Klinis © 2026', 15, pageHeight - 13);
-      doc.text('Dokumen ini bersifat rahasia dan hanya untuk keperluan klinis', 15, pageHeight - 8);
       
+      // Left side - Institution info
+      doc.text(appSettings.institution_name || 'Portal Asesmen Nasional', 15, pageHeight - 18);
+      if (appSettings.institution_address) {
+        doc.setFontSize(6);
+        doc.text(appSettings.institution_address, 15, pageHeight - 13);
+      }
+      if (appSettings.responsible_doctor) {
+        doc.setFontSize(6);
+        doc.text(`Penanggung Jawab: ${appSettings.responsible_doctor}`, 15, pageHeight - 8);
+      }
+      
+      // Center - Footer text
+      doc.setFontSize(6);
+      doc.text(appSettings.footer_text || '© 2026 Portal Asesmen Nasional', pageWidth / 2, pageHeight - 10, { align: 'center' });
+      
+      // Right side - Page number
       doc.setFontSize(7);
-      doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - 15, pageHeight - 10, { align: 'right' });
+      doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - 15, pageHeight - 13, { align: 'right' });
+      
+      // Confidentiality notice
+      doc.setFontSize(6);
+      doc.setTextColor(warningColor[0], warningColor[1], warningColor[2]);
+      doc.text('DOKUMEN RAHASIA - HANYA UNTUK KEPERLUAN KLINIS', pageWidth - 15, pageHeight - 8, { align: 'right' });
     }
 
     const pdfBlob = doc.output('blob');
@@ -1169,30 +1306,126 @@ async function generateLegalReportPDF(
       yPosition += 6;
     });
 
+    // Signature Section
+    doc.addPage();
+    yPosition = 20;
+    
+    // Fetch app settings for signature
+    const { data: appSettingsData } = await supabase
+      .from('app_settings')
+      .select('*')
+      .single();
+
+    const legalSettings = appSettingsData || {
+      institution_name: 'Portal Asesmen Nasional',
+      institution_address: '',
+      responsible_doctor: 'Dokter Penanggung Jawab',
+      footer_text: '© 2026 Portal Asesmen Nasional. All rights reserved.'
+    };
+
+    addText('PENANDATANGANAN DAN SERTIFIKASI', 20, 14, true);
+    yPosition += 5;
+
+    addText(
+      'Dengan ini saya menyatakan bahwa laporan ini telah dibuat sesuai dengan standar profesional dan etika psikologi klinis. Semua informasi dalam laporan ini adalah akurat dan dapat dipertanggungjawabkan secara hukum.',
+      20,
+      10
+    );
+    yPosition += 10;
+
+    // Signature area
+    const currentDate = new Date().toLocaleDateString('id-ID', { 
+      day: 'numeric', 
+      month: 'long', 
+      year: 'numeric' 
+    });
+    
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`${legalSettings.institution_name || 'Portal Asesmen Nasional'}, ${currentDate}`, 150, yPosition, { align: 'right' });
+    yPosition += 10;
+    
+    doc.setFontSize(9);
+    doc.text('Pemeriksa Spesialis,', 150, yPosition, { align: 'right' });
+    yPosition += 30; // Space for signature
+    
+    // Signature line
+    doc.setDrawColor(0, 0, 0);
+    doc.setLineWidth(0.5);
+    doc.line(110, yPosition, 180, yPosition);
+    yPosition += 5;
+    
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.text(legalSettings.responsible_doctor || 'Dokter Penanggung Jawab', 145, yPosition, { align: 'center' });
+    yPosition += 5;
+    
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.text('Psikolog/Psikiater Klinis', 145, yPosition, { align: 'center' });
+    yPosition += 15;
+
+    // QR Code placeholder for verification
+    doc.setFillColor(240, 240, 240);
+    doc.rect(20, yPosition, 30, 30, 'F');
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'italic');
+    doc.text('QR Code', 35, yPosition + 15, { align: 'center' });
+    doc.text('Verifikasi', 35, yPosition + 20, { align: 'center' });
+    
+    doc.setFontSize(7);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Scan untuk verifikasi keaslian dokumen', 20, yPosition + 35);
+
     // Legal Footer on every page
     doc.setFontSize(8);
     doc.setFont('helvetica', 'italic');
     const pageCount = doc.getNumberOfPages();
     for (let i = 1; i <= pageCount; i++) {
       doc.setPage(i);
-      doc.text(
-        `DOKUMEN LEGAL - RAHASIA`,
-        105,
-        280,
-        { align: 'center' }
-      );
-      doc.text(
-        `Halaman ${i} dari ${pageCount} | Kode: ${verificationCode}`,
-        105,
-        285,
-        { align: 'center' }
-      );
-      doc.text(
-        `Tanda Tangan Digital: ${digitalSignature}`,
-        105,
-        290,
-        { align: 'center' }
-      );
+      
+      // Footer background
+      doc.setFillColor(245, 245, 245);
+      doc.rect(0, 270, 210, 27, 'F');
+      
+      // Footer line
+      doc.setDrawColor(200, 200, 200);
+      doc.setLineWidth(0.5);
+      doc.line(10, 271, 200, 271);
+      
+      // Footer content
+      doc.setTextColor(100, 100, 100);
+      doc.setFontSize(7);
+      doc.setFont('helvetica', 'normal');
+      
+      // Left side
+      doc.text(legalSettings.institution_name || 'Portal Asesmen Nasional', 15, 276);
+      if (legalSettings.institution_address) {
+        doc.setFontSize(6);
+        doc.text(legalSettings.institution_address, 15, 280);
+      }
+      if (legalSettings.responsible_doctor) {
+        doc.setFontSize(6);
+        doc.text(`Penanggung Jawab: ${legalSettings.responsible_doctor}`, 15, 284);
+      }
+      
+      // Center
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(200, 0, 0);
+      doc.text('DOKUMEN LEGAL - RAHASIA', 105, 278, { align: 'center' });
+      
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(100, 100, 100);
+      doc.setFontSize(6);
+      doc.text(`Kode Verifikasi: ${verificationCode}`, 105, 283, { align: 'center' });
+      doc.text(`Tanda Tangan Digital: ${digitalSignature}`, 105, 287, { align: 'center' });
+      
+      // Right side
+      doc.setFontSize(7);
+      doc.text(`Halaman ${i} dari ${pageCount}`, 195, 278, { align: 'right' });
+      doc.setFontSize(6);
+      doc.text(legalSettings.footer_text || '© 2026 Portal Asesmen Nasional', 195, 283, { align: 'right' });
     }
 
     const pdfBlob = doc.output('blob');

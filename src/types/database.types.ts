@@ -56,6 +56,42 @@ export type Database = {
         }
         Relationships: []
       }
+      app_settings: {
+        Row: {
+          id: string
+          app_name: string
+          institution_name: string | null
+          institution_address: string | null
+          responsible_doctor: string | null
+          footer_text: string
+          logo_url: string | null
+          created_at: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          id?: string
+          app_name?: string
+          institution_name?: string | null
+          institution_address?: string | null
+          responsible_doctor?: string | null
+          footer_text?: string
+          logo_url?: string | null
+          created_at?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          id?: string
+          app_name?: string
+          institution_name?: string | null
+          institution_address?: string | null
+          responsible_doctor?: string | null
+          footer_text?: string
+          logo_url?: string | null
+          created_at?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       batches: {
         Row: {
           created_at: string | null

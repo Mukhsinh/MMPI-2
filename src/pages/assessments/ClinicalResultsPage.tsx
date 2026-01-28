@@ -6,6 +6,15 @@ import { getTScores, getRawScores } from '../../services/scoring.service';
 import { generatePDFReport } from '../../services/report.service';
 import type { RawScores, TScores } from '../../services/scoring.service';
 
+interface AppSettings {
+  app_name: string;
+  institution_name: string | null;
+  institution_address: string | null;
+  responsible_doctor: string | null;
+  footer_text: string;
+  logo_url: string | null;
+}
+
 interface ScaleData {
   code: string;
   name: string;
@@ -47,14 +56,46 @@ export function ClinicalResultsPage() {
   const [psy5Scales, setPsy5Scales] = useState<PSY5Scale[]>([]);
   const [suppScales, setSuppScales] = useState<SupplementaryScale[]>([]);
   const [patientData, setPatientData] = useState<PatientData | null>(null);
+  const [appSettings, setAppSettings] = useState<AppSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (testSessionId) {
       loadTestData(testSessionId);
+      loadAppSettings();
     }
   }, [testSessionId]);
+
+  async function loadAppSettings() {
+    try {
+      const { data, error: fetchError } = await supabase
+        .from('app_settings')
+        .select('*')
+        .single();
+
+      if (fetchError && fetchError.code !== 'PGRST116') {
+        console.error('Error loading app settings:', fetchError);
+        return;
+      }
+
+      if (data) {
+        setAppSettings(data);
+      } else {
+        // Set default settings
+        setAppSettings({
+          app_name: 'MMPI-2 Klinis',
+          institution_name: 'Portal Asesmen Nasional',
+          institution_address: '',
+          responsible_doctor: 'Dr. Psikolog, Sp.KJ',
+          footer_text: '© 2024 Portal Asesmen Nasional. All rights reserved.',
+          logo_url: null,
+        });
+      }
+    } catch (err) {
+      console.error('Error in loadAppSettings:', err);
+    }
+  }
 
   async function loadTestData(sessionId: string) {
     try {
@@ -246,12 +287,21 @@ export function ClinicalResultsPage() {
     <div className="layout-container flex h-full grow flex-col bg-background-light dark:bg-background-dark">
       <header className="no-print sticky top-0 z-50 flex items-center justify-between border-b border-solid border-slate-200 dark:border-slate-800 bg-white/80 backdrop-blur-md dark:bg-slate-900/80 px-8 py-3">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-primary/10 rounded-lg">
-            <Icon name="clinical_notes" className="text-primary text-2xl" />
-          </div>
+          {appSettings?.logo_url && (
+            <img src={appSettings.logo_url} alt="Logo" className="h-10 w-10 object-contain" />
+          )}
+          {!appSettings?.logo_url && (
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <Icon name="clinical_notes" className="text-primary text-2xl" />
+            </div>
+          )}
           <div>
-            <h2 className="text-sm font-bold leading-tight tracking-tight text-slate-900 dark:text-white uppercase">MMPI-2 Clinical</h2>
-            <p className="text-[10px] text-slate-500 font-medium">Sistem Informasi Psikometri</p>
+            <h2 className="text-sm font-bold leading-tight tracking-tight text-slate-900 dark:text-white uppercase">
+              {appSettings?.app_name || 'MMPI-2 Clinical'}
+            </h2>
+            <p className="text-[10px] text-slate-500 font-medium">
+              {appSettings?.institution_name || 'Sistem Informasi Psikometri'}
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-4">
@@ -510,14 +560,22 @@ export function ClinicalResultsPage() {
                 <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-16">Pemeriksa Spesialis,</p>
                 <div className="inline-block relative">
                   <div className="absolute -top-12 right-0 opacity-80 pointer-events-none">
-                    <span className="text-primary italic font-serif text-3xl opacity-60">Hendra Wijaya</span>
+                    <span className="text-primary italic font-serif text-3xl opacity-60">
+                      {appSettings?.responsible_doctor?.split(',')[0].replace(/^(Dr\.|dr\.|DR\.)\s*/i, '') || 'Psikolog'}
+                    </span>
                   </div>
-                  <p className="text-base font-black text-slate-900 dark:text-white underline decoration-primary decoration-2 underline-offset-4">DR. Dr. Hendra Wijaya, Sp.KJ</p>
-                  <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mt-1">NIP. 19780524 200312 1 002</p>
-                  <p className="text-xs text-slate-500">SIP. 445/8821-DINKES/X/2023</p>
+                  <p className="text-base font-black text-slate-900 dark:text-white underline decoration-primary decoration-2 underline-offset-4">
+                    {appSettings?.responsible_doctor || 'Dr. Psikolog, Sp.KJ'}
+                  </p>
+                  <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mt-1">
+                    {appSettings?.institution_name || 'Portal Asesmen Nasional'}
+                  </p>
+                  {appSettings?.institution_address && (
+                    <p className="text-xs text-slate-500">{appSettings.institution_address}</p>
+                  )}
                   <div className="mt-4 flex items-center justify-center md:justify-end gap-2 text-primary/80">
                     <Icon name="article" className="text-sm" />
-                    <span className="text-[10px] font-bold uppercase tracking-tighter">Stempel Digital Instansi Psikiatri</span>
+                    <span className="text-[10px] font-bold uppercase tracking-tighter">Stempel Digital Terverifikasi</span>
                   </div>
                 </div>
               </div>
@@ -536,12 +594,12 @@ export function ClinicalResultsPage() {
         <div className="max-w-[1100px] mx-auto px-12 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-xs">
           <div className="flex items-center gap-2">
             <Icon name="verified" className="text-primary text-sm" />
-            <p>© 2023 MMPI-2 Klinis System. Compliance with HIPAA & National Standards.</p>
+            <p>{appSettings?.footer_text || '© 2024 Portal Asesmen Nasional. All rights reserved.'}</p>
           </div>
           <div className="flex gap-6 font-bold uppercase tracking-wider">
-            <a className="hover:text-primary transition-colors" href="#">Legal Policy</a>
-            <a className="hover:text-primary transition-colors" href="#">Security Standard</a>
-            <a className="hover:text-primary transition-colors" href="#">Contact Support</a>
+            <a className="hover:text-primary transition-colors" href="#">Kebijakan Legal</a>
+            <a className="hover:text-primary transition-colors" href="#">Standar Keamanan</a>
+            <a className="hover:text-primary transition-colors" href="#">Hubungi Dukungan</a>
           </div>
         </div>
       </footer>

@@ -11,11 +11,26 @@ interface ScaleScore {
   interpretation: string;
 }
 
+interface AppSettings {
+  institution_name: string | null;
+  institution_address: string | null;
+  responsible_doctor: string | null;
+  footer_text: string;
+  logo_url: string | null;
+}
+
 export function LegalClinicalReport() {
   const { testSessionId } = useParams();
   const [scores, setScores] = useState<ScaleScore[]>([]);
   const [participant, setParticipant] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [settings, setSettings] = useState<AppSettings>({
+    institution_name: 'Portal Asesmen Nasional',
+    institution_address: '',
+    responsible_doctor: 'DR. Dr. Hendra Wijaya, Sp.KJ',
+    footer_text: '© 2026 Portal Asesmen Nasional. All rights reserved.',
+    logo_url: null
+  });
 
   useEffect(() => {
     loadReportData();
@@ -23,6 +38,16 @@ export function LegalClinicalReport() {
 
   const loadReportData = async () => {
     try {
+      // Load app settings
+      const { data: appSettings } = await supabase
+        .from('app_settings')
+        .select('*')
+        .single();
+
+      if (appSettings) {
+        setSettings(appSettings);
+      }
+
       // Load test session with participant data
       const { data: session, error: sessionError } = await supabase
         .from('test_sessions')
@@ -94,14 +119,21 @@ export function LegalClinicalReport() {
       {/* Header */}
       <header className="no-print sticky top-0 z-50 flex items-center justify-between border-b border-solid border-slate-200 dark:border-slate-800 bg-white/80 backdrop-blur-md dark:bg-slate-900/80 px-8 py-3">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-primary/10 rounded-lg">
-            <span className="material-icons-outlined text-primary text-2xl">clinical_notes</span>
-          </div>
+          {settings?.logo_url && (
+            <img src={settings.logo_url} alt="Logo" className="h-10 w-10 object-contain" />
+          )}
+          {!settings?.logo_url && (
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <span className="material-icons-outlined text-primary text-2xl">clinical_notes</span>
+            </div>
+          )}
           <div>
             <h2 className="text-sm font-bold leading-tight tracking-tight text-slate-900 dark:text-white uppercase">
               MMPI-2 Clinical
             </h2>
-            <p className="text-[10px] text-slate-500 font-medium">Sistem Informasi Psikometri</p>
+            <p className="text-[10px] text-slate-500 font-medium">
+              {settings?.institution_name || 'Sistem Informasi Psikometri'}
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-4">
@@ -254,19 +286,47 @@ export function LegalClinicalReport() {
                   <p className="text-xs text-slate-500 font-medium">
                     Dokumen ini sah secara hukum & digital.
                   </p>
+                  <p className="text-[10px] text-slate-400">
+                    ID: #{testSessionId?.slice(0, 8)}
+                  </p>
                 </div>
               </div>
               <div className="text-center md:text-right min-w-[280px]">
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">
+                  {settings.institution_name || 'Portal Asesmen Nasional'}
+                </p>
+                {settings.institution_address && (
+                  <p className="text-xs text-slate-500 mb-2">
+                    {settings.institution_address}
+                  </p>
+                )}
+                <p className="text-xs text-slate-500 mb-16">
+                  {new Date().toLocaleDateString('id-ID', { 
+                    day: 'numeric', 
+                    month: 'long', 
+                    year: 'numeric' 
+                  })}
+                </p>
                 <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-16">
                   Pemeriksa Spesialis,
                 </p>
-                <p className="text-base font-black text-slate-900 dark:text-white underline decoration-primary decoration-2 underline-offset-4">
-                  DR. Dr. Hendra Wijaya, Sp.KJ
-                </p>
-                <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mt-1">
-                  NIP. 19780524 200312 1 002
-                </p>
-                <p className="text-xs text-slate-500">SIP. 445/8821-DINKES/X/2023</p>
+                <div className="inline-block relative">
+                  <div className="absolute -top-12 right-0 opacity-80 pointer-events-none">
+                    <span className="text-primary italic font-serif text-3xl opacity-60">
+                      {settings.responsible_doctor?.split(',')[0].replace(/^(Dr\.|dr\.|DR\.)\s*/i, '') || 'Psikolog'}
+                    </span>
+                  </div>
+                  <p className="text-base font-black text-slate-900 dark:text-white underline decoration-primary decoration-2 underline-offset-4">
+                    {settings.responsible_doctor || 'Dr. Psikolog, Sp.KJ'}
+                  </p>
+                  <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mt-1">
+                    {settings.institution_name || 'Portal Asesmen Nasional'}
+                  </p>
+                  <div className="mt-4 flex items-center justify-center md:justify-end gap-2 text-primary/80">
+                    <span className="material-icons-outlined text-sm">article</span>
+                    <span className="text-[10px] font-bold uppercase tracking-tighter">Stempel Digital Terverifikasi</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

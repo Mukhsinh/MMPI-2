@@ -4,9 +4,9 @@ import { supabase } from '../lib/supabase';
 
 interface AppSettings {
   app_name: string;
-  institution_name: string;
-  institution_address: string;
-  responsible_doctor: string;
+  institution_name: string | null;
+  institution_address: string | null;
+  responsible_doctor: string | null;
   footer_text: string;
   logo_url: string | null;
 }
@@ -641,6 +641,42 @@ export async function generateBatchReportPDF(
     yPosition += 10;
   }
 
+  // Signature Section
+  checkPageBreak(60);
+  yPosition += 15;
+  
+  const currentDate = new Date().toLocaleDateString('id-ID', { 
+    day: 'numeric', 
+    month: 'long', 
+    year: 'numeric' 
+  });
+  
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(0, 0, 0);
+  doc.text(`${settings.institution_name || 'Portal Asesmen Nasional'}, ${currentDate}`, pageWidth - 25, yPosition, { align: 'right' });
+  yPosition += 10;
+  
+  doc.setFontSize(9);
+  doc.text('Penanggung Jawab,', pageWidth - 25, yPosition, { align: 'right' });
+  yPosition += 25; // Space for signature
+  
+  // Signature line
+  doc.setDrawColor(0, 0, 0);
+  doc.setLineWidth(0.5);
+  doc.line(pageWidth - 70, yPosition, pageWidth - 25, yPosition);
+  yPosition += 5;
+  
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.text(settings.responsible_doctor || 'Dokter Penanggung Jawab', pageWidth - 25, yPosition, { align: 'right' });
+  yPosition += 5;
+  
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+  doc.text('Psikolog/Psikiater Klinis', pageWidth - 25, yPosition, { align: 'right' });
+
   // Footer on all pages
   const totalPages = doc.getNumberOfPages();
   for (let i = 1; i <= totalPages; i++) {
@@ -847,7 +883,44 @@ export async function exportParticipantsToPDF(
     doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
     doc.setFontSize(9);
     doc.text('Belum ada peserta dalam batch ini', 20, yPosition + 5);
+    yPosition += 10;
   }
+
+  // Signature Section
+  checkPageBreak(60);
+  yPosition += 15;
+  
+  const currentDate = new Date().toLocaleDateString('id-ID', { 
+    day: 'numeric', 
+    month: 'long', 
+    year: 'numeric' 
+  });
+  
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(0, 0, 0);
+  doc.text(`${settings.institution_name || 'Portal Asesmen Nasional'}, ${currentDate}`, pageWidth - 25, yPosition, { align: 'right' });
+  yPosition += 10;
+  
+  doc.setFontSize(9);
+  doc.text('Penanggung Jawab,', pageWidth - 25, yPosition, { align: 'right' });
+  yPosition += 25; // Space for signature
+  
+  // Signature line
+  doc.setDrawColor(0, 0, 0);
+  doc.setLineWidth(0.5);
+  doc.line(pageWidth - 70, yPosition, pageWidth - 25, yPosition);
+  yPosition += 5;
+  
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.text(settings.responsible_doctor || 'Dokter Penanggung Jawab', pageWidth - 25, yPosition, { align: 'right' });
+  yPosition += 5;
+  
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+  doc.text('Psikolog/Psikiater Klinis', pageWidth - 25, yPosition, { align: 'right' });
 
   // Footer on all pages
   const totalPages = doc.getNumberOfPages();
