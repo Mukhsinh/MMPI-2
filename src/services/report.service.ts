@@ -50,9 +50,11 @@ export interface ReportData {
 /**
  * Generate automated interpretation based on scale elevations
  * This provides clinical interpretation text based on T-score patterns
+ * UPDATED: Menggunakan standar MMPI-2 yang benar dengan interpretasi komprehensif
  */
 export function generateAutomatedInterpretation(
-  tScores: TScores
+  tScores: TScores,
+  rawScores?: RawScores
 ): string {
   const interpretations: string[] = [];
 
@@ -60,66 +62,124 @@ export function generateAutomatedInterpretation(
   interpretations.push('## PENILAIAN VALIDITAS\n');
   
   const validityIssues: string[] = [];
+  let validityStatus: 'valid' | 'questionable' | 'invalid' = 'valid';
   
-  // Check VRIN (Variable Response Inconsistency)
+  // Check VRIN (Variable Response Inconsistency) - Standar: T ≥ 80 invalid, T ≥ 70 questionable
   if (tScores.validity.VRIN >= 80) {
-    validityIssues.push('- VRIN sangat tinggi menunjukkan pola jawaban yang sangat tidak konsisten. Profil mungkin tidak valid.');
+    validityIssues.push('- **VRIN (T=' + tScores.validity.VRIN.toFixed(1) + ')**: Sangat tinggi - pola jawaban sangat tidak konsisten. Profil kemungkinan TIDAK VALID.');
+    validityStatus = 'invalid';
   } else if (tScores.validity.VRIN >= 70) {
-    validityIssues.push('- VRIN tinggi menunjukkan beberapa inkonsistensi dalam pola jawaban.');
+    validityIssues.push('- **VRIN (T=' + tScores.validity.VRIN.toFixed(1) + ')**: Tinggi - terdapat inkonsistensi dalam pola jawaban. Interpretasi dengan hati-hati.');
+    if (validityStatus === 'valid') validityStatus = 'questionable';
   }
 
-  // Check TRIN (True Response Inconsistency)
+  // Check TRIN (True Response Inconsistency) - Standar: T ≥ 80 atau T ≤ 40 bermasalah
   if (tScores.validity.TRIN >= 80) {
-    validityIssues.push('- TRIN sangat tinggi menunjukkan kecenderungan menjawab "Benar" secara berlebihan.');
+    validityIssues.push('- **TRIN (T=' + tScores.validity.TRIN.toFixed(1) + ')**: Sangat tinggi - kecenderungan menjawab "Benar" secara berlebihan (acquiescence).');
+    if (validityStatus === 'valid') validityStatus = 'questionable';
   } else if (tScores.validity.TRIN <= 40) {
-    validityIssues.push('- TRIN sangat rendah menunjukkan kecenderungan menjawab "Salah" secara berlebihan.');
+    validityIssues.push('- **TRIN (T=' + tScores.validity.TRIN.toFixed(1) + ')**: Sangat rendah - kecenderungan menjawab "Salah" secara berlebihan (nay-saying).');
+    if (validityStatus === 'valid') validityStatus = 'questionable';
   }
 
-  // Check F (Infrequency)
-  if (tScores.validity.F >= 80) {
-    validityIssues.push('- Skala F sangat tinggi menunjukkan kemungkinan exaggeration atau malingering.');
+  // Check F (Infrequency) - Standar: T ≥ 100 invalid, T ≥ 80 questionable, T ≥ 65 elevated
+  if (tScores.validity.F >= 100) {
+    validityIssues.push('- **F (T=' + tScores.validity.F.toFixed(1) + ')**: Sangat tinggi - kemungkinan malingering, exaggeration, atau gangguan psikotik berat. Profil TIDAK VALID.');
+    validityStatus = 'invalid';
+  } else if (tScores.validity.F >= 80) {
+    validityIssues.push('- **F (T=' + tScores.validity.F.toFixed(1) + ')**: Tinggi - kemungkinan exaggeration atau distress psikologis sangat berat.');
+    if (validityStatus === 'valid') validityStatus = 'questionable';
   } else if (tScores.validity.F >= 65) {
-    validityIssues.push('- Skala F tinggi menunjukkan kemungkinan distress psikologis yang signifikan atau cry for help.');
+    validityIssues.push('- **F (T=' + tScores.validity.F.toFixed(1) + ')**: Elevasi moderat - menunjukkan distress psikologis signifikan atau "cry for help".');
   }
 
-  // Check L (Lie)
-  if (tScores.validity.L >= 65) {
-    validityIssues.push('- Skala L tinggi menunjukkan kecenderungan untuk menyajikan diri secara terlalu positif.');
+  // Check Fb (Back F) - untuk konsistensi jawaban di bagian akhir tes
+  if (tScores.validity.Fb >= 80) {
+    validityIssues.push('- **Fb (T=' + tScores.validity.Fb.toFixed(1) + ')**: Sangat tinggi - inkonsistensi atau exaggeration di bagian akhir tes.');
+    if (validityStatus === 'valid') validityStatus = 'questionable';
   }
 
-  // Check K (Correction)
-  if (tScores.validity.K >= 65) {
-    validityIssues.push('- Skala K tinggi menunjukkan defensiveness atau kurangnya insight.');
+  // Check Fp (Infrequency Psychopathology) - untuk membedakan psikopat valid vs malingering
+  if (tScores.validity.Fp >= 80) {
+    validityIssues.push('- **Fp (T=' + tScores.validity.Fp.toFixed(1) + ')**: Sangat tinggi - kemungkinan malingering atau exaggeration gejala psikotik.');
+    if (validityStatus === 'valid') validityStatus = 'questionable';
+  }
+
+  // Check L (Lie) - Standar: T ≥ 65 defensiveness
+  if (tScores.validity.L >= 80) {
+    validityIssues.push('- **L (T=' + tScores.validity.L.toFixed(1) + ')**: Sangat tinggi - kecenderungan sangat kuat untuk menyajikan diri secara terlalu positif (faking good).');
+    if (validityStatus === 'valid') validityStatus = 'questionable';
+  } else if (tScores.validity.L >= 65) {
+    validityIssues.push('- **L (T=' + tScores.validity.L.toFixed(1) + ')**: Tinggi - kecenderungan menyajikan diri secara terlalu positif, kurang jujur tentang kelemahan minor.');
+  }
+
+  // Check K (Correction) - Standar: T ≥ 65 defensiveness, T ≤ 40 self-critical
+  if (tScores.validity.K >= 70) {
+    validityIssues.push('- **K (T=' + tScores.validity.K.toFixed(1) + ')**: Sangat tinggi - defensiveness signifikan, kurangnya insight, atau faking good.');
+    if (validityStatus === 'valid') validityStatus = 'questionable';
+  } else if (tScores.validity.K >= 65) {
+    validityIssues.push('- **K (T=' + tScores.validity.K.toFixed(1) + ')**: Tinggi - defensiveness atau kurangnya insight terhadap masalah psikologis.');
+  } else if (tScores.validity.K <= 35) {
+    validityIssues.push('- **K (T=' + tScores.validity.K.toFixed(1) + ')**: Sangat rendah - self-criticism berlebihan, keterbukaan ekstrem, atau faking bad.');
+    if (validityStatus === 'valid') validityStatus = 'questionable';
   } else if (tScores.validity.K <= 40) {
-    validityIssues.push('- Skala K rendah menunjukkan self-criticism atau keterbukaan yang berlebihan.');
+    validityIssues.push('- **K (T=' + tScores.validity.K.toFixed(1) + ')**: Rendah - self-criticism atau keterbukaan yang berlebihan tentang masalah.');
   }
 
-  if (validityIssues.length > 0) {
-    interpretations.push('Temuan validitas:\n' + validityIssues.join('\n'));
+  // Check S (Superlative Self-Presentation)
+  if (tScores.validity.S >= 70) {
+    validityIssues.push('- **S (T=' + tScores.validity.S.toFixed(1) + ')**: Tinggi - presentasi diri yang sangat positif, kemungkinan faking good dalam konteks evaluasi.');
+  }
+
+  // Overall validity conclusion
+  if (validityStatus === 'invalid') {
+    interpretations.push('**STATUS VALIDITAS: TIDAK VALID** ⚠️\n');
+    interpretations.push('Profil ini kemungkinan TIDAK VALID untuk interpretasi klinis karena:\n' + validityIssues.join('\n'));
+    interpretations.push('\n**REKOMENDASI**: Tes ulang diperlukan dengan instruksi yang lebih jelas atau dalam kondisi yang lebih terkontrol.\n');
+  } else if (validityStatus === 'questionable') {
+    interpretations.push('**STATUS VALIDITAS: PERLU PERHATIAN** ⚠️\n');
+    interpretations.push('Profil ini memerlukan interpretasi dengan sangat hati-hati karena:\n' + validityIssues.join('\n'));
+    interpretations.push('\n**REKOMENDASI**: Verifikasi temuan dengan sumber data tambahan (wawancara klinis, observasi, collateral information).\n');
+  } else if (validityIssues.length > 0) {
+    interpretations.push('**STATUS VALIDITAS: VALID DENGAN CATATAN** ✓\n');
+    interpretations.push('Profil dapat diinterpretasi dengan catatan berikut:\n' + validityIssues.join('\n'));
   } else {
-    interpretations.push('Profil menunjukkan pola jawaban yang valid dan konsisten.');
+    interpretations.push('**STATUS VALIDITAS: VALID & KONSISTEN** ✓\n');
+    interpretations.push('Profil menunjukkan pola jawaban yang valid, konsisten, dan dapat diinterpretasi dengan kepercayaan tinggi.');
   }
 
   // Clinical Scales Interpretation
   interpretations.push('\n## INTERPRETASI SKALA KLINIS\n');
 
   const elevatedScales: Array<{ scale: ClinicalScale; tScore: number }> = [];
+  const moderateScales: Array<{ scale: ClinicalScale; tScore: number }> = [];
   
   CLINICAL_SCALES.forEach(scale => {
     if (tScores.clinical[scale] >= 65) {
       elevatedScales.push({ scale, tScore: tScores.clinical[scale] });
+    } else if (tScores.clinical[scale] >= 60) {
+      moderateScales.push({ scale, tScore: tScores.clinical[scale] });
     }
   });
 
-  if (elevatedScales.length === 0) {
-    interpretations.push('Tidak ada skala klinis yang menunjukkan elevasi signifikan (T ≥ 65).');
+  if (elevatedScales.length === 0 && moderateScales.length === 0) {
+    interpretations.push('Tidak ada skala klinis yang menunjukkan elevasi signifikan (T ≥ 60). Profil dalam batas normal.');
   } else {
-    interpretations.push(`Skala yang menunjukkan elevasi signifikan (T ≥ 65):\n`);
-    
-    elevatedScales.forEach(({ scale, tScore }) => {
-      interpretations.push(`\n### ${scale} (T = ${tScore.toFixed(1)})`);
-      interpretations.push(getScaleInterpretation(scale, tScore));
-    });
+    if (elevatedScales.length > 0) {
+      interpretations.push(`**Skala dengan Elevasi Signifikan (T ≥ 65):**\n`);
+      
+      elevatedScales.forEach(({ scale, tScore }) => {
+        interpretations.push(`\n### ${scale} - ${getScaleName(scale)} (T = ${tScore.toFixed(1)})`);
+        interpretations.push(getScaleInterpretation(scale, tScore));
+      });
+    }
+
+    if (moderateScales.length > 0) {
+      interpretations.push(`\n**Skala dengan Elevasi Moderat (T = 60-64):**\n`);
+      moderateScales.forEach(({ scale, tScore }) => {
+        interpretations.push(`- **${scale}** (T = ${tScore.toFixed(1)}): ${getScaleName(scale)} - Elevasi ringan, perlu dipertimbangkan dalam konteks klinis.`);
+      });
+    }
   }
 
   // Code Type Analysis (if applicable)
@@ -127,11 +187,95 @@ export function generateAutomatedInterpretation(
   if (sortedElevations.length >= 2) {
     const codeType = `${sortedElevations[0].scale}-${sortedElevations[1].scale}`;
     interpretations.push(`\n## ANALISIS CODE TYPE\n`);
-    interpretations.push(`Code type: ${codeType}`);
+    interpretations.push(`**Code Type: ${codeType}** (${sortedElevations[0].scale}=${sortedElevations[0].tScore.toFixed(1)}, ${sortedElevations[1].scale}=${sortedElevations[1].tScore.toFixed(1)})\n`);
     interpretations.push(getCodeTypeInterpretation(codeType));
   }
 
+  // Clinical Summary
+  interpretations.push('\n## RINGKASAN KLINIS\n');
+  if (validityStatus === 'valid' || validityStatus === 'questionable') {
+    const summary = generateClinicalSummary(tScores, elevatedScales, moderateScales);
+    interpretations.push(summary);
+  } else {
+    interpretations.push('Ringkasan klinis tidak dapat dibuat karena profil tidak valid. Tes ulang diperlukan.');
+  }
+
   return interpretations.join('\n');
+}
+
+/**
+ * Get full scale name
+ */
+function getScaleName(scale: ClinicalScale): string {
+  const names: Record<ClinicalScale, string> = {
+    'Hs': 'Hypochondriasis',
+    'D': 'Depression',
+    'Hy': 'Hysteria',
+    'Pd': 'Psychopathic Deviate',
+    'Mf': 'Masculinity-Femininity',
+    'Pa': 'Paranoia',
+    'Pt': 'Psychasthenia',
+    'Sc': 'Schizophrenia',
+    'Ma': 'Hypomania',
+    'Si': 'Social Introversion'
+  };
+  return names[scale];
+}
+
+/**
+ * Generate clinical summary based on profile
+ */
+function generateClinicalSummary(
+  tScores: TScores,
+  elevatedScales: Array<{ scale: ClinicalScale; tScore: number }>,
+  moderateScales: Array<{ scale: ClinicalScale; tScore: number }>
+): string {
+  const summary: string[] = [];
+
+  if (elevatedScales.length === 0 && moderateScales.length === 0) {
+    summary.push('Profil menunjukkan fungsi psikologis dalam batas normal tanpa indikasi psikopat signifikan. Individu kemungkinan memiliki adaptasi psikologis yang baik dan tidak menunjukkan distress klinis yang signifikan pada saat pemeriksaan.');
+    return summary.join('\n');
+  }
+
+  // Analyze primary concerns
+  const hasInternalizing = elevatedScales.some(s => ['D', 'Pt', 'Si'].includes(s.scale));
+  const hasExternalizing = elevatedScales.some(s => ['Pd', 'Ma'].includes(s.scale));
+  const hasSomatic = elevatedScales.some(s => ['Hs', 'Hy'].includes(s.scale));
+  const hasThoughtDisorder = elevatedScales.some(s => ['Pa', 'Sc'].includes(s.scale));
+
+  if (hasInternalizing) {
+    summary.push('**Pola Internalizing**: Profil menunjukkan distress emosional internal yang signifikan, termasuk kemungkinan depresi, kecemasan, dan/atau penarikan sosial. Individu cenderung menginternalisasi masalah dan mungkin mengalami ruminasi, kekhawatiran berlebihan, atau mood depresif.');
+  }
+
+  if (hasExternalizing) {
+    summary.push('**Pola Externalizing**: Terdapat indikasi kesulitan kontrol impuls dan kemungkinan acting out behavior. Individu mungkin mengalami kesulitan dalam mengikuti aturan sosial, memiliki konflik interpersonal, atau menunjukkan perilaku impulsif.');
+  }
+
+  if (hasSomatic) {
+    summary.push('**Somatisasi**: Profil menunjukkan kecenderungan untuk mengekspresikan distress psikologis melalui keluhan fisik. Individu mungkin mengalami berbagai gejala somatik yang tidak proporsional dengan temuan medis objektif.');
+  }
+
+  if (hasThoughtDisorder) {
+    summary.push('**Perhatian Khusus**: Elevasi pada skala Pa dan/atau Sc memerlukan evaluasi lebih lanjut untuk kemungkinan gangguan pemikiran, paranoia, atau gejala psikotik. Wawancara klinis mendalam dan observasi perilaku sangat direkomendasikan.');
+  }
+
+  // Treatment recommendations
+  summary.push('\n**Rekomendasi Klinis**:');
+  if (hasInternalizing) {
+    summary.push('- Pertimbangkan intervensi untuk depresi/kecemasan (psikoterapi, evaluasi farmakologis jika diperlukan)');
+  }
+  if (hasExternalizing) {
+    summary.push('- Intervensi untuk kontrol impuls dan manajemen perilaku');
+  }
+  if (hasSomatic) {
+    summary.push('- Pendekatan integratif mind-body, evaluasi medis komprehensif');
+  }
+  if (hasThoughtDisorder) {
+    summary.push('- Evaluasi psikiatrik mendalam, pertimbangkan konsultasi untuk kemungkinan gangguan psikotik');
+  }
+  summary.push('- Follow-up berkala untuk monitoring progress');
+
+  return summary.join('\n');
 }
 
 /**
@@ -259,7 +403,7 @@ export function generateValidityAssessment(
 }
 
 /**
- * Generate PDF report
+ * Generate PDF report dengan format profesional dan komprehensif
  */
 export async function generatePDFReport(
   reportData: ReportData,
@@ -268,101 +412,287 @@ export async function generatePDFReport(
 ): Promise<{ pdfBlob: Blob; error?: string }> {
   try {
     const doc = new jsPDF();
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
     let yPosition = 20;
 
+    // Colors
+    const primaryColor: [number, number, number] = [59, 130, 246];
+    const secondaryColor: [number, number, number] = [100, 116, 139];
+    const accentColor: [number, number, number] = [16, 185, 129];
+    const warningColor: [number, number, number] = [239, 68, 68];
+
+    // Helper function to check page break
+    const checkPageBreak = (requiredSpace: number) => {
+      if (yPosition + requiredSpace > pageHeight - 25) {
+        doc.addPage();
+        yPosition = 20;
+        return true;
+      }
+      return false;
+    };
+
     // Helper function to add text with word wrap
-    const addText = (text: string, x: number, fontSize: number = 12, isBold: boolean = false) => {
+    const addText = (text: string, x: number, fontSize: number = 12, isBold: boolean = false, color: [number, number, number] = [0, 0, 0]) => {
       doc.setFontSize(fontSize);
+      doc.setTextColor(color[0], color[1], color[2]);
       if (isBold) {
         doc.setFont('helvetica', 'bold');
       } else {
         doc.setFont('helvetica', 'normal');
       }
       
-      const lines = doc.splitTextToSize(text, 170);
+      const lines = doc.splitTextToSize(text, pageWidth - 40);
       doc.text(lines, x, yPosition);
       yPosition += (lines.length * fontSize * 0.5) + 5;
       
-      // Add new page if needed
-      if (yPosition > 270) {
-        doc.addPage();
-        yPosition = 20;
-      }
+      checkPageBreak(10);
     };
 
-    // Header
-    addText('LAPORAN KLINIS MMPI-2', 20, 18, true);
-    addText(`Tipe Laporan: ${reportType.toUpperCase()}`, 20, 12);
-    yPosition += 5;
+    // Header dengan gradient effect
+    doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.rect(0, 0, pageWidth, 50, 'F');
+    
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(24);
+    doc.setFont('helvetica', 'bold');
+    doc.text('LAPORAN KLINIS MMPI-2', pageWidth / 2, 20, { align: 'center' });
+    
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`Laporan ${reportType === 'clinical' ? 'Klinis' : reportType === 'forensic' ? 'Forensik' : 'Kepegawaian'}`, pageWidth / 2, 30, { align: 'center' });
+    
+    doc.setFontSize(9);
+    doc.text('Sistem Informasi Psikometri MMPI-2', pageWidth / 2, 38, { align: 'center' });
+    doc.text(`Tanggal Cetak: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, pageWidth / 2, 45, { align: 'center' });
 
-    // Patient/Participant Information
-    addText('INFORMASI PESERTA', 20, 14, true);
-    addText(`Nama: ${reportData.participantName}`, 20);
-    addText(`Jenis Kelamin: ${reportData.participantGender === 'male' ? 'Laki-laki' : 'Perempuan'}`, 20);
-    addText(`Usia: ${reportData.participantAge} tahun`, 20);
-    addText(`Tanggal Tes: ${new Date(reportData.testDate).toLocaleDateString('id-ID')}`, 20);
+    yPosition = 60;
+
+    // Informasi Peserta Section
+    doc.setFillColor(245, 245, 245);
+    doc.rect(15, yPosition - 5, pageWidth - 30, 10, 'F');
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'bold');
+    doc.text('INFORMASI PESERTA', 20, yPosition);
+    yPosition += 15;
+
+    const participantInfo = [
+      { label: 'Nama', value: reportData.participantName },
+      { label: 'Jenis Kelamin', value: reportData.participantGender === 'male' ? 'Laki-laki' : 'Perempuan' },
+      { label: 'Usia', value: `${reportData.participantAge} tahun` },
+      { label: 'Tanggal Tes', value: new Date(reportData.testDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) },
+      { label: 'Protokol', value: 'MMPI-2 (567 item)' }
+    ];
+
+    doc.setFontSize(10);
+    participantInfo.forEach((info) => {
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+      doc.text(`${info.label}:`, 25, yPosition);
+      
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(0, 0, 0);
+      doc.text(info.value, 70, yPosition);
+      
+      yPosition += 7;
+    });
+
     yPosition += 10;
 
-    // Validity Assessment
-    const validityText = generateValidityAssessment(reportData.tScores);
-    addText(validityText, 20, 11);
+    // Validity Assessment Section
+    checkPageBreak(60);
+    doc.setFillColor(245, 245, 245);
+    doc.rect(15, yPosition - 5, pageWidth - 30, 10, 'F');
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'bold');
+    doc.text('PENILAIAN VALIDITAS', 20, yPosition);
+    yPosition += 15;
+
+    // Determine validity status
+    const validityStatus = 
+      (reportData.tScores.validity.VRIN >= 80 || reportData.tScores.validity.F >= 100) ? 'INVALID' :
+      (reportData.tScores.validity.VRIN >= 70 || reportData.tScores.validity.F >= 80) ? 'QUESTIONABLE' : 'VALID';
+
+    // Validity status badge
+    const statusColor = validityStatus === 'VALID' ? accentColor : validityStatus === 'QUESTIONABLE' ? [251, 146, 60] as [number, number, number] : warningColor;
+    doc.setFillColor(statusColor[0], statusColor[1], statusColor[2]);
+    doc.roundedRect(25, yPosition - 5, 50, 10, 2, 2, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'bold');
+    doc.text(validityStatus, 50, yPosition, { align: 'center' });
+    yPosition += 15;
+
+    // Validity scales detail
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(0, 0, 0);
+    
+    const validityDetails = [
+      { scale: 'VRIN', name: 'Variable Response Inconsistency', t: reportData.tScores.validity.VRIN },
+      { scale: 'TRIN', name: 'True Response Inconsistency', t: reportData.tScores.validity.TRIN },
+      { scale: 'F', name: 'Infrequency', t: reportData.tScores.validity.F },
+      { scale: 'Fb', name: 'Back F', t: reportData.tScores.validity.Fb },
+      { scale: 'Fp', name: 'Infrequency Psychopathology', t: reportData.tScores.validity.Fp },
+      { scale: 'L', name: 'Lie', t: reportData.tScores.validity.L },
+      { scale: 'K', name: 'Correction', t: reportData.tScores.validity.K },
+      { scale: 'S', name: 'Superlative Self-Presentation', t: reportData.tScores.validity.S }
+    ];
+
+    validityDetails.forEach((detail) => {
+      checkPageBreak(8);
+      doc.setFont('helvetica', 'bold');
+      doc.text(`${detail.scale}`, 25, yPosition);
+      doc.setFont('helvetica', 'normal');
+      doc.text(`${detail.name}`, 40, yPosition);
+      
+      const tScore = detail.t.toFixed(1);
+      const isElevated = detail.t >= 65;
+      doc.setTextColor(isElevated ? warningColor[0] : 0, isElevated ? warningColor[1] : 0, isElevated ? warningColor[2] : 0);
+      doc.setFont('helvetica', 'bold');
+      doc.text(`T = ${tScore}`, pageWidth - 30, yPosition);
+      doc.setTextColor(0, 0, 0);
+      
+      yPosition += 6;
+    });
+
     yPosition += 10;
 
-    // Automated Interpretation
+    // Clinical Scales Section
+    checkPageBreak(60);
+    doc.setFillColor(245, 245, 245);
+    doc.rect(15, yPosition - 5, pageWidth - 30, 10, 'F');
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'bold');
+    doc.text('SKALA KLINIS', 20, yPosition);
+    yPosition += 15;
+
+    // Clinical scales table
+    const clinicalScalesData = [
+      { code: 'Hs', name: 'Hypochondriasis', raw: reportData.rawScores.clinical.Hs, t: reportData.tScores.clinical.Hs },
+      { code: 'D', name: 'Depression', raw: reportData.rawScores.clinical.D, t: reportData.tScores.clinical.D },
+      { code: 'Hy', name: 'Hysteria', raw: reportData.rawScores.clinical.Hy, t: reportData.tScores.clinical.Hy },
+      { code: 'Pd', name: 'Psychopathic Deviate', raw: reportData.rawScores.clinical.Pd, t: reportData.tScores.clinical.Pd },
+      { code: 'Mf', name: 'Masculinity-Femininity', raw: reportData.rawScores.clinical.Mf, t: reportData.tScores.clinical.Mf },
+      { code: 'Pa', name: 'Paranoia', raw: reportData.rawScores.clinical.Pa, t: reportData.tScores.clinical.Pa },
+      { code: 'Pt', name: 'Psychasthenia', raw: reportData.rawScores.clinical.Pt, t: reportData.tScores.clinical.Pt },
+      { code: 'Sc', name: 'Schizophrenia', raw: reportData.rawScores.clinical.Sc, t: reportData.tScores.clinical.Sc },
+      { code: 'Ma', name: 'Hypomania', raw: reportData.rawScores.clinical.Ma, t: reportData.tScores.clinical.Ma },
+      { code: 'Si', name: 'Social Introversion', raw: reportData.rawScores.clinical.Si, t: reportData.tScores.clinical.Si }
+    ];
+
+    // Table header
+    doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.rect(20, yPosition, pageWidth - 40, 8, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Skala', 25, yPosition + 5);
+    doc.text('Nama', 45, yPosition + 5);
+    doc.text('Raw', pageWidth - 60, yPosition + 5);
+    doc.text('T-Score', pageWidth - 30, yPosition + 5);
+    yPosition += 8;
+
+    // Table rows
+    clinicalScalesData.forEach((scale, index) => {
+      checkPageBreak(8);
+      
+      if (index % 2 === 0) {
+        doc.setFillColor(250, 250, 250);
+        doc.rect(20, yPosition - 5, pageWidth - 40, 8, 'F');
+      }
+
+      doc.setTextColor(0, 0, 0);
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'bold');
+      doc.text(scale.code, 25, yPosition);
+      
+      doc.setFont('helvetica', 'normal');
+      doc.text(scale.name, 45, yPosition);
+      doc.text(scale.raw.toString(), pageWidth - 60, yPosition);
+      
+      const isElevated = scale.t >= 65;
+      doc.setTextColor(isElevated ? warningColor[0] : 0, isElevated ? warningColor[1] : 0, isElevated ? warningColor[2] : 0);
+      doc.setFont('helvetica', 'bold');
+      doc.text(scale.t.toFixed(1), pageWidth - 30, yPosition);
+      doc.setTextColor(0, 0, 0);
+      
+      yPosition += 8;
+    });
+
+    yPosition += 10;
+
+    // Automated Interpretation Section
+    checkPageBreak(60);
+    doc.setFillColor(245, 245, 245);
+    doc.rect(15, yPosition - 5, pageWidth - 30, 10, 'F');
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'bold');
+    doc.text('INTERPRETASI KLINIS', 20, yPosition);
+    yPosition += 15;
+
     const automatedInterpretation = generateAutomatedInterpretation(reportData.tScores);
-    addText(automatedInterpretation, 20, 11);
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(0, 0, 0);
+    
+    const interpretationLines = doc.splitTextToSize(automatedInterpretation, pageWidth - 50);
+    interpretationLines.forEach((line: string) => {
+      checkPageBreak(6);
+      doc.text(line, 25, yPosition);
+      yPosition += 5;
+    });
+
     yPosition += 10;
 
     // Custom Interpretation (if provided)
     if (customInterpretation) {
-      addText('INTERPRETASI KUSTOM', 20, 14, true);
-      addText(customInterpretation, 20, 11);
-      yPosition += 10;
+      checkPageBreak(60);
+      doc.setFillColor(245, 245, 245);
+      doc.rect(15, yPosition - 5, pageWidth - 30, 10, 'F');
+      doc.setTextColor(0, 0, 0);
+      doc.setFontSize(14);
+      doc.setFont('helvetica', 'bold');
+      doc.text('INTERPRETASI PROFESIONAL', 20, yPosition);
+      yPosition += 15;
+
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'normal');
+      const customLines = doc.splitTextToSize(customInterpretation, pageWidth - 50);
+      customLines.forEach((line: string) => {
+        checkPageBreak(6);
+        doc.text(line, 25, yPosition);
+        yPosition += 5;
+      });
     }
 
-    // Scores Table
-    doc.addPage();
-    yPosition = 20;
-    addText('TABEL SKOR', 20, 14, true);
-    
-    // Table headers
-    doc.setFontSize(10);
-    doc.setFont('helvetica', 'bold');
-    doc.text('Skala', 20, yPosition);
-    doc.text('Raw', 80, yPosition);
-    doc.text('T-Score', 120, yPosition);
-    yPosition += 7;
-
-    // Validity scales
-    doc.setFont('helvetica', 'normal');
-    VALIDITY_SCALES.forEach(scale => {
-      doc.text(scale, 20, yPosition);
-      doc.text(reportData.rawScores.validity[scale].toString(), 80, yPosition);
-      doc.text(reportData.tScores.validity[scale].toFixed(1), 120, yPosition);
-      yPosition += 6;
-    });
-
-    yPosition += 5;
-
-    // Clinical scales
-    CLINICAL_SCALES.forEach(scale => {
-      doc.text(scale, 20, yPosition);
-      doc.text(reportData.rawScores.clinical[scale].toString(), 80, yPosition);
-      doc.text(reportData.tScores.clinical[scale].toFixed(1), 120, yPosition);
-      yPosition += 6;
-    });
-
-    // Footer
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'italic');
-    const pageCount = doc.getNumberOfPages();
-    for (let i = 1; i <= pageCount; i++) {
+    // Footer on all pages
+    const totalPages = doc.getNumberOfPages();
+    for (let i = 1; i <= totalPages; i++) {
       doc.setPage(i);
-      doc.text(
-        `Halaman ${i} dari ${pageCount} | Dibuat: ${new Date().toLocaleDateString('id-ID')}`,
-        20,
-        285
-      );
+      
+      // Footer background
+      doc.setFillColor(245, 245, 245);
+      doc.rect(0, pageHeight - 20, pageWidth, 20, 'F');
+      
+      // Footer line
+      doc.setDrawColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+      doc.setLineWidth(0.5);
+      doc.line(15, pageHeight - 19, pageWidth - 15, pageHeight - 19);
+      
+      // Footer content
+      doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+      doc.setFontSize(7);
+      doc.setFont('helvetica', 'normal');
+      doc.text('MMPI-2 Sistem Klinis © 2026', 15, pageHeight - 13);
+      doc.text('Dokumen ini bersifat rahasia dan hanya untuk keperluan klinis', 15, pageHeight - 8);
+      
+      doc.setFontSize(7);
+      doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - 15, pageHeight - 10, { align: 'right' });
     }
 
     const pdfBlob = doc.output('blob');

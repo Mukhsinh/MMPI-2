@@ -21,6 +21,7 @@ interface PsychogramChartProps {
 }
 
 const ELEVATED_THRESHOLD = 65;
+const CLINICAL_THRESHOLD = 70; // Threshold untuk signifikansi klinis tinggi
 
 export function PsychogramChart({
   data,
