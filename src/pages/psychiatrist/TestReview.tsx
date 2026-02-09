@@ -4,7 +4,7 @@ import { ArrowLeft, CheckCircle, Flag } from 'lucide-react';
 import { useQueue } from '../../hooks/useQueue';
 import { supabase } from '../../lib/supabase';
 import QueueNotes from '../../components/queue/QueueNotes';
-import PsychogramChart from '../../components/psychogram/PsychogramChart';
+import { PsychogramChart } from '../../components/psychogram/PsychogramChart';
 
 export default function TestReview() {
   const { testId } = useParams<{ testId: string }>();

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PsychogramChart, PsychogramData } from './PsychogramChart';
+import { PsychogramChart, type PsychogramData } from './PsychogramChart';
 import { PsychogramWithExport } from './PsychogramExport';
 
 interface MultiSessionComparisonProps {

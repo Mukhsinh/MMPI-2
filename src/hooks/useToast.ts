@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { ToastType } from '../components/common/Toast';
+import type { ToastType } from '../components/common/Toast';
 
 interface ToastItem {
   id: string;

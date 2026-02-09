@@ -488,5 +488,3 @@ function OnlineTestPage() {
 }
 
 export default OnlineTestPage;
-
-export default OnlineTestPage;

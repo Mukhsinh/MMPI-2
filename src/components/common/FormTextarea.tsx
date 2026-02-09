@@ -1,4 +1,4 @@
-import { forwardRef, TextareaHTMLAttributes, useState } from 'react';
+import { forwardRef, type TextareaHTMLAttributes, useState } from 'react';
 import { Icon } from '../Icon';
 
 interface FormTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
