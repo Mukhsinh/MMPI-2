@@ -132,6 +132,39 @@ export async function deleteBatch(batchId: string): Promise<void> {
 }
 
 /**
+ * Archive batch
+ * Requirements: 2.4
+ */
+export async function archiveBatch(batchId: string): Promise<Batch> {
+  const { data: { user } } = await supabase.auth.getUser();
+  
+  if (!user) {
+    throw new Error('User tidak terautentikasi');
+  }
+
+  const { data: batch, error } = await supabase
+    .from('batches')
+    .update({
+      status: 'archived',
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', batchId)
+    .select()
+    .single();
+
+  if (error) {
+    throw new Error(`Gagal mengarsipkan batch: ${error.message}`);
+  }
+
+  // Log batch archive
+  await logAction(user.id, 'update', 'batch', batchId, {
+    action: 'archived',
+  });
+
+  return batch;
+}
+
+/**
  * Mendapatkan semua batches
  * Requirements: 2.3
  */

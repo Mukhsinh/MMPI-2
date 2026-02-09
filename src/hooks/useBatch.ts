@@ -6,6 +6,7 @@ import {
   createBatch,
   updateBatch,
   deleteBatch,
+  archiveBatch,
   type Batch,
   type BatchStatistics,
   type CreateBatchData,
@@ -51,6 +52,12 @@ export function useBatches(includeArchived: boolean = false) {
     await fetchBatches();
   };
 
+  const archive = async (batchId: string) => {
+    const batch = await archiveBatch(batchId);
+    await fetchBatches();
+    return batch;
+  };
+
   return {
     batches,
     loading,
@@ -59,6 +66,7 @@ export function useBatches(includeArchived: boolean = false) {
     create,
     update,
     remove,
+    archive,
   };
 }
 

@@ -6,12 +6,14 @@ import { Icon } from '../../components/Icon';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorModal } from '../../components/common/ErrorModal';
 import { createErrorResponse } from '../../utils/errors';
+import { updateBatch } from '../../services/batch.service';
 
 export function BatchList() {
     const navigate = useNavigate();
     const [includeArchived, setIncludeArchived] = useState(false);
     const { batches, loading, error, refresh } = useBatches(includeArchived);
     const [searchQuery, setSearchQuery] = useState('');
+    const [archiving, setArchiving] = useState<string | null>(null);
 
     const filteredBatches = batches.filter(batch => 
         batch.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -24,6 +26,24 @@ export function BatchList() {
 
     const handleViewBatch = (batchId: string) => {
         navigate(`/batches/${batchId}`);
+    };
+
+    const handleArchiveBatch = async (batchId: string, e: React.MouseEvent) => {
+        e.stopPropagation();
+        
+        if (!confirm('Apakah Anda yakin ingin mengarsipkan batch ini?')) {
+            return;
+        }
+
+        try {
+            setArchiving(batchId);
+            await updateBatch(batchId, { status: 'archived' });
+            await refresh();
+        } catch (err) {
+            alert(err instanceof Error ? err.message : 'Gagal mengarsipkan batch');
+        } finally {
+            setArchiving(null);
+        }
     };
 
     const formatDate = (dateString: string | null) => {
@@ -134,7 +154,7 @@ export function BatchList() {
                         </label>
                     </div>
 
-                    {/* Batch Grid */}
+                    {/* Batch List */}
                     {filteredBatches.length === 0 ? (
                         <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-white p-12 dark:border-slate-800 dark:bg-slate-900">
                             <Icon name="folder_open" className="mb-4 text-6xl text-slate-300 dark:text-slate-700" />
@@ -158,45 +178,58 @@ export function BatchList() {
                             )}
                         </div>
                     ) : (
-                        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        <div className="space-y-2">
                             {filteredBatches.map((batch) => (
                                 <div
                                     key={batch.id}
-                                    onClick={() => handleViewBatch(batch.id)}
-                                    className="group cursor-pointer rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                                    className="group flex items-center gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
                                 >
-                                    <div className="flex items-start justify-between">
-                                        <div className="flex-1">
-                                            <h3 className="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-primary">
-                                                {batch.name}
-                                            </h3>
-                                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 line-clamp-2">
-                                                {batch.description || 'Tidak ada deskripsi'}
-                                            </p>
-                                        </div>
+                                    {/* Status Badge */}
+                                    <div className="flex-shrink-0">
                                         {getStatusBadge(batch.status || 'active')}
                                     </div>
 
-                                    <div className="mt-4 space-y-2">
-                                        <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                                            <Icon name="calendar_today" className="!text-[18px] text-slate-400" />
-                                            <span>Dibuat: {formatDate(batch.created_at || new Date().toISOString())}</span>
-                                        </div>
-                                        <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                                            <Icon name="groups" className="!text-[18px] text-slate-400" />
-                                            <span>Peserta akan dimuat...</span>
+                                    {/* Batch Info */}
+                                    <div 
+                                        className="flex-1 cursor-pointer"
+                                        onClick={() => handleViewBatch(batch.id)}
+                                    >
+                                        <h3 className="text-base font-semibold text-slate-900 dark:text-white group-hover:text-primary">
+                                            {batch.name}
+                                        </h3>
+                                        <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400 line-clamp-1">
+                                            {batch.description || 'Tidak ada deskripsi'}
+                                        </p>
+                                        <div className="mt-2 flex items-center gap-4 text-xs text-slate-600 dark:text-slate-300">
+                                            <div className="flex items-center gap-1.5">
+                                                <Icon name="calendar_today" className="!text-[16px] text-slate-400" />
+                                                <span>{formatDate(batch.created_at || new Date().toISOString())}</span>
+                                            </div>
+                                            <div className="flex items-center gap-1.5">
+                                                <Icon name="groups" className="!text-[16px] text-slate-400" />
+                                                <span>Peserta akan dimuat...</span>
+                                            </div>
                                         </div>
                                     </div>
 
-                                    <div className="mt-4 flex items-center justify-end gap-2">
+                                    {/* Actions */}
+                                    <div className="flex items-center gap-2">
+                                        {batch.status !== 'archived' && (
+                                            <button
+                                                onClick={(e) => handleArchiveBatch(batch.id, e)}
+                                                disabled={archiving === batch.id}
+                                                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                                                title="Arsipkan batch"
+                                            >
+                                                <Icon name="archive" className="!text-[20px]" />
+                                            </button>
+                                        )}
                                         <button
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                handleViewBatch(batch.id);
-                                            }}
-                                            className="text-sm font-medium text-primary hover:text-blue-700 dark:text-blue-400"
+                                            onClick={() => handleViewBatch(batch.id)}
+                                            className="rounded-lg p-2 text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20"
+                                            title="Lihat detail"
                                         >
-                                            Lihat Detail →
+                                            <Icon name="arrow_forward" className="!text-[20px]" />
                                         </button>
                                     </div>
                                 </div>

@@ -59,10 +59,10 @@ export function Sidebar() {
 
     const SidebarContent = () => (
         <>
-            <div className="flex h-14 sm:h-16 items-center border-b border-slate-200 px-4 sm:px-6 dark:border-slate-800">
+            <div className="flex h-14 sm:h-16 items-center border-b border-emerald-700 px-4 sm:px-6 dark:border-emerald-800">
                 <div className="flex flex-col">
-                    <h1 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">MMPI-2 System</h1>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">Psychometric Admin</span>
+                    <h1 className="text-base sm:text-lg font-bold tracking-tight text-white">MMPI-2 System</h1>
+                    <span className="text-xs text-emerald-100">Psychometric Admin</span>
                 </div>
             </div>
             <nav className="flex-1 overflow-y-auto px-3 py-4 custom-scrollbar">
@@ -76,8 +76,8 @@ export function Sidebar() {
                                 clsx(
                                     "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors tap-target",
                                     isActive
-                                        ? "bg-primary/10 text-primary"
-                                        : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                                        ? "bg-emerald-700 text-white"
+                                        : "text-emerald-50 hover:bg-emerald-700 hover:text-white"
                                 )
                             }
                         >
@@ -93,7 +93,7 @@ export function Sidebar() {
 
                 {visibleAssessmentItems.length > 0 && (
                     <div className="mt-8">
-                        <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-emerald-100">
                             Assessments
                         </h3>
                         <div className="space-y-1">
@@ -106,8 +106,8 @@ export function Sidebar() {
                                         clsx(
                                             "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors tap-target",
                                             isActive
-                                                ? "bg-primary/10 text-primary"
-                                                : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                                                ? "bg-emerald-700 text-white"
+                                                : "text-emerald-50 hover:bg-emerald-700 hover:text-white"
                                         )
                                     }
                                 >
@@ -125,7 +125,7 @@ export function Sidebar() {
                 
                 {visibleSettingsItems.length > 0 && (
                     <div className="mt-8">
-                        <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-emerald-100">
                             Pengaturan
                         </h3>
                         <div className="space-y-1">
@@ -138,8 +138,8 @@ export function Sidebar() {
                                         clsx(
                                             "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors tap-target",
                                             isActive
-                                                ? "bg-primary/10 text-primary"
-                                                : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                                                ? "bg-emerald-700 text-white"
+                                                : "text-emerald-50 hover:bg-emerald-700 hover:text-white"
                                         )
                                     }
                                 >
@@ -157,7 +157,7 @@ export function Sidebar() {
                 
                 {visibleHelpItems.length > 0 && (
                     <div className="mt-8">
-                        <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-emerald-100">
                             Bantuan
                         </h3>
                         <div className="space-y-1">
@@ -170,8 +170,8 @@ export function Sidebar() {
                                         clsx(
                                             "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors tap-target",
                                             isActive
-                                                ? "bg-primary/10 text-primary"
-                                                : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                                                ? "bg-emerald-700 text-white"
+                                                : "text-emerald-50 hover:bg-emerald-700 hover:text-white"
                                         )
                                     }
                                 >
@@ -189,16 +189,16 @@ export function Sidebar() {
                 
 
             </nav>
-            <div className="border-t border-slate-200 p-3 sm:p-4 dark:border-slate-800">
+            <div className="border-t border-emerald-700 p-3 sm:p-4 dark:border-emerald-800">
                 <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-primary/10 text-primary flex-shrink-0">
+                    <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-emerald-700 text-white flex-shrink-0">
                         <Icon name="person" className="text-sm" />
                     </div>
                     <div className="flex flex-col min-w-0 flex-1">
-                        <span className="text-sm font-medium text-slate-900 dark:text-white truncate">
+                        <span className="text-sm font-medium text-white truncate">
                             {user?.full_name || 'User'}
                         </span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400 capitalize">
+                        <span className="text-xs text-emerald-100 capitalize">
                             {user?.role || 'Guest'}
                         </span>
                     </div>
@@ -210,7 +210,7 @@ export function Sidebar() {
     return (
         <>
             {/* Desktop Sidebar */}
-            <aside className="hidden w-64 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:flex">
+            <aside className="hidden w-64 flex-col border-r border-emerald-200 bg-emerald-600 dark:border-emerald-800 dark:bg-emerald-900 lg:flex">
                 <SidebarContent />
             </aside>
 
@@ -227,18 +227,18 @@ export function Sidebar() {
             {/* Mobile Sidebar */}
             <aside 
                 className={clsx(
-                    "fixed inset-y-0 left-0 z-50 w-64 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:hidden transition-transform duration-300",
+                    "fixed inset-y-0 left-0 z-50 w-64 flex-col border-r border-emerald-200 bg-emerald-600 dark:border-emerald-800 dark:bg-emerald-900 lg:hidden transition-transform duration-300",
                     isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
                 )}
             >
-                <div className="flex h-14 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
+                <div className="flex h-14 items-center justify-between border-b border-emerald-700 px-4 dark:border-emerald-800">
                     <div className="flex flex-col">
-                        <h1 className="text-base font-bold tracking-tight text-slate-900 dark:text-white">MMPI-2 System</h1>
-                        <span className="text-xs text-slate-500 dark:text-slate-400">Psychometric Admin</span>
+                        <h1 className="text-base font-bold tracking-tight text-white">MMPI-2 System</h1>
+                        <span className="text-xs text-emerald-100">Psychometric Admin</span>
                     </div>
                     <button
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+                        className="rounded-lg p-2 text-emerald-100 hover:bg-emerald-700"
                     >
                         <Icon name="close" />
                     </button>
@@ -254,8 +254,8 @@ export function Sidebar() {
                                     clsx(
                                         "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors tap-target",
                                         isActive
-                                            ? "bg-primary/10 text-primary"
-                                            : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                                            ? "bg-emerald-700 text-white"
+                                            : "text-emerald-50 hover:bg-emerald-700 hover:text-white"
                                     )
                                 }
                             >
@@ -271,7 +271,7 @@ export function Sidebar() {
                     
                     {visibleAssessmentItems.length > 0 && (
                         <div className="mt-8">
-                            <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-emerald-100">
                                 Assessments
                             </h3>
                             <div className="space-y-1">
@@ -284,8 +284,8 @@ export function Sidebar() {
                                             clsx(
                                                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors tap-target",
                                                 isActive
-                                                    ? "bg-primary/10 text-primary"
-                                                    : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                                                    ? "bg-emerald-700 text-white"
+                                                    : "text-emerald-50 hover:bg-emerald-700 hover:text-white"
                                             )
                                         }
                                     >
@@ -303,7 +303,7 @@ export function Sidebar() {
 
                     {visibleSettingsItems.length > 0 && (
                         <div className="mt-8">
-                            <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-emerald-100">
                                 Pengaturan
                             </h3>
                             <div className="space-y-1">
@@ -316,8 +316,8 @@ export function Sidebar() {
                                             clsx(
                                                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors tap-target",
                                                 isActive
-                                                    ? "bg-primary/10 text-primary"
-                                                    : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                                                    ? "bg-emerald-700 text-white"
+                                                    : "text-emerald-50 hover:bg-emerald-700 hover:text-white"
                                             )
                                         }
                                     >
@@ -333,16 +333,16 @@ export function Sidebar() {
                         </div>
                     )}
                 </nav>
-                <div className="border-t border-slate-200 p-4 dark:border-slate-800">
+                <div className="border-t border-emerald-700 p-4 dark:border-emerald-800">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary flex-shrink-0">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-700 text-white flex-shrink-0">
                             <Icon name="person" className="text-sm" />
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
-                            <span className="text-sm font-medium text-slate-900 dark:text-white truncate">
+                            <span className="text-sm font-medium text-white truncate">
                                 {user?.full_name || 'User'}
                             </span>
-                            <span className="text-xs text-slate-500 dark:text-slate-400 capitalize">
+                            <span className="text-xs text-emerald-100 capitalize">
                                 {user?.role || 'Guest'}
                             </span>
                         </div>
