@@ -12,7 +12,9 @@ import { BatchDashboard } from './pages/batches/BatchDashboard';
 import { OMRProcessor } from './pages/batches/OMRProcessor';
 import { PatientList } from './pages/patients/PatientList';
 import { PatientProfile } from './pages/patients/PatientProfile';
+import { PatientCreate } from './pages/patients/PatientCreate';
 import { OnlineTest } from './pages/test/OnlineTest';
+import { OnlineTestPreview } from './pages/assessments/OnlineTestPreview';
 import { ReportList } from './pages/reports/ReportList';
 import { ClinicalReport } from './pages/reports/ClinicalReport';
 import { LJKGenerator } from './pages/tools/LJKGenerator';
@@ -62,7 +64,7 @@ function App() {
             } />
             <Route path="/assessments/online-test" element={
               <RoleGuard allowedRoles={['operator', 'admin', 'psikiater']}>
-                <OnlineTest />
+                <OnlineTestPreview />
               </RoleGuard>
             } />
             <Route path="/assessments/omr-scan" element={
@@ -141,6 +143,11 @@ function App() {
             <Route path="/patients" element={
               <RoleGuard allowedRoles={['psikiater', 'admin']}>
                 <PatientList />
+              </RoleGuard>
+            } />
+            <Route path="/patients/new" element={
+              <RoleGuard allowedRoles={['psikiater', 'admin']}>
+                <PatientCreate />
               </RoleGuard>
             } />
             <Route path="/patients/:id" element={

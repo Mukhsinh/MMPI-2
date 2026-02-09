@@ -1769,3 +1769,193 @@ export async function revokeLegalReport(
     };
   }
 }
+
+/**
+ * Delete a clinical report and its associated files
+ */
+export async function deleteReport(
+  reportId: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    // Get current user
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      return {
+        success: false,
+        error: 'User tidak terautentikasi'
+      };
+    }
+
+    // Get report details first
+    const { data: report, error: fetchError } = await supabase
+      .from('clinical_reports')
+      .select('*')
+      .eq('id', reportId)
+      .single();
+
+    if (fetchError || !report) {
+      return {
+        success: false,
+        error: 'Laporan tidak ditemukan'
+      };
+    }
+
+    // Check if report is published legal report
+    if (report.published && report.report_type === 'forensic') {
+      return {
+        success: false,
+        error: 'Laporan legal yang telah dipublikasikan tidak dapat dihapus. Gunakan fungsi revoke sebagai gantinya.'
+      };
+    }
+
+    // Delete PDF file from storage if exists
+    if (report.pdf_url) {
+      try {
+        const urlParts = report.pdf_url.split('/');
+        const fileName = urlParts[urlParts.length - 1];
+        const folder = report.report_type === 'forensic' ? 'legal-reports' : 'reports';
+        
+        await supabase.storage
+          .from('reports')
+          .remove([`${folder}/${fileName}`]);
+      } catch (storageError) {
+        console.error('Error deleting PDF from storage:', storageError);
+        // Continue with database deletion even if storage deletion fails
+      }
+    }
+
+    // Delete report from database
+    const { error: deleteError } = await supabase
+      .from('clinical_reports')
+      .delete()
+      .eq('id', reportId);
+
+    if (deleteError) {
+      return {
+        success: false,
+        error: 'Gagal menghapus laporan dari database'
+      };
+    }
+
+    // Log deletion
+    await logAction(
+      user.id,
+      'delete',
+      'clinical_report',
+      reportId,
+      {
+        test_session_id: report.test_session_id,
+        report_type: report.report_type
+      }
+    );
+
+    return { success: true };
+  } catch (error) {
+    console.error('Error in deleteReport:', error);
+    return {
+      success: false,
+      error: 'Terjadi kesalahan saat menghapus laporan'
+    };
+  }
+}
+
+/**
+ * Delete all reports for a test session
+ */
+export async function deleteReportsByTestSession(
+  testSessionId: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    // Get current user
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      return {
+        success: false,
+        error: 'User tidak terautentikasi'
+      };
+    }
+
+    // Get all reports for this test session
+    const { data: reports, error: fetchError } = await supabase
+      .from('clinical_reports')
+      .select('*')
+      .eq('test_session_id', testSessionId);
+
+    if (fetchError) {
+      return {
+        success: false,
+        error: 'Gagal memuat data laporan'
+      };
+    }
+
+    if (!reports || reports.length === 0) {
+      return {
+        success: true // No reports to delete
+      };
+    }
+
+    // Check if any report is a published legal report
+    const hasPublishedLegal = reports.some(
+      r => r.published && r.report_type === 'forensic'
+    );
+
+    if (hasPublishedLegal) {
+      return {
+        success: false,
+        error: 'Terdapat laporan legal yang telah dipublikasikan. Laporan tersebut tidak dapat dihapus.'
+      };
+    }
+
+    // Delete PDF files from storage
+    for (const report of reports) {
+      if (report.pdf_url) {
+        try {
+          const urlParts = report.pdf_url.split('/');
+          const fileName = urlParts[urlParts.length - 1];
+          const folder = report.report_type === 'forensic' ? 'legal-reports' : 'reports';
+          
+          await supabase.storage
+            .from('reports')
+            .remove([`${folder}/${fileName}`]);
+        } catch (storageError) {
+          console.error('Error deleting PDF from storage:', storageError);
+          // Continue with next file
+        }
+      }
+    }
+
+    // Delete all reports from database
+    const { error: deleteError } = await supabase
+      .from('clinical_reports')
+      .delete()
+      .eq('test_session_id', testSessionId);
+
+    if (deleteError) {
+      return {
+        success: false,
+        error: 'Gagal menghapus laporan dari database'
+      };
+    }
+
+    // Log deletion
+    await logAction(
+      user.id,
+      'delete_all_reports',
+      'test_session',
+      testSessionId,
+      {
+        report_count: reports.length
+      }
+    );
+
+    return { success: true };
+  } catch (error) {
+    console.error('Error in deleteReportsByTestSession:', error);
+    return {
+      success: false,
+      error: 'Terjadi kesalahan saat menghapus laporan'
+    };
+  }
+}

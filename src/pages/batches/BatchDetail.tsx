@@ -438,6 +438,16 @@ export function BatchDetail() {
                                                 </td>
                                                 <td className="whitespace-nowrap px-6 py-4 text-right">
                                                     <div className="flex items-center justify-end gap-2">
+                                                        {participant.test_status === 'completed' && participant.test_session_id && (
+                                                            <button 
+                                                                onClick={() => navigate(`/reports/${participant.test_session_id}`)}
+                                                                className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-primary hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-900/20"
+                                                                title="Lihat Laporan"
+                                                            >
+                                                                <span className="material-symbols-outlined !text-[18px]">description</span>
+                                                                Lihat Laporan
+                                                            </button>
+                                                        )}
                                                         <button 
                                                             onClick={() => handleEditParticipant(participant)}
                                                             className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"

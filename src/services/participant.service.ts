@@ -27,6 +27,7 @@ export interface Participant {
   test_started_at: string | null;
   test_completed_at: string | null;
   created_at: string | null;
+  test_session_id?: string | null;
 }
 
 /**
@@ -105,7 +106,10 @@ export async function getParticipantsByBatch(
 ): Promise<Participant[]> {
   const { data: participants, error } = await supabase
     .from('participants')
-    .select('*')
+    .select(`
+      *,
+      test_sessions!test_sessions_participant_id_fkey(id)
+    `)
     .eq('batch_id', batchId)
     .order('created_at', { ascending: false });
 
@@ -113,7 +117,21 @@ export async function getParticipantsByBatch(
     throw new Error(`Gagal mengambil participants: ${error.message}`);
   }
 
-  return (participants || []) as Participant[];
+  // Map test_session_id from the joined data
+  const mappedParticipants = (participants || []).map((p: any) => {
+    const testSessions = p.test_sessions;
+    const testSessionId = Array.isArray(testSessions) && testSessions.length > 0 
+      ? testSessions[0].id 
+      : null;
+    
+    return {
+      ...p,
+      test_session_id: testSessionId,
+      test_sessions: undefined, // Remove the joined data
+    } as Participant;
+  });
+
+  return mappedParticipants;
 }
 
 /**
