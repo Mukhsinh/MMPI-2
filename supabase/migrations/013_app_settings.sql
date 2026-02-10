@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS app_settings (
   institution_name TEXT,
   institution_address TEXT,
   responsible_doctor TEXT,
-  footer_text TEXT DEFAULT '© 2024 Portal Asesmen Nasional. All rights reserved.',
+  footer_text TEXT DEFAULT 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.',
   logo_url TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
@@ -18,7 +18,7 @@ VALUES (
   'Portal Asesmen Nasional',
   '',
   '',
-  '© 2024 Portal Asesmen Nasional. All rights reserved.'
+  'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.'
 ) ON CONFLICT DO NOTHING;
 
 -- Enable RLS

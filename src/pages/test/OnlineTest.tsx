@@ -44,12 +44,18 @@ export function OnlineTest() {
 
     const handleAnswer = async (answer: boolean) => {
         if (!currentQuestion) return;
-        await saveAnswer(currentQuestion.number, answer);
         
-        // Auto-advance to next question
-        setTimeout(() => {
-            goToNextQuestion();
-        }, 300);
+        try {
+            await saveAnswer(currentQuestion.number, answer);
+            
+            // Auto-advance to next question after successful save
+            setTimeout(() => {
+                goToNextQuestion();
+            }, 300);
+        } catch (err) {
+            console.error('Error saving answer:', err);
+            alert('Gagal menyimpan jawaban. Silakan coba lagi.');
+        }
     };
 
     const toggleFlag = () => {
@@ -66,14 +72,20 @@ export function OnlineTest() {
     };
 
     const handleSubmit = async () => {
-        const result = await submitTest();
-        if (result.success) {
-            // Redirect ke halaman hasil klinis setelah test selesai
-            navigate(`/clinical-results?token=${token}`);
-        } else {
-            alert(result.error || 'Gagal menyelesaikan tes');
+        try {
+            const result = await submitTest();
+            if (result.success) {
+                // Redirect ke halaman hasil klinis setelah test selesai
+                navigate(`/clinical-results?token=${token}`);
+            } else {
+                alert(result.error || 'Gagal menyelesaikan tes. Silakan coba lagi.');
+            }
+        } catch (err) {
+            console.error('Error submitting test:', err);
+            alert('Terjadi kesalahan saat menyelesaikan tes. Silakan coba lagi.');
+        } finally {
+            setShowSubmitModal(false);
         }
-        setShowSubmitModal(false);
     };
 
     // Loading state

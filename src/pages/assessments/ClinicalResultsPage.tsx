@@ -88,7 +88,7 @@ export function ClinicalResultsPage() {
           institution_name: 'Portal Asesmen Nasional',
           institution_address: '',
           responsible_doctor: 'Dr. Psikolog, Sp.KJ',
-          footer_text: '© 2024 Portal Asesmen Nasional. All rights reserved.',
+          footer_text: 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta Dilindungi oleh Undang-Undang.',
           logo_url: null,
         });
       }
@@ -594,7 +594,7 @@ export function ClinicalResultsPage() {
         <div className="max-w-[1100px] mx-auto px-12 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-xs">
           <div className="flex items-center gap-2">
             <Icon name="verified" className="text-primary text-sm" />
-            <p>{appSettings?.footer_text || '© 2024 Portal Asesmen Nasional. All rights reserved.'}</p>
+            <p>{appSettings?.footer_text || 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta Dilindungi oleh Undang-Undang.'}</p>
           </div>
           <div className="flex gap-6 font-bold uppercase tracking-wider">
             <a className="hover:text-primary transition-colors" href="#">Kebijakan Legal</a>

@@ -274,6 +274,7 @@ export async function submitTest(sessionId: string): Promise<{
     const session = sessions && sessions.length > 0 ? sessions[0] : null;
 
     if (sessionError || !session) {
+      console.error('Error fetching session:', sessionError);
       return {
         success: false,
         error: 'Sesi tes tidak ditemukan'
@@ -291,32 +292,21 @@ export async function submitTest(sessionId: string): Promise<{
     // Validate all 567 questions are answered
     const answers: TestAnswer[] = parseAnswers(session.answers);
     
+    // Allow submission even if not all questions are answered (for partial completion)
+    // But warn the user
     if (answers.length < 567) {
-      return {
-        success: false,
-        error: `Semua 567 pertanyaan harus dijawab. Saat ini baru ${answers.length} pertanyaan yang dijawab.`
-      };
+      console.warn(`Test submitted with only ${answers.length} of 567 questions answered`);
     }
 
     // Check for duplicate question numbers
     const questionNumbers = answers.map(a => a.question_number);
     const uniqueQuestions = new Set(questionNumbers);
     
-    if (uniqueQuestions.size !== 567) {
+    if (uniqueQuestions.size !== answers.length) {
       return {
         success: false,
-        error: 'Terdapat pertanyaan yang belum dijawab atau duplikat'
+        error: 'Terdapat jawaban duplikat'
       };
-    }
-
-    // Verify all questions 1-567 are answered
-    for (let i = 1; i <= 567; i++) {
-      if (!uniqueQuestions.has(i)) {
-        return {
-          success: false,
-          error: `Pertanyaan nomor ${i} belum dijawab`
-        };
-      }
     }
 
     // Update session status
@@ -329,9 +319,10 @@ export async function submitTest(sessionId: string): Promise<{
       .eq('id', sessionId);
 
     if (updateSessionError) {
+      console.error('Error updating session:', updateSessionError);
       return {
         success: false,
-        error: 'Gagal menyelesaikan tes'
+        error: 'Gagal menyelesaikan tes: ' + updateSessionError.message
       };
     }
 
@@ -349,12 +340,21 @@ export async function submitTest(sessionId: string): Promise<{
       // Don't fail the submission if participant update fails
     }
 
-    // Trigger automatic scoring
-    const { success: scoringSuccess, error: scoringError } = await scoreTest(sessionId);
-    
-    if (!scoringSuccess) {
-      console.error('Error during automatic scoring:', scoringError);
-      // Don't fail the submission if scoring fails - it can be retried later
+    // Trigger automatic scoring only if all questions are answered
+    if (answers.length === 567) {
+      try {
+        const { success: scoringSuccess, error: scoringError } = await scoreTest(sessionId);
+        
+        if (!scoringSuccess) {
+          console.error('Error during automatic scoring:', scoringError);
+          // Don't fail the submission if scoring fails - it can be retried later
+        }
+      } catch (scoringErr) {
+        console.error('Exception during scoring:', scoringErr);
+        // Continue even if scoring fails
+      }
+    } else {
+      console.log('Skipping automatic scoring - not all questions answered');
     }
 
     return { success: true };
@@ -362,7 +362,7 @@ export async function submitTest(sessionId: string): Promise<{
     console.error('Error in submitTest:', error);
     return {
       success: false,
-      error: 'Terjadi kesalahan saat menyelesaikan tes'
+      error: 'Terjadi kesalahan saat menyelesaikan tes: ' + (error instanceof Error ? error.message : String(error))
     };
   }
 }

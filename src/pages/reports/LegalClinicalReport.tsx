@@ -28,7 +28,7 @@ export function LegalClinicalReport() {
     institution_name: 'Portal Asesmen Nasional',
     institution_address: '',
     responsible_doctor: 'DR. Dr. Hendra Wijaya, Sp.KJ',
-    footer_text: '© 2026 Portal Asesmen Nasional. All rights reserved.',
+    footer_text: 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.',
     logo_url: null
   });
 

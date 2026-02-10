@@ -20,7 +20,7 @@ export function AppSettings() {
     institution_name: '',
     institution_address: '',
     responsible_doctor: '',
-    footer_text: '© 2024 Portal Asesmen Nasional. All rights reserved.',
+    footer_text: 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.',
     logo_url: null,
   });
   const [loading, setLoading] = useState(true);
@@ -277,7 +277,7 @@ export function AppSettings() {
                   value={settings.footer_text}
                   onChange={(e) => setSettings({ ...settings, footer_text: e.target.value })}
                   className="w-full rounded-lg border-slate-300 bg-white px-4 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                  placeholder="© 2024 Portal Asesmen Nasional"
+                  placeholder="MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang."
                 />
               </div>
             </div>

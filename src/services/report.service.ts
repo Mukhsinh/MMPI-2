@@ -38,7 +38,7 @@ async function getAppSettings(): Promise<AppSettings> {
       institution_name: 'Portal Asesmen Nasional',
       institution_address: null,
       responsible_doctor: null,
-      footer_text: '© 2024 Portal Asesmen Nasional. All rights reserved.',
+      footer_text: 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.',
       logo_url: null,
     };
   }
@@ -742,7 +742,7 @@ export async function generatePDFReport(
       institution_name: 'Portal Asesmen Nasional',
       institution_address: '',
       responsible_doctor: 'Dokter Penanggung Jawab',
-      footer_text: '© 2026 Portal Asesmen Nasional. All rights reserved.'
+      footer_text: 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.'
     };
 
     doc.setFillColor(245, 245, 245);
@@ -820,7 +820,7 @@ export async function generatePDFReport(
       
       // Center - Footer text
       doc.setFontSize(6);
-      doc.text(appSettings.footer_text || '© 2026 Portal Asesmen Nasional', pageWidth / 2, pageHeight - 10, { align: 'center' });
+      doc.text(appSettings.footer_text || 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.', pageWidth / 2, pageHeight - 10, { align: 'center' });
       
       // Right side - Page number
       doc.setFontSize(7);
@@ -1320,7 +1320,7 @@ async function generateLegalReportPDF(
       institution_name: 'Portal Asesmen Nasional',
       institution_address: '',
       responsible_doctor: 'Dokter Penanggung Jawab',
-      footer_text: '© 2026 Portal Asesmen Nasional. All rights reserved.'
+      footer_text: 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.'
     };
 
     addText('PENANDATANGANAN DAN SERTIFIKASI', 20, 14, true);
@@ -1425,7 +1425,7 @@ async function generateLegalReportPDF(
       doc.setFontSize(7);
       doc.text(`Halaman ${i} dari ${pageCount}`, 195, 278, { align: 'right' });
       doc.setFontSize(6);
-      doc.text(legalSettings.footer_text || '© 2026 Portal Asesmen Nasional', 195, 283, { align: 'right' });
+      doc.text(legalSettings.footer_text || 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.', 195, 283, { align: 'right' });
     }
 
     const pdfBlob = doc.output('blob');

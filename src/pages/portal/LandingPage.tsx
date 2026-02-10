@@ -329,7 +329,7 @@ export function LandingPage() {
       <footer className="border-t border-slate-200 bg-white/80 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/80 mt-16">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="text-center text-sm text-slate-600 dark:text-slate-400">
-            <p>© 2024 MMPI-2 Assessment System. Semua hak dilindungi.</p>
+            <p>MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.</p>
             <p className="mt-2">
               Sistem ini menggunakan standar keamanan dan privasi data yang ketat sesuai dengan regulasi yang berlaku.
             </p>

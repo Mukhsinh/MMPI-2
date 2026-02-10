@@ -64,63 +64,97 @@ export function useTest(token: string | null) {
 
   // Save answer with auto-save
   const handleSaveAnswer = useCallback(async (questionNumber: number, answer: boolean) => {
-    if (!session) return;
-
-    setSaving(true);
-    const result = await saveAnswer(session.id, questionNumber, answer);
-
-    if (result.success) {
-      // Update local session state
-      setSession(prev => {
-        if (!prev) return prev;
-
-        try {
-          const answers = Array.isArray(prev.answers) ? [...prev.answers] : [];
-          const existingIndex = answers.findIndex((a: any) => a && a.question_number === questionNumber);
-
-          const newAnswer = {
-            question_number: questionNumber,
-            answer,
-            answered_at: new Date().toISOString()
-          };
-
-          if (existingIndex >= 0) {
-            answers[existingIndex] = newAnswer;
-          } else {
-            answers.push(newAnswer);
-          }
-
-          return { ...prev, answers: answers as any };
-        } catch (error) {
-          console.error('Error updating session state:', error);
-          return prev;
-        }
-      });
-    } else {
-      setError(result.error || 'Gagal menyimpan jawaban');
+    if (!session) {
+      console.error('No session available for saving answer');
+      return;
     }
 
-    setSaving(false);
+    setSaving(true);
+    
+    try {
+      const result = await saveAnswer(session.id, questionNumber, answer);
+
+      if (result.success) {
+        // Update local session state
+        setSession(prev => {
+          if (!prev) return prev;
+
+          try {
+            const answers = Array.isArray(prev.answers) ? [...prev.answers] : [];
+            const existingIndex = answers.findIndex((a: any) => a && a.question_number === questionNumber);
+
+            const newAnswer = {
+              question_number: questionNumber,
+              answer,
+              answered_at: new Date().toISOString()
+            };
+
+            if (existingIndex >= 0) {
+              answers[existingIndex] = newAnswer;
+            } else {
+              answers.push(newAnswer);
+            }
+
+            return { ...prev, answers: answers as any };
+          } catch (error) {
+            console.error('Error updating session state:', error);
+            return prev;
+          }
+        });
+        
+        // Clear any previous errors
+        setError(null);
+      } else {
+        console.error('Failed to save answer:', result.error);
+        setError(result.error || 'Gagal menyimpan jawaban');
+        
+        // Show user-friendly error notification
+        alert('Gagal menyimpan jawaban. Silakan coba lagi.');
+      }
+    } catch (err) {
+      console.error('Exception while saving answer:', err);
+      setError('Terjadi kesalahan saat menyimpan jawaban');
+      alert('Terjadi kesalahan saat menyimpan jawaban. Silakan coba lagi.');
+    } finally {
+      setSaving(false);
+    }
   }, [session]);
 
   // Submit test
   const handleSubmitTest = useCallback(async () => {
-    if (!session) return { success: false, error: 'Sesi tidak ditemukan' };
-
-    setSubmitting(true);
-    const result = await submitTest(session.id);
-    setSubmitting(false);
-
-    if (result.success) {
-      // Update session status
-      setSession(prev => prev ? { 
-        ...prev, 
-        status: 'completed', 
-        completed_at: new Date().toISOString() 
-      } as TestSession : prev);
+    if (!session) {
+      console.error('No session available for submission');
+      return { success: false, error: 'Sesi tidak ditemukan' };
     }
 
-    return result;
+    setSubmitting(true);
+    
+    try {
+      const result = await submitTest(session.id);
+
+      if (result.success) {
+        // Update session status
+        setSession(prev => prev ? { 
+          ...prev, 
+          status: 'completed', 
+          completed_at: new Date().toISOString() 
+        } as TestSession : prev);
+        
+        console.log('Test submitted successfully');
+      } else {
+        console.error('Failed to submit test:', result.error);
+      }
+
+      return result;
+    } catch (err) {
+      console.error('Exception while submitting test:', err);
+      return { 
+        success: false, 
+        error: 'Terjadi kesalahan saat mengirim tes: ' + (err instanceof Error ? err.message : String(err))
+      };
+    } finally {
+      setSubmitting(false);
+    }
   }, [session]);
 
   // Navigation
