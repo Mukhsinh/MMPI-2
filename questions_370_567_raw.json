@@ -1,0 +1,794 @@
+[
+  {
+    "number": 370,
+    "response": "2"
+  },
+  {
+    "number": 371,
+    "response": "2"
+  },
+  {
+    "number": 372,
+    "response": "1"
+  },
+  {
+    "number": 373,
+    "response": "1"
+  },
+  {
+    "number": 374,
+    "response": "1"
+  },
+  {
+    "number": 375,
+    "response": "2"
+  },
+  {
+    "number": 376,
+    "response": "2"
+  },
+  {
+    "number": 377,
+    "response": "2"
+  },
+  {
+    "number": 378,
+    "response": "2"
+  },
+  {
+    "number": 379,
+    "response": "2"
+  },
+  {
+    "number": 380,
+    "response": "2"
+  },
+  {
+    "number": 381,
+    "response": "2"
+  },
+  {
+    "number": 382,
+    "response": "1"
+  },
+  {
+    "number": 383,
+    "response": "2"
+  },
+  {
+    "number": 384,
+    "response": "1"
+  },
+  {
+    "number": 385,
+    "response": "1"
+  },
+  {
+    "number": 386,
+    "response": "1"
+  },
+  {
+    "number": 387,
+    "response": "2"
+  },
+  {
+    "number": 388,
+    "response": "1"
+  },
+  {
+    "number": 389,
+    "response": "2"
+  },
+  {
+    "number": 390,
+    "response": "1"
+  },
+  {
+    "number": 391,
+    "response": "1"
+  },
+  {
+    "number": 392,
+    "response": "2"
+  },
+  {
+    "number": 393,
+    "response": "2"
+  },
+  {
+    "number": 394,
+    "response": "2"
+  },
+  {
+    "number": 395,
+    "response": "2"
+  },
+  {
+    "number": 396,
+    "response": "1"
+  },
+  {
+    "number": 397,
+    "response": "2"
+  },
+  {
+    "number": 398,
+    "response": "1"
+  },
+  {
+    "number": 399,
+    "response": "2"
+  },
+  {
+    "number": 400,
+    "response": "1"
+  },
+  {
+    "number": 401,
+    "response": "1"
+  },
+  {
+    "number": 402,
+    "response": "2"
+  },
+  {
+    "number": 403,
+    "response": "1"
+  },
+  {
+    "number": 404,
+    "response": "1"
+  },
+  {
+    "number": 405,
+    "response": "1"
+  },
+  {
+    "number": 406,
+    "response": "1"
+  },
+  {
+    "number": 407,
+    "response": "2"
+  },
+  {
+    "number": 408,
+    "response": "2"
+  },
+  {
+    "number": 409,
+    "response": "1"
+  },
+  {
+    "number": 410,
+    "response": "1"
+  },
+  {
+    "number": 411,
+    "response": "2"
+  },
+  {
+    "number": 412,
+    "response": "2"
+  },
+  {
+    "number": 413,
+    "response": "1"
+  },
+  {
+    "number": 414,
+    "response": "1"
+  },
+  {
+    "number": 415,
+    "response": "1"
+  },
+  {
+    "number": 416,
+    "response": "1"
+  },
+  {
+    "number": 417,
+    "response": "2"
+  },
+  {
+    "number": 418,
+    "response": "1"
+  },
+  {
+    "number": 419,
+    "response": "2"
+  },
+  {
+    "number": 420,
+    "response": "2"
+  },
+  {
+    "number": 421,
+    "response": "2"
+  },
+  {
+    "number": 422,
+    "response": "1"
+  },
+  {
+    "number": 423,
+    "response": "2"
+  },
+  {
+    "number": 424,
+    "response": "2"
+  },
+  {
+    "number": 425,
+    "response": "1"
+  },
+  {
+    "number": 426,
+    "response": "1"
+  },
+  {
+    "number": 427,
+    "response": "1"
+  },
+  {
+    "number": 428,
+    "response": "1"
+  },
+  {
+    "number": 429,
+    "response": "1"
+  },
+  {
+    "number": 430,
+    "response": "1"
+  },
+  {
+    "number": 431,
+    "response": "2"
+  },
+  {
+    "number": 432,
+    "response": "1"
+  },
+  {
+    "number": 433,
+    "response": "1"
+  },
+  {
+    "number": 434,
+    "response": "2"
+  },
+  {
+    "number": 435,
+    "response": "2"
+  },
+  {
+    "number": 436,
+    "response": "2"
+  },
+  {
+    "number": 437,
+    "response": "1"
+  },
+  {
+    "number": 438,
+    "response": "2"
+  },
+  {
+    "number": 439,
+    "response": "1"
+  },
+  {
+    "number": 440,
+    "response": "2"
+  },
+  {
+    "number": 441,
+    "response": "2"
+  },
+  {
+    "number": 442,
+    "response": "2"
+  },
+  {
+    "number": 443,
+    "response": "2"
+  },
+  {
+    "number": 444,
+    "response": "1"
+  },
+  {
+    "number": 445,
+    "response": "1"
+  },
+  {
+    "number": 446,
+    "response": "2"
+  },
+  {
+    "number": 447,
+    "response": "1"
+  },
+  {
+    "number": 448,
+    "response": "1"
+  },
+  {
+    "number": 449,
+    "response": "1"
+  },
+  {
+    "number": 450,
+    "response": "2"
+  },
+  {
+    "number": 451,
+    "response": "1"
+  },
+  {
+    "number": 452,
+    "response": "1"
+  },
+  {
+    "number": 453,
+    "response": "1"
+  },
+  {
+    "number": 454,
+    "response": "2"
+  },
+  {
+    "number": 455,
+    "response": "1"
+  },
+  {
+    "number": 456,
+    "response": "2"
+  },
+  {
+    "number": 457,
+    "response": "1"
+  },
+  {
+    "number": 458,
+    "response": "1"
+  },
+  {
+    "number": 459,
+    "response": "1"
+  },
+  {
+    "number": 460,
+    "response": "1"
+  },
+  {
+    "number": 461,
+    "response": "1"
+  },
+  {
+    "number": 462,
+    "response": "1"
+  },
+  {
+    "number": 463,
+    "response": "2"
+  },
+  {
+    "number": 464,
+    "response": "1"
+  },
+  {
+    "number": 465,
+    "response": "1"
+  },
+  {
+    "number": 466,
+    "response": "2"
+  },
+  {
+    "number": 467,
+    "response": "1"
+  },
+  {
+    "number": 468,
+    "response": "2"
+  },
+  {
+    "number": 469,
+    "response": "2"
+  },
+  {
+    "number": 470,
+    "response": "1"
+  },
+  {
+    "number": 471,
+    "response": "2"
+  },
+  {
+    "number": 472,
+    "response": "1"
+  },
+  {
+    "number": 473,
+    "response": "1"
+  },
+  {
+    "number": 474,
+    "response": "1"
+  },
+  {
+    "number": 475,
+    "response": "2"
+  },
+  {
+    "number": 476,
+    "response": "2"
+  },
+  {
+    "number": 477,
+    "response": "1"
+  },
+  {
+    "number": 478,
+    "response": "2"
+  },
+  {
+    "number": 479,
+    "response": "1"
+  },
+  {
+    "number": 480,
+    "response": "2"
+  },
+  {
+    "number": 481,
+    "response": "1.0"
+  },
+  {
+    "number": 482,
+    "response": "2.0"
+  },
+  {
+    "number": 483,
+    "response": "2.0"
+  },
+  {
+    "number": 484,
+    "response": "2.0"
+  },
+  {
+    "number": 485,
+    "response": "1.0"
+  },
+  {
+    "number": 486,
+    "response": "2.0"
+  },
+  {
+    "number": 487,
+    "response": "2.0"
+  },
+  {
+    "number": 488,
+    "response": "1.0"
+  },
+  {
+    "number": 489,
+    "response": "1.0"
+  },
+  {
+    "number": 490,
+    "response": "2.0"
+  },
+  {
+    "number": 491,
+    "response": "1.0"
+  },
+  {
+    "number": 492,
+    "response": "1.0"
+  },
+  {
+    "number": 493,
+    "response": "1.0"
+  },
+  {
+    "number": 494,
+    "response": "2.0"
+  },
+  {
+    "number": 495,
+    "response": "1.0"
+  },
+  {
+    "number": 496,
+    "response": "1.0"
+  },
+  {
+    "number": 497,
+    "response": "1.0"
+  },
+  {
+    "number": 498,
+    "response": "2.0"
+  },
+  {
+    "number": 499,
+    "response": "2.0"
+  },
+  {
+    "number": 500,
+    "response": "1.0"
+  },
+  {
+    "number": 501,
+    "response": "1.0"
+  },
+  {
+    "number": 502,
+    "response": "2.0"
+  },
+  {
+    "number": 503,
+    "response": "2.0"
+  },
+  {
+    "number": 504,
+    "response": "2.0"
+  },
+  {
+    "number": 505,
+    "response": "2.0"
+  },
+  {
+    "number": 506,
+    "response": "2.0"
+  },
+  {
+    "number": 507,
+    "response": "2.0"
+  },
+  {
+    "number": 508,
+    "response": "2.0"
+  },
+  {
+    "number": 509,
+    "response": "1.0"
+  },
+  {
+    "number": 510,
+    "response": "1.0"
+  },
+  {
+    "number": 511,
+    "response": "2.0"
+  },
+  {
+    "number": 512,
+    "response": "2.0"
+  },
+  {
+    "number": 513,
+    "response": "2.0"
+  },
+  {
+    "number": 514,
+    "response": "2.0"
+  },
+  {
+    "number": 515,
+    "response": "1.0"
+  },
+  {
+    "number": 516,
+    "response": "2.0"
+  },
+  {
+    "number": 517,
+    "response": "1.0"
+  },
+  {
+    "number": 518,
+    "response": "2.0"
+  },
+  {
+    "number": 519,
+    "response": "1.0"
+  },
+  {
+    "number": 520,
+    "response": "2.0"
+  },
+  {
+    "number": 521,
+    "response": "1.0"
+  },
+  {
+    "number": 522,
+    "response": "2.0"
+  },
+  {
+    "number": 523,
+    "response": "2.0"
+  },
+  {
+    "number": 524,
+    "response": "2.0"
+  },
+  {
+    "number": 525,
+    "response": "1.0"
+  },
+  {
+    "number": 526,
+    "response": "1.0"
+  },
+  {
+    "number": 527,
+    "response": "2.0"
+  },
+  {
+    "number": 528,
+    "response": "2.0"
+  },
+  {
+    "number": 529,
+    "response": "2.0"
+  },
+  {
+    "number": 530,
+    "response": "2.0"
+  },
+  {
+    "number": 531,
+    "response": "1.0"
+  },
+  {
+    "number": 532,
+    "response": "1.0"
+  },
+  {
+    "number": 533,
+    "response": "2.0"
+  },
+  {
+    "number": 534,
+    "response": "2.0"
+  },
+  {
+    "number": 535,
+    "response": "1.0"
+  },
+  {
+    "number": 536,
+    "response": "1.0"
+  },
+  {
+    "number": 537,
+    "response": "2.0"
+  },
+  {
+    "number": 538,
+    "response": "2.0"
+  },
+  {
+    "number": 539,
+    "response": "2.0"
+  },
+  {
+    "number": 540,
+    "response": "1.0"
+  },
+  {
+    "number": 541,
+    "response": "1"
+  },
+  {
+    "number": 542,
+    "response": "2"
+  },
+  {
+    "number": 543,
+    "response": "1"
+  },
+  {
+    "number": 544,
+    "response": "1"
+  },
+  {
+    "number": 545,
+    "response": "1"
+  },
+  {
+    "number": 546,
+    "response": "2"
+  },
+  {
+    "number": 547,
+    "response": "2"
+  },
+  {
+    "number": 548,
+    "response": "2"
+  },
+  {
+    "number": 549,
+    "response": "2"
+  },
+  {
+    "number": 550,
+    "response": "1"
+  },
+  {
+    "number": 551,
+    "response": "2"
+  },
+  {
+    "number": 552,
+    "response": "1"
+  },
+  {
+    "number": 553,
+    "response": "2"
+  },
+  {
+    "number": 554,
+    "response": "2"
+  },
+  {
+    "number": 555,
+    "response": "2"
+  },
+  {
+    "number": 556,
+    "response": "1"
+  },
+  {
+    "number": 557,
+    "response": "1"
+  },
+  {
+    "number": 558,
+    "response": "2"
+  },
+  {
+    "number": 559,
+    "response": "1"
+  },
+  {
+    "number": 560,
+    "response": "1"
+  },
+  {
+    "number": 561,
+    "response": "1"
+  },
+  {
+    "number": 562,
+    "response": "2"
+  },
+  {
+    "number": 563,
+    "response": "2"
+  },
+  {
+    "number": 564,
+    "response": "2"
+  },
+  {
+    "number": 565,
+    "response": "1"
+  },
+  {
+    "number": 566,
+    "response": "2"
+  },
+  {
+    "number": 567,
+    "response": "2"
+  }
+]

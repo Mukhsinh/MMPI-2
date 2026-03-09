@@ -1052,6 +1052,70 @@ The following properties represent the unique, non-redundant set of correctness 
 *For any* error that occurs in the system, the error message displayed to the user should be in Indonesian language.
 **Validates: Requirements 20.5**
 
+### Question Mapping Properties
+
+**Property 86: All questions have actual text**
+*For any* question number from 1 to 567, the question text should not contain the word "placeholder".
+**Validates: Requirements 21.1**
+
+**Property 87: Question mapping is complete**
+*For any* question number from 1 to 567, the question should be mapped to at least one scale.
+**Validates: Requirements 21.2**
+
+**Property 88: Scale F has correct question count**
+*For any* scoring calculation, the scale F (Infrequency) should use exactly 60 questions.
+**Validates: Requirements 21.3**
+
+**Property 89: Scale Fb has correct question count**
+*For any* scoring calculation, the scale Fb (Back F) should use exactly 40 questions from the latter part of the test.
+**Validates: Requirements 21.4**
+
+**Property 90: Scale Fp has correct question count**
+*For any* scoring calculation, the scale Fp (Infrequency Psychopathology) should use exactly 27 questions.
+**Validates: Requirements 21.5**
+
+**Property 91: Scale S has correct question count**
+*For any* scoring calculation, the scale S (Superlative Self-Presentation) should use exactly 50 questions.
+**Validates: Requirements 21.6**
+
+**Property 92: Clinical scales have correct question counts**
+*For any* clinical scale, the number of questions mapped to that scale should match the MMPI-2 standard (Hs: 32, D: 57, Hy: 60, Pd: 50, Mf: 56, Pa: 40, Pt: 48, Sc: 78, Ma: 46, Si: 69).
+**Validates: Requirements 21.7**
+
+### Response Consistency Properties
+
+**Property 93: VRIN has correct pair count**
+*For any* VRIN calculation, the system should evaluate exactly 67 question pairs.
+**Validates: Requirements 22.1**
+
+**Property 94: TRIN has correct pair count**
+*For any* TRIN calculation, the system should evaluate exactly 23 question pairs.
+**Validates: Requirements 22.2**
+
+**Property 95: VRIN detects inconsistent responses**
+*For any* pair of questions that should be answered similarly, if they are answered differently, the VRIN score should increase.
+**Validates: Requirements 22.3**
+
+**Property 96: TRIN detects acquiescence**
+*For any* test with all or mostly true responses, the TRIN score should indicate true response inconsistency.
+**Validates: Requirements 22.4**
+
+**Property 97: VRIN and TRIN pairs are stored**
+*For any* VRIN or TRIN pair, the pair should be retrievable from the database with its expected relationship.
+**Validates: Requirements 22.5**
+
+**Property 98: High VRIN/TRIN flags invalid profiles**
+*For any* test with VRIN T-score ≥ 80 or TRIN T-score ≥ 80, the system should flag the profile as potentially invalid.
+**Validates: Requirements 22.6**
+
+**Property 99: VRIN and TRIN appear in reports**
+*For any* clinical report, the validity assessment section should include VRIN and TRIN scores.
+**Validates: Requirements 22.7**
+
+**Property 100: VRIN and TRIN appear in psychogram**
+*For any* psychogram display, VRIN and TRIN scores should be shown alongside other validity scales.
+**Validates: Requirements 22.8**
+
 
 ## Error Handling
 

@@ -300,27 +300,50 @@ export async function selectNormTable(
 ): Promise<{ normTable: NormTable | null; error?: string }> {
   try {
     // Query for norm tables matching demographics
+    // Gunakan filter yang lebih eksplisit untuk menghindari masalah dengan .or()
     const { data: normTables, error } = await supabase
       .from('norm_tables')
       .select('*')
       .eq('scale_name', scaleName)
-      .or(`gender.eq.${gender},gender.eq.all`)
+      .eq('gender', gender)
       .lte('age_min', age)
       .gte('age_max', age)
       .order('version', { ascending: false })
       .limit(1);
 
     if (error) {
+      console.error('Error querying norm tables:', error);
       return {
         normTable: null,
-        error: 'Gagal memuat tabel norma'
+        error: `Gagal memuat tabel norma: ${error.message}`
       };
     }
 
     if (!normTables || normTables.length === 0) {
-      return {
-        normTable: null,
-        error: `Tabel norma tidak ditemukan untuk ${scaleName}, gender ${gender}, usia ${age}`
+      // Coba cari dengan gender 'all' sebagai fallback
+      const { data: fallbackTables, error: fallbackError } = await supabase
+        .from('norm_tables')
+        .select('*')
+        .eq('scale_name', scaleName)
+        .eq('gender', 'all')
+        .lte('age_min', age)
+        .gte('age_max', age)
+        .order('version', { ascending: false })
+        .limit(1);
+
+      if (fallbackError || !fallbackTables || fallbackTables.length === 0) {
+        return {
+          normTable: null,
+          error: `Tabel norma tidak ditemukan untuk ${scaleName}, gender ${gender}, usia ${age}`
+        };
+      }
+
+      const table = fallbackTables[0];
+      return { 
+        normTable: {
+          ...table,
+          conversion_data: table.conversion_data as unknown as NormConversion[]
+        } as NormTable 
       };
     }
 

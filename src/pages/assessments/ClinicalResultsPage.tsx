@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
 import { supabase } from '../../lib/supabase';
-import { getTScores, getRawScores } from '../../services/scoring.service';
+import { getTScores, getRawScores, scoreTest } from '../../services/scoring.service';
 import { generatePDFReport } from '../../services/report.service';
 import type { RawScores, TScores } from '../../services/scoring.service';
 
@@ -59,6 +59,7 @@ export function ClinicalResultsPage() {
   const [appSettings, setAppSettings] = useState<AppSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isScoring, setIsScoring] = useState(false);
 
   useEffect(() => {
     if (testSessionId) {
@@ -133,6 +134,23 @@ export function ClinicalResultsPage() {
 
       const { scores: rawScores, error: rawError } = await getRawScores(sessionId);
       const { scores: tScores, error: tError } = await getTScores(sessionId);
+
+      // Jika skor tidak ditemukan, lakukan scoring otomatis
+      if ((rawError || !rawScores || tError || !tScores) && session.status === 'completed') {
+        console.log('Skor tidak ditemukan, melakukan scoring otomatis...');
+        setIsScoring(true);
+        
+        const { success, error: scoringError } = await scoreTest(sessionId);
+        
+        if (!success || scoringError) {
+          throw new Error(scoringError || 'Gagal melakukan scoring otomatis');
+        }
+        
+        // Reload data setelah scoring berhasil
+        setIsScoring(false);
+        await loadTestData(sessionId);
+        return;
+      }
 
       if (rawError || !rawScores) throw new Error(rawError || 'Skor mentah tidak ditemukan');
       if (tError || !tScores) throw new Error(tError || 'T-skor tidak ditemukan');
@@ -246,30 +264,61 @@ export function ClinicalResultsPage() {
     }
   }
 
-  if (loading) {
+  if (loading || isScoring) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background-light dark:bg-background-dark">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-slate-600 dark:text-slate-400">Memuat data...</p>
+          <p className="text-slate-600 dark:text-slate-400">
+            {isScoring ? 'Menghitung skor...' : 'Memuat data...'}
+          </p>
         </div>
       </div>
     );
   }
 
+  async function handleRecalculateScores() {
+    if (!testSessionId) return;
+    
+    setIsScoring(true);
+    setError(null);
+    
+    const { success, error: scoringError } = await scoreTest(testSessionId);
+    
+    if (success) {
+      // Reload data setelah scoring berhasil
+      await loadTestData(testSessionId);
+    } else {
+      setError(scoringError || 'Gagal menghitung ulang skor');
+      setIsScoring(false);
+    }
+  }
+
   if (error) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background-light dark:bg-background-dark">
-        <div className="text-center">
+        <div className="text-center max-w-md">
           <Icon name="error" className="text-6xl text-red-500 mb-4" />
           <p className="text-slate-900 dark:text-white font-semibold mb-2">Terjadi Kesalahan</p>
-          <p className="text-slate-600 dark:text-slate-400 mb-4">{error}</p>
-          <button 
-            onClick={() => navigate('/assessments')}
-            className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
-          >
-            Kembali ke Asesmen
-          </button>
+          <p className="text-slate-600 dark:text-slate-400 mb-6">{error}</p>
+          <div className="flex gap-3 justify-center">
+            {error.includes('belum dihitung') && (
+              <button 
+                onClick={handleRecalculateScores}
+                disabled={isScoring}
+                className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              >
+                <Icon name="refresh" className={isScoring ? 'animate-spin' : ''} />
+                {isScoring ? 'Menghitung...' : 'Hitung Ulang Skor'}
+              </button>
+            )}
+            <button 
+              onClick={() => navigate('/assessments')}
+              className="px-6 py-2 bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600"
+            >
+              Kembali ke Asesmen
+            </button>
+          </div>
         </div>
       </div>
     );

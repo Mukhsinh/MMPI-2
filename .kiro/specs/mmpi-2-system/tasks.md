@@ -214,7 +214,7 @@ Implementasi sistem MMPI-2 akan dilakukan secara bertahap, dimulai dari setup in
     - **Property 18: Submitted tests cannot be retaken**
     - **Validates: Requirements 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7**
 
-- [-] 10. Implementasi Scoring Engine
+- [x] 10. Implementasi Scoring Engine
   - [x] 10.1 Buat scoring service - raw scores
     - Implementasi calculateRawScores function
     - Calculate scores untuk 10 clinical scales
@@ -230,6 +230,7 @@ Implementasi sistem MMPI-2 akan dilakukan secara bertahap, dimulai dari setup in
   - [x] 10.3 Implementasi automatic scoring trigger
     - Trigger scoring saat test submitted
     - Store raw scores dan T-scores ke database
+    - Auto-scoring di ClinicalResultsPage ketika skor tidak ditemukan
     - _Requirements: 7.7_
   
   - [ ] 10.4 Write property tests untuk scoring
@@ -369,10 +370,11 @@ Implementasi sistem MMPI-2 akan dilakukan secara bertahap, dimulai dari setup in
   - Verifikasi end-to-end flow: batch → test → scoring → psychogram → report
   - Tanyakan user jika ada pertanyaan
 
-- [-] 16. Implementasi Norm Table Management
+- [x] 16. Implementasi Norm Table Management
   - [x] 16.1 Seed default norm tables
     - Buat migration untuk insert default norm tables
     - Include norm tables untuk male dan female
+    - Perbaikan tabel norma female (migration 020) untuk mencakup seluruh rentang raw score
     - _Requirements: 10.2_
   
   - [x] 16.2 Buat norm table service
@@ -728,6 +730,118 @@ Implementasi sistem MMPI-2 akan dilakukan secara bertahap, dimulai dari setup in
   - Pastikan semua tests pass
   - Pastikan code coverage meets goals
   - Review semua features dengan user
+  - Prepare deployment documentation
+
+- [ ] 30. Perbaikan Mapping Soal MMPI-2 (Pertanyaan 370-567)
+  - [x] 30.1 Ekstrak mapping dari materi MMPI-2
+    - Baca file Excel `MMPI-2-Software Skoring.xlsx`
+    - Ekstrak pertanyaan 370-567 dengan teks asli
+    - Ekstrak mapping skala untuk setiap pertanyaan
+    - Ekstrak keyed_direction (true/false) untuk setiap pertanyaan
+    - _Requirements: 21.1, 21.2_
+  
+  - [ ] 30.2 Buat migration untuk perbaikan mapping
+    - Buat file `022_fix_question_mapping_370_567.sql`
+    - Update teks pertanyaan 370-567 dengan pertanyaan asli
+    - Update mapping skala untuk 202 pertanyaan
+    - Pastikan keyed_direction sudah benar
+    - _Requirements: 21.1, 21.2_
+  
+  - [ ] 30.3 Verifikasi jumlah pertanyaan per skala
+    - Verifikasi skala F memiliki tepat 60 pertanyaan
+    - Verifikasi skala Fb memiliki tepat 40 pertanyaan
+    - Verifikasi skala Fp memiliki tepat 27 pertanyaan
+    - Verifikasi skala S memiliki tepat 50 pertanyaan
+    - Verifikasi skala clinical sesuai standar MMPI-2
+    - _Requirements: 21.3, 21.4, 21.5, 21.6, 21.7_
+  
+  - [ ] 30.4 Write property tests untuk question mapping
+    - **Property 86: All questions have actual text**
+    - **Property 87: Question mapping is complete**
+    - **Property 88: Scale F has correct question count**
+    - **Property 89: Scale Fb has correct question count**
+    - **Property 90: Scale Fp has correct question count**
+    - **Property 91: Scale S has correct question count**
+    - **Property 92: Clinical scales have correct question counts**
+    - **Validates: Requirements 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7**
+  
+  - [ ] 30.5 Rescore existing test sessions
+    - Buat script untuk rescore semua test sessions yang sudah ada
+    - Jalankan rescoring dengan mapping yang sudah diperbaiki
+    - Verifikasi hasil scoring baru
+    - _Requirements: 21.8_
+
+- [ ] 31. Implementasi Skala VRIN dan TRIN
+  - [ ] 31.1 Buat tabel untuk VRIN dan TRIN pairs
+    - Buat migration `023_add_vrin_trin_pairs.sql`
+    - Buat tabel `vrin_pairs` dengan 67 pasangan
+    - Buat tabel `trin_pairs` dengan 23 pasangan
+    - _Requirements: 22.1, 22.2, 22.5_
+  
+  - [ ] 31.2 Ekstrak VRIN dan TRIN pairs dari manual MMPI-2
+    - Identifikasi 67 pasangan pertanyaan untuk VRIN
+    - Identifikasi 23 pasangan pertanyaan untuk TRIN
+    - Tentukan expected relationship untuk setiap pair
+    - _Requirements: 22.1, 22.2_
+  
+  - [ ] 31.3 Seed VRIN dan TRIN pairs ke database
+    - Insert 67 pasangan VRIN dengan expected relationship
+    - Insert 23 pasangan TRIN dengan expected answer
+    - Verifikasi data sudah benar
+    - _Requirements: 22.1, 22.2, 22.5_
+  
+  - [ ] 31.4 Update scoring service untuk VRIN dan TRIN
+    - Implementasi calculateVRIN function
+    - Implementasi calculateTRIN function
+    - Integrate dengan calculateScores function
+    - _Requirements: 22.3, 22.4_
+  
+  - [ ] 31.5 Implementasi flagging untuk invalid profiles
+    - Tambahkan logic untuk flag profiles dengan VRIN ≥ 80
+    - Tambahkan logic untuk flag profiles dengan TRIN ≥ 80
+    - Store flag status di test_sessions table
+    - _Requirements: 22.6_
+  
+  - [ ] 31.6 Update report generation untuk VRIN dan TRIN
+    - Include VRIN dan TRIN scores dalam validity assessment
+    - Update report template untuk menampilkan VRIN dan TRIN
+    - _Requirements: 22.7_
+  
+  - [ ] 31.7 Update psychogram untuk VRIN dan TRIN
+    - Tambahkan VRIN dan TRIN ke validity scales section
+    - Update chart untuk menampilkan semua 8 validity scales
+    - _Requirements: 22.8_
+  
+  - [ ] 31.8 Write property tests untuk VRIN dan TRIN
+    - **Property 93: VRIN has correct pair count**
+    - **Property 94: TRIN has correct pair count**
+    - **Property 95: VRIN detects inconsistent responses**
+    - **Property 96: TRIN detects acquiescence**
+    - **Property 97: VRIN and TRIN pairs are stored**
+    - **Property 98: High VRIN/TRIN flags invalid profiles**
+    - **Property 99: VRIN and TRIN appear in reports**
+    - **Property 100: VRIN and TRIN appear in psychogram**
+    - **Validates: Requirements 22.1, 22.2, 22.3, 22.4, 22.5, 22.6, 22.7, 22.8**
+  
+  - [ ] 31.9 Write unit tests untuk VRIN dan TRIN edge cases
+    - Test dengan all true responses
+    - Test dengan all false responses
+    - Test dengan random inconsistent responses
+    - Test dengan perfectly consistent responses
+    - _Requirements: 22.3, 22.4_
+
+- [ ] 32. Checkpoint - Perbaikan Mapping dan VRIN/TRIN Complete
+  - Pastikan semua tests pass
+  - Verifikasi mapping soal sudah benar
+  - Verifikasi VRIN dan TRIN calculation
+  - Rescore existing test sessions
+  - Tanyakan user jika ada pertanyaan
+
+- [ ] 33. Final Review dan Deployment Preparation (Updated)
+  - Pastikan semua tests pass
+  - Pastikan code coverage meets goals
+  - Review semua features dengan user
+  - Verifikasi dengan psikolog klinis
   - Prepare deployment documentation
 
 ## Notes

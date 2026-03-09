@@ -1,0 +1,794 @@
+[
+  {
+    "number": 370,
+    "text": "Aku menyukai pesta dan pertemuan sosial."
+  },
+  {
+    "number": 371,
+    "text": "Aku sering berharap menjadi lawan jenis."
+  },
+  {
+    "number": 372,
+    "text": "Aku tidak mudah marah."
+  },
+  {
+    "number": 373,
+    "text": "Aku tidak pernah membicarakan keburukan yang telah kulakukan."
+  },
+  {
+    "number": 374,
+    "text": "Kebanyakan orang menggunakan cara-cara yang agak tidak adil untuk maju dalam kehidupan."
+  },
+  {
+    "number": 375,
+    "text": "Aku merasa gugup bila orang menanyakan pertanyaan pribadi kepadaku."
+  },
+  {
+    "number": 376,
+    "text": "Aku merasa seolah-olah aku tidak dapat merencanakan masa depanku sendiri."
+  },
+  {
+    "number": 377,
+    "text": "Aku tidak puas dengan keadaanku sekarang."
+  },
+  {
+    "number": 378,
+    "text": "Aku marah kalau teman-teman atau keluargaku memberi nasihat kepadaku tentang bagaimana menjalani hidupku."
+  },
+  {
+    "number": 379,
+    "text": "Aku sering dipukul ketika aku masih kecil."
+  },
+  {
+    "number": 380,
+    "text": "Aku merasa tidak nyaman jika dipuji orang."
+  },
+  {
+    "number": 381,
+    "text": "Aku tidak suka mendengar orang berpendapat tentang kehidupan."
+  },
+  {
+    "number": 382,
+    "text": "Aku sering kali mempunyai perselisihan yang mendalam dengan orang-orang yang dekat denganku."
+  },
+  {
+    "number": 383,
+    "text": "Ketika keadaan menjadi sangat buruk, aku tahu aku dapat mengandalkan bantuan keluargaku."
+  },
+  {
+    "number": 384,
+    "text": "Ketika aku masih kecil aku suka bermain \"rumah\"."
+  },
+  {
+    "number": 385,
+    "text": "Api tidak membuatku takut."
+  },
+  {
+    "number": 386,
+    "text": "Kadang-kadang aku menjauhkan diri dari seseorang karena aku takut melakukan atau mengatakan sesuatu yang nantinya akan kusesali."
+  },
+  {
+    "number": 387,
+    "text": "Hanya ketika aku minum barulah aku dapat mengungkapkan perasaanku yang sebenarnya."
+  },
+  {
+    "number": 388,
+    "text": "Jarang sekali aku mengalami saat-saat putus asa dan patah semangat."
+  },
+  {
+    "number": 389,
+    "text": "Aku sering diberitahu bahwa aku mempunyai sifat pemarah."
+  },
+  {
+    "number": 390,
+    "text": "Aku harap aku bisa melupakan hal-hal yang telah kukatakan yang mungkin menyakiti perasaan orang lain."
+  },
+  {
+    "number": 391,
+    "text": "Aku merasa tidak mampu menceritakan semua hal tentang diriku kepada siapa pun."
+  },
+  {
+    "number": 392,
+    "text": "Salah satu hal yang paling aku takuti adalah kilat."
+  },
+  {
+    "number": 393,
+    "text": "Aku suka membuat orang lain tertarik dengan apa yang akan kulakukan."
+  },
+  {
+    "number": 394,
+    "text": "Seringkali dalam proyek-proyekku aku menemui begitu banyak kesulitan sehingga aku harus meninggalkannya."
+  },
+  {
+    "number": 395,
+    "text": "Aku takut sendirian dalam kegelapan."
+  },
+  {
+    "number": 396,
+    "text": "Kadang-kadang aku merasa sangat bersalah karena tidak dimengerti ketika aku berusaha mencegah seseorang melakukan kesalahan."
+  },
+  {
+    "number": 397,
+    "text": "Badai angin yang sangat kencang membuatku takut."
+  },
+  {
+    "number": 398,
+    "text": "Aku sering meminta nasihat orang lain."
+  },
+  {
+    "number": 399,
+    "text": "Masa depan terlalu tidak pasti bagi seseorang untuk membuat rencana-rencana penting."
+  },
+  {
+    "number": 400,
+    "text": "Seringkali, meskipun segala sesuatunya berjalan baik bagiku, aku merasa tidak ada yang penting bagiku."
+  },
+  {
+    "number": 401,
+    "text": "Aku tidak takut air."
+  },
+  {
+    "number": 402,
+    "text": "Seringkali kita harus \"santai saja\" sebelum mengambil keputusan."
+  },
+  {
+    "number": 403,
+    "text": "Orang sering salah menafsirkan maksudku ketika aku mencoba mengoreksi atau menolong mereka."
+  },
+  {
+    "number": 404,
+    "text": "Aku tidak mempunyai kesulitan dalam menelan."
+  },
+  {
+    "number": 405,
+    "text": "Aku biasanya seorang yang tenang dan tidak mudah marah."
+  },
+  {
+    "number": 406,
+    "text": "Saya sangat ingin mengalahkan \"bajingan\" dengan senjata yang sama."
+  },
+  {
+    "number": 407,
+    "text": "Aku pantas menerima hukuman berat atas dosa-dosaku."
+  },
+  {
+    "number": 408,
+    "text": "Kekecewaan sangat mempengaruhiku sehingga aku tidak bisa menghilangkannya dari pikiranku."
+  },
+  {
+    "number": 409,
+    "text": "Aku merasa terganggu bila seseorang mengawasiku ketika aku bekerja, meskipun aku tahu aku dapat mengerjakannya dengan baik."
+  },
+  {
+    "number": 410,
+    "text": "Sering kali aku merasa sangat terganggu ketika seseorang mencoba untuk \"memotong\" barisan di depanku sehingga aku tidak dapat menahan diri untuk tidak memanggilnya."
+  },
+  {
+    "number": 411,
+    "text": "Kadang-kadang aku berpikir bahwa aku tidak berharga."
+  },
+  {
+    "number": 412,
+    "text": "Pada awal masa remajaku, aku sering \"kabur\" dan tidak masuk kelas."
+  },
+  {
+    "number": 413,
+    "text": "Salah satu atau lebih anggota keluargaku sangat gugup."
+  },
+  {
+    "number": 414,
+    "text": "Kadang-kadang aku harus bersikap kasar kepada orang yang kasar dan tidak pantas."
+  },
+  {
+    "number": 415,
+    "text": "Aku sangat khawatir terhadap kemungkinan kemalangan."
+  },
+  {
+    "number": 416,
+    "text": "Aku punya pendapat politik yang sangat jelas."
+  },
+  {
+    "number": 417,
+    "text": "Aku ingin menjadi seorang pembalap mobil."
+  },
+  {
+    "number": 418,
+    "text": "Adalah benar jika kita menghindari batas-batas hukum agar tidak melanggarnya sepenuhnya."
+  },
+  {
+    "number": 419,
+    "text": "Aku sangat tidak menyukai beberapa orang sehingga dalam hati aku senang ketika mereka menanggung akibat atas perbuatan mereka."
+  },
+  {
+    "number": 420,
+    "text": "Aku gelisah karena harus menunggu."
+  },
+  {
+    "number": 421,
+    "text": "Aku cenderung mendengarkan orang lain ketika mereka memberitahuku bahwa aku tidak melakukan sesuatu dengan benar, meskipun itu adalah sesuatu yang ingin aku lakukan."
+  },
+  {
+    "number": 422,
+    "text": "Ketika aku masih kecil aku sangat menyukai segala sesuatu yang menarik."
+  },
+  {
+    "number": 423,
+    "text": "Aku sering berusaha untuk menang atas orang yang menentangku."
+  },
+  {
+    "number": 424,
+    "text": "Aku merasa terganggu jika orang-orang melihatku di jalan, di bus, di toko, dsb."
+  },
+  {
+    "number": 425,
+    "text": "Laki-laki yang paling banyak merawatku ketika aku masih kecil (ayahku, ayah tiriku, dll.) sangat kaku terhadapku."
+  },
+  {
+    "number": 426,
+    "text": "Saya suka \"bermain gulat\", \"elastis\" (atau stocking) dan lompat tali."
+  },
+  {
+    "number": 427,
+    "text": "Aku belum pernah mendapat penglihatan."
+  },
+  {
+    "number": 428,
+    "text": "Aku telah beberapa kali mengubah cara berpikirku mengenai pekerjaanku."
+  },
+  {
+    "number": 429,
+    "text": "Aku tidak pernah meminum obat-obatan atau obat tidur, kecuali diperintahkan oleh dokter."
+  },
+  {
+    "number": 430,
+    "text": "Aku sering mengeluh karena mempunyai sifat pemarah atau pemarah."
+  },
+  {
+    "number": 431,
+    "text": "Di sekolah, para guru mengeluhkan kelakuan burukku."
+  },
+  {
+    "number": 432,
+    "text": "Aku terpesona oleh api."
+  },
+  {
+    "number": 433,
+    "text": "Ketika aku berada dalam situasi sulit, aku hanya mengatakan sebagian kebenaran yang mungkin tidak akan merugikanku."
+  },
+  {
+    "number": 434,
+    "text": "Jika aku mendapati diriku dalam kesulitan bersama beberapa teman yang sama bersalahnya denganku, aku lebih memilih menyalahkan diriku sendiri daripada mengkhianati mereka."
+  },
+  {
+    "number": 435,
+    "text": "Aku sering takut pada kegelapan."
+  },
+  {
+    "number": 436,
+    "text": "Laki-laki bersama perempuan biasanya memikirkan hal-hal yang berhubungan dengan seks."
+  },
+  {
+    "number": 437,
+    "text": "Biasanya aku tiba-tiba menunjukkan kesalahan-kesalahan mereka kepada orang-orang yang ingin aku perbaiki atau perbaiki."
+  },
+  {
+    "number": 438,
+    "text": "Pikiran akan gempa bumi membuatku takut."
+  },
+  {
+    "number": 439,
+    "text": "Aku dengan cepat menjadi yakin sepenuhnya akan gagasan yang bagus."
+  },
+  {
+    "number": 440,
+    "text": "Biasanya aku mengerjakan segala sesuatunya sendiri, daripada mencari seseorang yang memberitahuku bagaimana melakukannya."
+  },
+  {
+    "number": 441,
+    "text": "Aku takut berada di tempat yang sempit dan tertutup."
+  },
+  {
+    "number": 442,
+    "text": "Harus kuakui, kadang-kadang aku terlalu khawatir terhadap sesuatu yang tidak penting."
+  },
+  {
+    "number": 443,
+    "text": "Aku tidak berusaha menyembunyikan rasa kasihan yang ditimbulkan seseorang kepadaku."
+  },
+  {
+    "number": 444,
+    "text": "Aku adalah orang yang sangat tegang."
+  },
+  {
+    "number": 445,
+    "text": "Saya sering melihat atasan-atasan yang tampaknya mengatur segala sesuatunya sedemikian rupa sehingga merekalah yang mendapat pengakuan atas pekerjaan baik mereka, dan malah menyalahkan bawahannya atas kesalahan mereka."
+  },
+  {
+    "number": 446,
+    "text": "Kadang-kadang sulit bagiku untuk membela hak-hakku, karena aku seorang yang pemalu dan pasif."
+  },
+  {
+    "number": 447,
+    "text": "Kotoran membuatku takut atau jijik."
+  },
+  {
+    "number": 448,
+    "text": "Aku menjalani kehidupan impian, yang tidak kukatakan kepada siapa pun."
+  },
+  {
+    "number": 449,
+    "text": "Beberapa kerabatku mempunyai sifat yang sangat buruk."
+  },
+  {
+    "number": 450,
+    "text": "Aku tidak bisa melakukan apa pun dengan baik."
+  },
+  {
+    "number": 451,
+    "text": "Aku sering merasa bersalah karena aku berpura-pura menyesal lebih besar daripada yang sesungguhnya aku rasakan."
+  },
+  {
+    "number": 452,
+    "text": "Biasanya aku dengan tegas mempertahankan pendapatku sendiri."
+  },
+  {
+    "number": 453,
+    "text": "Aku tidak takut pada laba-laba."
+  },
+  {
+    "number": 454,
+    "text": "Aku tidak mempunyai harapan akan masa depanku."
+  },
+  {
+    "number": 455,
+    "text": "Keluarga dan kerabat terdekatku rukun."
+  },
+  {
+    "number": 456,
+    "text": "Aku ingin memakai pakaian yang mahal."
+  },
+  {
+    "number": 457,
+    "text": "Orang dapat dengan mudah mengubah pikiranku, bahkan dalam hal-hal yang menurutku aku mempunyai pendapat yang kuat."
+  },
+  {
+    "number": 458,
+    "text": "Hewan-hewan tertentu membuatku gelisah."
+  },
+  {
+    "number": 459,
+    "text": "Aku mampu menahan rasa sakit sama seperti orang lain."
+  },
+  {
+    "number": 460,
+    "text": "Beberapa kali aku menjadi orang terakhir yang menyerah ketika mencoba melakukan sesuatu."
+  },
+  {
+    "number": 461,
+    "text": "Suasana hati aku jadi jelek kalau ada orang yang mendesak aku."
+  },
+  {
+    "number": 462,
+    "text": "Aku tidak takut pada tikus."
+  },
+  {
+    "number": 463,
+    "text": "Beberapa kali dalam seminggu aku merasa seolah-olah sesuatu yang buruk akan terjadi."
+  },
+  {
+    "number": 464,
+    "text": "Aku sering merasa lelah."
+  },
+  {
+    "number": 465,
+    "text": "Aku suka memperbaiki kunci pintu."
+  },
+  {
+    "number": 466,
+    "text": "Kadang-kadang aku yakin orang lain mengetahui apa yang kupikirkan."
+  },
+  {
+    "number": 467,
+    "text": "Aku suka membaca topik-topik ilmiah."
+  },
+  {
+    "number": 468,
+    "text": "Aku takut sendirian di tempat yang luas dan terbuka."
+  },
+  {
+    "number": 469,
+    "text": "Kadang-kadang aku merasa seperti berada di ambang gangguan saraf."
+  },
+  {
+    "number": 470,
+    "text": "Banyak orang yang bersalah karena pelanggaran seksual."
+  },
+  {
+    "number": 471,
+    "text": "Aku sering merasa takut pada malam hari."
+  },
+  {
+    "number": 472,
+    "text": "Aku sangat terganggu karena lupa di mana aku meletakkan barang-barang."
+  },
+  {
+    "number": 473,
+    "text": "Orang yang paling aku kasihi dan kagumi ketika aku masih kecil adalah seorang perempuan (ibu, saudara perempuan, bibi atau perempuan lain)."
+  },
+  {
+    "number": 474,
+    "text": "Aku lebih menyukai cerita petualangan daripada cerita romantis."
+  },
+  {
+    "number": 475,
+    "text": "Aku sering merasa bingung dan lupa apa yang ingin kukatakan."
+  },
+  {
+    "number": 476,
+    "text": "Aku sangat kikuk dan kurang terampil."
+  },
+  {
+    "number": 477,
+    "text": "Aku sangat menyukai olah raga kasar (seperti rugby atau sepak bola)."
+  },
+  {
+    "number": 478,
+    "text": "Aku benci seluruh keluargaku."
+  },
+  {
+    "number": 479,
+    "text": "Ada yang menganggap sulit mengenal aku."
+  },
+  {
+    "number": 480,
+    "text": "Aku menghabiskan sebagian besar waktu luangku sendirian."
+  },
+  {
+    "number": 481,
+    "text": "Bila seseorang melakukan sesuatu yang menggangguku, aku memberitahukannya."
+  },
+  {
+    "number": 482,
+    "text": "Aku sering kesulitan memutuskan apa yang harus kulakukan."
+  },
+  {
+    "number": 483,
+    "text": "Orang tidak menganggapku menarik."
+  },
+  {
+    "number": 484,
+    "text": "Orang-orang tidak begitu baik kepadaku."
+  },
+  {
+    "number": 485,
+    "text": "Aku sering merasa bahwa diriku tidak sebaik orang lain."
+  },
+  {
+    "number": 486,
+    "text": "Aku sangat keras kepala (keras kepala, ngotot)."
+  },
+  {
+    "number": 487,
+    "text": "Aku menikmati penggunaan narkoba."
+  },
+  {
+    "number": 488,
+    "text": "Penyakit jiwa adalah tanda kelemahan."
+  },
+  {
+    "number": 489,
+    "text": "Aku mempunyai masalah dengan narkoba atau alkohol."
+  },
+  {
+    "number": 490,
+    "text": "Hantu atau makhluk halus dapat mempengaruhi manusia untuk kebaikan atau kejahatan."
+  },
+  {
+    "number": 491,
+    "text": "Aku merasa tidak mampu ketika harus mengambil keputusan penting."
+  },
+  {
+    "number": 492,
+    "text": "Aku selalu berusaha bersikap baik meskipun orang lain tampak marah atau mengkritik."
+  },
+  {
+    "number": 493,
+    "text": "Bila aku mempunyai masalah, aku lebih mudah membicarakannya dengan seseorang."
+  },
+  {
+    "number": 494,
+    "text": "Tujuan-tujuan terpenting dalam hidupku berada dalam jangkauanku."
+  },
+  {
+    "number": 495,
+    "text": "Menurutku, orang harus menyimpan masalah pribadinya untuk dirinya sendiri."
+  },
+  {
+    "number": 496,
+    "text": "Saat ini aku tidak merasakan banyak tekanan dan stres."
+  },
+  {
+    "number": 497,
+    "text": "Aku sangat terganggu memikirkan bagaimana membuat perubahan dalam hidupku."
+  },
+  {
+    "number": 498,
+    "text": "Masalah terbesarku disebabkan oleh kelakuan orang terdekatku."
+  },
+  {
+    "number": 499,
+    "text": "Aku benci pergi ke dokter, meskipun aku sakit."
+  },
+  {
+    "number": 500,
+    "text": "Walaupun aku tidak bahagia dengan hidupku, tidak ada yang bisa kulakukan untuk mengubahnya."
+  },
+  {
+    "number": 501,
+    "text": "Seringkali lebih bermanfaat membicarakan masalah dan kekhawatiran dengan seseorang daripada meminum obat pereda nyeri dan obat-obatan."
+  },
+  {
+    "number": 502,
+    "text": "Aku mempunyai beberapa kebiasaan yang sangat menyakitku."
+  },
+  {
+    "number": 503,
+    "text": "Kalau ada masalah yang perlu diselesaikan, aku biasanya membiarkan orang lain mengurusnya."
+  },
+  {
+    "number": 504,
+    "text": "Aku menyadari bahwa aku mempunyai beberapa kekurangan yang tidak dapat aku ubah."
+  },
+  {
+    "number": 505,
+    "text": "Aku begitu lelah dengan apa yang harus kulakukan setiap hari sehingga aku merasa ingin melepaskan segalanya."
+  },
+  {
+    "number": 506,
+    "text": "Akhir-akhir ini aku berpikir untuk bunuh diri."
+  },
+  {
+    "number": 507,
+    "text": "Aku sering merasa sangat jengkel jika ada yang mengganggu pekerjaanku."
+  },
+  {
+    "number": 508,
+    "text": "Aku sering merasa bisa membaca pikiran orang lain."
+  },
+  {
+    "number": 509,
+    "text": "Aku gugup karena harus mengambil keputusan-keputusan penting."
+  },
+  {
+    "number": 510,
+    "text": "Mereka memberitahuku bahwa aku makan terlalu cepat."
+  },
+  {
+    "number": 511,
+    "text": "Sekali seminggu, atau lebih sering, aku biasanya mabuk atau mabuk."
+  },
+  {
+    "number": 512,
+    "text": "Aku telah mengalami kehilangan yang sangat besar dalam hidupku yang tidak dapat aku atasi."
+  },
+  {
+    "number": 513,
+    "text": "Kadang-kadang aku menjadi sangat marah dan kesal sehingga aku tidak tahu apa yang terjadi padaku."
+  },
+  {
+    "number": 514,
+    "text": "Ketika seseorang memintaku melakukan sesuatu, sulit bagiku untuk mengatakan tidak."
+  },
+  {
+    "number": 515,
+    "text": "Aku tidak pernah merasa lebih bahagia daripada saat aku sendirian."
+  },
+  {
+    "number": 516,
+    "text": "Hidupku hampa dan tiada makna."
+  },
+  {
+    "number": 517,
+    "text": "Aku mengalami kesulitan untuk tetap bekerja."
+  },
+  {
+    "number": 518,
+    "text": "Aku telah melakukan beberapa kesalahan serius dalam hidupku."
+  },
+  {
+    "number": 519,
+    "text": "Aku marah pada diriku sendiri jika aku menyerah pada orang lain."
+  },
+  {
+    "number": 520,
+    "text": "Akhir-akhir ini aku banyak berpikir untuk bunuh diri."
+  },
+  {
+    "number": 521,
+    "text": "Aku senang mengambil keputusan dan memberikan pekerjaan kepada orang lain."
+  },
+  {
+    "number": 522,
+    "text": "Sekalipun aku merindukan keluargaku, aku tahu bahwa akan selalu ada seseorang yang menjagaku."
+  },
+  {
+    "number": 523,
+    "text": "Sangat menggangguku jika harus mengantri di bioskop, restoran, atau acara olah raga."
+  },
+  {
+    "number": 524,
+    "text": "Tak seorang pun tahu, tapi aku pernah mencoba bunuh diri."
+  },
+  {
+    "number": 525,
+    "text": "Segala sesuatu terjadi terlalu cepat di sekitarku."
+  },
+  {
+    "number": 526,
+    "text": "Aku tahu bahwa aku adalah beban bagi orang lain."
+  },
+  {
+    "number": 527,
+    "text": "Setelah hari yang buruk, aku biasanya perlu minum sedikit alkohol untuk bersantai."
+  },
+  {
+    "number": 528,
+    "text": "Banyak masalah yang aku alami disebabkan oleh nasib buruk."
+  },
+  {
+    "number": 529,
+    "text": "Kadang-kadang aku merasa tak bisa berhenti bicara."
+  },
+  {
+    "number": 530,
+    "text": "Kadang-kadang aku dengan sengaja melukai atau melukai diriku sendiri tanpa mengetahui sebabnya."
+  },
+  {
+    "number": 531,
+    "text": "Aku bekerja berjam-jam, meskipun pekerjaanku tidak memerlukannya."
+  },
+  {
+    "number": 532,
+    "text": "Biasanya aku merasa lebih baik setelah banyak menangis."
+  },
+  {
+    "number": 533,
+    "text": "Aku lupa di mana aku meninggalkan barang-barangku."
+  },
+  {
+    "number": 534,
+    "text": "Jika aku dapat memulai hidupku kembali, aku tidak akan banyak mengubahnya."
+  },
+  {
+    "number": 535,
+    "text": "Aku sangat merasa terganggu jika orang yang aku andalkan dalam suatu pekerjaan tidak mengerjakan tugasnya tepat waktu."
+  },
+  {
+    "number": 536,
+    "text": "Jika aku marah, aku yakin kepalaku akan sakit."
+  },
+  {
+    "number": 537,
+    "text": "Aku suka bernegosiasi dalam situasi sulit."
+  },
+  {
+    "number": 538,
+    "text": "Kebanyakan suami kadang-kadang tidak setia kepada istrinya."
+  },
+  {
+    "number": 539,
+    "text": "Akhir-akhir ini aku kehilangan minat untuk memecahkan masalah-masalahku sendiri."
+  },
+  {
+    "number": 540,
+    "text": "Ketika berada di bawah pengaruh alkohol, aku menjadi marah dan menghancurkan perabotan atau peralatan rumah tangga."
+  },
+  {
+    "number": 541,
+    "text": "Aku bekerja lebih baik bila aku mempunyai tenggat waktu tetap yang harus dipenuhi."
+  },
+  {
+    "number": 542,
+    "text": "Aku begitu marah pada seseorang sampai-sampai aku hampir meledak."
+  },
+  {
+    "number": 543,
+    "text": "Terkadang pikiran-pikiran buruk mengenai keluargaku datang kepadaku."
+  },
+  {
+    "number": 544,
+    "text": "Orang-orang memberitahuku bahwa aku punya masalah dengan alkohol, tapi aku tidak sependapat."
+  },
+  {
+    "number": 545,
+    "text": "Waktuku untuk melakukan sesuatu selalu sangat sedikit."
+  },
+  {
+    "number": 546,
+    "text": "Akhir-akhir ini pikiranku semakin berkisar pada kematian dan kehidupan di akhirat."
+  },
+  {
+    "number": 547,
+    "text": "Aku sering menyimpan dan mengawetkan barang-barang yang mungkin tidak akan pernah kupakai."
+  },
+  {
+    "number": 548,
+    "text": "Kadang-kadang aku menjadi sangat marah terhadap seseorang sehingga aku menyakitinya."
+  },
+  {
+    "number": 549,
+    "text": "Akhir-akhir ini aku merasa seolah-olah aku sedang dievaluasi dalam segala hal yang kulakukan."
+  },
+  {
+    "number": 550,
+    "text": "Saat ini hubunganku dengan sanak saudaraku sangat sedikit."
+  },
+  {
+    "number": 551,
+    "text": "Kadang-kadang aku sepertinya mendengar pikiranku sendiri."
+  },
+  {
+    "number": 552,
+    "text": "Ketika aku sedih, mengunjungi teman-temanku selalu berhasil mengeluarkanku dari keadaan itu."
+  },
+  {
+    "number": 553,
+    "text": "Banyak hal yang terjadi padaku sekarang sepertinya pernah terjadi padaku sebelumnya."
+  },
+  {
+    "number": 554,
+    "text": "Bila keadaan menjadi sulit bagiku, hal itu membuatku ingin melepaskan segalanya."
+  },
+  {
+    "number": 555,
+    "text": "Aku tidak dapat memasuki ruangan gelap sendirian, bahkan di rumahku sendiri."
+  },
+  {
+    "number": 556,
+    "text": "Aku cukup khawatir mengenai uang."
+  },
+  {
+    "number": 557,
+    "text": "Laki-laki harus menjadi kepala keluarga."
+  },
+  {
+    "number": 558,
+    "text": "Satu-satunya tempat di mana aku merasa tenang adalah di rumahku sendiri."
+  },
+  {
+    "number": 559,
+    "text": "Orang-orang yang bekerja bersamaku tidak memahami permasalahanku."
+  },
+  {
+    "number": 560,
+    "text": "Aku puas dengan jumlah uang yang kudapat."
+  },
+  {
+    "number": 561,
+    "text": "Aku biasanya mempunyai tenaga yang cukup untuk melakukan pekerjaanku."
+  },
+  {
+    "number": 562,
+    "text": "Sulit bagiku menerima pujian."
+  },
+  {
+    "number": 563,
+    "text": "Dalam sebagian besar pernikahan, salah satu atau kedua pasangan tidak bahagia."
+  },
+  {
+    "number": 564,
+    "text": "Aku hampir tidak pernah kehilangan kendali atas diriku sendiri."
+  },
+  {
+    "number": 565,
+    "text": "Akhir-akhir ini aku harus berusaha keras mengingat apa yang dikatakan orang kepadaku."
+  },
+  {
+    "number": 566,
+    "text": "Kalau aku sedih atau sedih, biasanya aku tidak bisa melakukan pekerjaanku dengan baik."
+  },
+  {
+    "number": 567,
+    "text": "Kebanyakan pasangan suami istri tidak menunjukkan kasih sayang satu sama lain."
+  }
+]

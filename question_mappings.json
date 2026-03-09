@@ -1,0 +1,3872 @@
+{
+  "1": {
+    "number": 1,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "2": {
+    "number": 2,
+    "scales": [
+      "Hs",
+      "D",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "3": {
+    "number": 3,
+    "scales": [
+      "Hs",
+      "Hy",
+      "Pa",
+      "Pt"
+    ],
+    "keyed_direction": false
+  },
+  "4": {
+    "number": 4,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "5": {
+    "number": 5,
+    "scales": [
+      "D"
+    ],
+    "keyed_direction": true
+  },
+  "6": {
+    "number": 6,
+    "scales": [
+      "F",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "7": {
+    "number": 7,
+    "scales": [
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "8": {
+    "number": 8,
+    "scales": [
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "9": {
+    "number": 9,
+    "scales": [
+      "D",
+      "Hy",
+      "Pd",
+      "Pa",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "10": {
+    "number": 10,
+    "scales": [
+      "Hs",
+      "D",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "11": {
+    "number": 11,
+    "scales": [
+      "Hy",
+      "Pa",
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "12": {
+    "number": 12,
+    "scales": [
+      "F",
+      "Pd",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "13": {
+    "number": 13,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "14": {
+    "number": 14,
+    "scales": [
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "15": {
+    "number": 15,
+    "scales": [
+      "D",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "16": {
+    "number": 16,
+    "scales": [
+      "L",
+      "Pa",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "17": {
+    "number": 17,
+    "scales": [
+      "Pd",
+      "Pa",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "18": {
+    "number": 18,
+    "scales": [
+      "F",
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": true
+  },
+  "19": {
+    "number": 19,
+    "scales": [
+      "D",
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "20": {
+    "number": 20,
+    "scales": [
+      "Hs",
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "21": {
+    "number": 21,
+    "scales": [
+      "Pd",
+      "Pt",
+      "Sc",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "22": {
+    "number": 22,
+    "scales": [
+      "Pd",
+      "Pa",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "23": {
+    "number": 23,
+    "scales": [
+      "Pa",
+      "Pt",
+      "Sc",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "24": {
+    "number": 24,
+    "scales": [
+      "F",
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "25": {
+    "number": 25,
+    "scales": [
+      "Mf",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "26": {
+    "number": 26,
+    "scales": [
+      "Hy",
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "27": {
+    "number": 27,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "28": {
+    "number": 28,
+    "scales": [
+      "Hs"
+    ],
+    "keyed_direction": true
+  },
+  "29": {
+    "number": 29,
+    "scales": [
+      "L",
+      "K",
+      "D",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "30": {
+    "number": 30,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "31": {
+    "number": 31,
+    "scales": [
+      "D",
+      "Hy",
+      "Pd",
+      "Pa",
+      "Pt",
+      "Sc",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "32": {
+    "number": 32,
+    "scales": [
+      "Pd",
+      "Pt",
+      "Sc",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "33": {
+    "number": 33,
+    "scales": [
+      "D",
+      "Pa",
+      "Pt"
+    ],
+    "keyed_direction": false
+  },
+  "34": {
+    "number": 34,
+    "scales": [
+      "Pd",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "35": {
+    "number": 35,
+    "scales": [
+      "Pd",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "36": {
+    "number": 36,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "37": {
+    "number": 37,
+    "scales": [
+      "K",
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "38": {
+    "number": 38,
+    "scales": [
+      "D",
+      "Pa",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "39": {
+    "number": 39,
+    "scales": [
+      "Hs",
+      "D",
+      "Hy"
+    ],
+    "keyed_direction": true
+  },
+  "40": {
+    "number": 40,
+    "scales": [
+      "Hy"
+    ],
+    "keyed_direction": true
+  },
+  "41": {
+    "number": 41,
+    "scales": [
+      "L"
+    ],
+    "keyed_direction": false
+  },
+  "42": {
+    "number": 42,
+    "scales": [
+      "F",
+      "Pd",
+      "Pa",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "43": {
+    "number": 43,
+    "scales": [
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "44": {
+    "number": 44,
+    "scales": [
+      "Hy",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "45": {
+    "number": 45,
+    "scales": [
+      "Hs",
+      "D",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "46": {
+    "number": 46,
+    "scales": [
+      "D",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "47": {
+    "number": 47,
+    "scales": [
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "48": {
+    "number": 48,
+    "scales": [
+      "F",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "49": {
+    "number": 49,
+    "scales": [
+      "D",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "50": {
+    "number": 50,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "51": {
+    "number": 51,
+    "scales": [
+      "L"
+    ],
+    "keyed_direction": false
+  },
+  "52": {
+    "number": 52,
+    "scales": [
+      "Pd"
+    ],
+    "keyed_direction": true
+  },
+  "53": {
+    "number": 53,
+    "scales": [
+      "Hs"
+    ],
+    "keyed_direction": true
+  },
+  "54": {
+    "number": 54,
+    "scales": [
+      "F",
+      "Pd"
+    ],
+    "keyed_direction": true
+  },
+  "55": {
+    "number": 55,
+    "scales": [
+      "D",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "56": {
+    "number": 56,
+    "scales": [
+      "D",
+      "Pd",
+      "Pa",
+      "Pt",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "57": {
+    "number": 57,
+    "scales": [
+      "Hs"
+    ],
+    "keyed_direction": false
+  },
+  "58": {
+    "number": 58,
+    "scales": [
+      "K",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "59": {
+    "number": 59,
+    "scales": [
+      "Hs"
+    ],
+    "keyed_direction": true
+  },
+  "60": {
+    "number": 60,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "61": {
+    "number": 61,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "62": {
+    "number": 62,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "63": {
+    "number": 63,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "64": {
+    "number": 64,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "65": {
+    "number": 65,
+    "scales": [
+      "Hy",
+      "Pa",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "66": {
+    "number": 66,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "67": {
+    "number": 67,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "68": {
+    "number": 68,
+    "scales": [
+      "D",
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "69": {
+    "number": 69,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "70": {
+    "number": 70,
+    "scales": [
+      "Pd",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "71": {
+    "number": 71,
+    "scales": [
+      "Pd"
+    ],
+    "keyed_direction": true
+  },
+  "72": {
+    "number": 72,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "73": {
+    "number": 73,
+    "scales": [
+      "D",
+      "Pa",
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "74": {
+    "number": 74,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "75": {
+    "number": 75,
+    "scales": [
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "76": {
+    "number": 76,
+    "scales": [
+      "K",
+      "D",
+      "Hy",
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "77": {
+    "number": 77,
+    "scales": [
+      "L"
+    ],
+    "keyed_direction": false
+  },
+  "78": {
+    "number": 78,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": false
+  },
+  "79": {
+    "number": 79,
+    "scales": [
+      "Pd",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "80": {
+    "number": 80,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "81": {
+    "number": 81,
+    "scales": [
+      "Hy",
+      "Pa"
+    ],
+    "keyed_direction": false
+  },
+  "82": {
+    "number": 82,
+    "scales": [
+      "Pd",
+      "Pa",
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "83": {
+    "number": 83,
+    "scales": [
+      "K",
+      "Pd"
+    ],
+    "keyed_direction": true
+  },
+  "84": {
+    "number": 84,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "85": {
+    "number": 85,
+    "scales": [
+      "Sc",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "86": {
+    "number": 86,
+    "scales": [
+      "Mf",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "87": {
+    "number": 87,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "88": {
+    "number": 88,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "89": {
+    "number": 89,
+    "scales": [
+      "Pd",
+      "Pa",
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "90": {
+    "number": 90,
+    "scales": [
+      "F",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "91": {
+    "number": 91,
+    "scales": [
+      "Hs",
+      "Hy",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "92": {
+    "number": 92,
+    "scales": [
+      "D",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "93": {
+    "number": 93,
+    "scales": [
+      "L",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "94": {
+    "number": 94,
+    "scales": [
+      "Pd",
+      "Pa",
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "95": {
+    "number": 95,
+    "scales": [
+      "D",
+      "Hy",
+      "Pd",
+      "Pa"
+    ],
+    "keyed_direction": false
+  },
+  "96": {
+    "number": 96,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "97": {
+    "number": 97,
+    "scales": [
+      "Hs"
+    ],
+    "keyed_direction": true
+  },
+  "98": {
+    "number": 98,
+    "scales": [
+      "Hy",
+      "Pa",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "99": {
+    "number": 99,
+    "scales": [
+      "Pd",
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "100": {
+    "number": 100,
+    "scales": [
+      "Pa",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "101": {
+    "number": 101,
+    "scales": [
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": true
+  },
+  "102": {
+    "number": 102,
+    "scales": [
+      "L",
+      "F"
+    ],
+    "keyed_direction": false
+  },
+  "103": {
+    "number": 103,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "104": {
+    "number": 104,
+    "scales": [
+      "Mf",
+      "Pa",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "105": {
+    "number": 105,
+    "scales": [
+      "Pd"
+    ],
+    "keyed_direction": true
+  },
+  "106": {
+    "number": 106,
+    "scales": [
+      "Sc",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "107": {
+    "number": 107,
+    "scales": [
+      "L",
+      "Mf",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "108": {
+    "number": 108,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": false
+  },
+  "109": {
+    "number": 109,
+    "scales": [
+      "D",
+      "Pa",
+      "Pt"
+    ],
+    "keyed_direction": false
+  },
+  "110": {
+    "number": 110,
+    "scales": [
+      "K",
+      "Hy",
+      "Pa",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "111": {
+    "number": 111,
+    "scales": [
+      "Hs"
+    ],
+    "keyed_direction": true
+  },
+  "112": {
+    "number": 112,
+    "scales": [
+      "Mf",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "113": {
+    "number": 113,
+    "scales": [
+      "Pd",
+      "Pa",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "114": {
+    "number": 114,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "115": {
+    "number": 115,
+    "scales": [
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "116": {
+    "number": 116,
+    "scales": [
+      "K",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "117": {
+    "number": 117,
+    "scales": [
+      "Hs",
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "118": {
+    "number": 118,
+    "scales": [
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "119": {
+    "number": 119,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "120": {
+    "number": 120,
+    "scales": [
+      "F",
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "121": {
+    "number": 121,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "122": {
+    "number": 122,
+    "scales": [
+      "K",
+      "Pd",
+      "Mf",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "123": {
+    "number": 123,
+    "scales": [
+      "L"
+    ],
+    "keyed_direction": false
+  },
+  "124": {
+    "number": 124,
+    "scales": [
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "125": {
+    "number": 125,
+    "scales": [
+      "Hy",
+      "Pd"
+    ],
+    "keyed_direction": false
+  },
+  "126": {
+    "number": 126,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": false
+  },
+  "127": {
+    "number": 127,
+    "scales": [
+      "K",
+      "D",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "128": {
+    "number": 128,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "129": {
+    "number": 129,
+    "scales": [
+      "Hy",
+      "Pd"
+    ],
+    "keyed_direction": false
+  },
+  "130": {
+    "number": 130,
+    "scales": [
+      "K",
+      "D",
+      "Pa",
+      "Pt",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "131": {
+    "number": 131,
+    "scales": [
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "132": {
+    "number": 132,
+    "scales": [
+      "F",
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "133": {
+    "number": 133,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "134": {
+    "number": 134,
+    "scales": [
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "135": {
+    "number": 135,
+    "scales": [
+      "Hy",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "136": {
+    "number": 136,
+    "scales": [
+      "K",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "137": {
+    "number": 137,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "138": {
+    "number": 138,
+    "scales": [
+      "F",
+      "Pa",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "139": {
+    "number": 139,
+    "scales": [
+      "L"
+    ],
+    "keyed_direction": false
+  },
+  "140": {
+    "number": 140,
+    "scales": [
+      "D",
+      "Pa",
+      "Pt"
+    ],
+    "keyed_direction": false
+  },
+  "141": {
+    "number": 141,
+    "scales": [
+      "Hs",
+      "D",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "142": {
+    "number": 142,
+    "scales": [
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "143": {
+    "number": 143,
+    "scales": [
+      "Hs",
+      "D",
+      "Pd"
+    ],
+    "keyed_direction": false
+  },
+  "144": {
+    "number": 144,
+    "scales": [
+      "F",
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "145": {
+    "number": 145,
+    "scales": [
+      "Pa",
+      "Sc",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "146": {
+    "number": 146,
+    "scales": [
+      "D",
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "147": {
+    "number": 147,
+    "scales": [
+      "D",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "148": {
+    "number": 148,
+    "scales": [
+      "K",
+      "D",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "149": {
+    "number": 149,
+    "scales": [
+      "Hs"
+    ],
+    "keyed_direction": true
+  },
+  "150": {
+    "number": 150,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "151": {
+    "number": 151,
+    "scales": [
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "152": {
+    "number": 152,
+    "scales": [
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "153": {
+    "number": 153,
+    "scales": [
+      "L"
+    ],
+    "keyed_direction": false
+  },
+  "154": {
+    "number": 154,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "155": {
+    "number": 155,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "156": {
+    "number": 156,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "157": {
+    "number": 157,
+    "scales": [
+      "K",
+      "Hy",
+      "Pd"
+    ],
+    "keyed_direction": false
+  },
+  "158": {
+    "number": 158,
+    "scales": [
+      "K",
+      "Pd",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "159": {
+    "number": 159,
+    "scales": [
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "160": {
+    "number": 160,
+    "scales": [
+      "Pd"
+    ],
+    "keyed_direction": false
+  },
+  "161": {
+    "number": 161,
+    "scales": [
+      "Hy",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "162": {
+    "number": 162,
+    "scales": [
+      "F",
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "163": {
+    "number": 163,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "164": {
+    "number": 164,
+    "scales": [
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "165": {
+    "number": 165,
+    "scales": [
+      "D",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "166": {
+    "number": 166,
+    "scales": [
+      "Hy",
+      "Mf",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "167": {
+    "number": 167,
+    "scales": [
+      "K",
+      "Hy",
+      "Pd",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "168": {
+    "number": 168,
+    "scales": [
+      "F",
+      "Sc",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "169": {
+    "number": 169,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "170": {
+    "number": 170,
+    "scales": [
+      "D",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "171": {
+    "number": 171,
+    "scales": [
+      "K",
+      "Pd"
+    ],
+    "keyed_direction": false
+  },
+  "172": {
+    "number": 172,
+    "scales": [
+      "Hy"
+    ],
+    "keyed_direction": true
+  },
+  "173": {
+    "number": 173,
+    "scales": [
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "174": {
+    "number": 174,
+    "scales": [
+      "F",
+      "Pt"
+    ],
+    "keyed_direction": false
+  },
+  "175": {
+    "number": 175,
+    "scales": [
+      "Hs",
+      "D",
+      "Hy",
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "176": {
+    "number": 176,
+    "scales": [
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "177": {
+    "number": 177,
+    "scales": [
+      "Mf",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "178": {
+    "number": 178,
+    "scales": [
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "179": {
+    "number": 179,
+    "scales": [
+      "Hs",
+      "Hy",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "180": {
+    "number": 180,
+    "scales": [
+      "F",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "181": {
+    "number": 181,
+    "scales": [
+      "D",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "182": {
+    "number": 182,
+    "scales": [
+      "Sc",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "183": {
+    "number": 183,
+    "scales": [
+      "L"
+    ],
+    "keyed_direction": false
+  },
+  "184": {
+    "number": 184,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "185": {
+    "number": 185,
+    "scales": [
+      "Hy",
+      "Pd",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "186": {
+    "number": 186,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": false
+  },
+  "187": {
+    "number": 187,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "188": {
+    "number": 188,
+    "scales": [
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "189": {
+    "number": 189,
+    "scales": [
+      "D",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "190": {
+    "number": 190,
+    "scales": [
+      "Sc",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "191": {
+    "number": 191,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "192": {
+    "number": 192,
+    "scales": [
+      "F",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "193": {
+    "number": 193,
+    "scales": [
+      "Hy",
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "194": {
+    "number": 194,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "195": {
+    "number": 195,
+    "scales": [
+      "Pd"
+    ],
+    "keyed_direction": true
+  },
+  "196": {
+    "number": 196,
+    "scales": [
+      "K",
+      "Mf",
+      "Pt"
+    ],
+    "keyed_direction": false
+  },
+  "197": {
+    "number": 197,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "198": {
+    "number": 198,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "199": {
+    "number": 199,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "200": {
+    "number": 200,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "201": {
+    "number": 201,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "202": {
+    "number": 202,
+    "scales": [
+      "Pd"
+    ],
+    "keyed_direction": true
+  },
+  "203": {
+    "number": 203,
+    "scales": [
+      "L"
+    ],
+    "keyed_direction": false
+  },
+  "204": {
+    "number": 204,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": false
+  },
+  "205": {
+    "number": 205,
+    "scales": [
+      "Mf",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "206": {
+    "number": 206,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "207": {
+    "number": 207,
+    "scales": [
+      "Mf",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "208": {
+    "number": 208,
+    "scales": [
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "209": {
+    "number": 209,
+    "scales": [
+      "Pd",
+      "Mf",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "210": {
+    "number": 210,
+    "scales": [
+      "F",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "211": {
+    "number": 211,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "212": {
+    "number": 212,
+    "scales": [
+      "D",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "213": {
+    "number": 213,
+    "scales": [
+      "K",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "214": {
+    "number": 214,
+    "scales": [
+      "Pd"
+    ],
+    "keyed_direction": false
+  },
+  "215": {
+    "number": 215,
+    "scales": [
+      "D",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "216": {
+    "number": 216,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "217": {
+    "number": 217,
+    "scales": [
+      "Pd"
+    ],
+    "keyed_direction": false
+  },
+  "218": {
+    "number": 218,
+    "scales": [
+      "Hy",
+      "Pt",
+      "Sc",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "219": {
+    "number": 219,
+    "scales": [
+      "Pd",
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "220": {
+    "number": 220,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "221": {
+    "number": 221,
+    "scales": [
+      "D",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "222": {
+    "number": 222,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": false
+  },
+  "223": {
+    "number": 223,
+    "scales": [
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "224": {
+    "number": 224,
+    "scales": [
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "225": {
+    "number": 225,
+    "scales": [
+      "Pd"
+    ],
+    "keyed_direction": true
+  },
+  "226": {
+    "number": 226,
+    "scales": [
+      "D",
+      "Pd"
+    ],
+    "keyed_direction": false
+  },
+  "227": {
+    "number": 227,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "228": {
+    "number": 228,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "229": {
+    "number": 229,
+    "scales": [
+      "Sc",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "230": {
+    "number": 230,
+    "scales": [
+      "Hy"
+    ],
+    "keyed_direction": true
+  },
+  "231": {
+    "number": 231,
+    "scales": [
+      "Mf",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "232": {
+    "number": 232,
+    "scales": [
+      "L"
+    ],
+    "keyed_direction": false
+  },
+  "233": {
+    "number": 233,
+    "scales": [
+      "D",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "234": {
+    "number": 234,
+    "scales": [
+      "F",
+      "Pa",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "235": {
+    "number": 235,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "236": {
+    "number": 236,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": true
+  },
+  "237": {
+    "number": 237,
+    "scales": [
+      "Mf",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "238": {
+    "number": 238,
+    "scales": [
+      "D",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "239": {
+    "number": 239,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "240": {
+    "number": 240,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "241": {
+    "number": 241,
+    "scales": [
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "242": {
+    "number": 242,
+    "scales": [
+      "Pt",
+      "Sc",
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "243": {
+    "number": 243,
+    "scales": [
+      "K",
+      "Hy",
+      "Pd",
+      "Ma",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "244": {
+    "number": 244,
+    "scales": [
+      "Pa",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "245": {
+    "number": 245,
+    "scales": [
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "246": {
+    "number": 246,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "247": {
+    "number": 247,
+    "scales": [
+      "Hs",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "248": {
+    "number": 248,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "249": {
+    "number": 249,
+    "scales": [
+      "Hs",
+      "Hy"
+    ],
+    "keyed_direction": false
+  },
+  "250": {
+    "number": 250,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "251": {
+    "number": 251,
+    "scales": [
+      "Mf",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "252": {
+    "number": 252,
+    "scales": [
+      "F",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "253": {
+    "number": 253,
+    "scales": [
+      "Hy",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "254": {
+    "number": 254,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "255": {
+    "number": 255,
+    "scales": [
+      "Hs",
+      "Pa",
+      "Sc",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "256": {
+    "number": 256,
+    "scales": [
+      "Mf",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "257": {
+    "number": 257,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "258": {
+    "number": 258,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "259": {
+    "number": 259,
+    "scales": [
+      "Pd",
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "260": {
+    "number": 260,
+    "scales": [
+      "L",
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "261": {
+    "number": 261,
+    "scales": [
+      "Pd"
+    ],
+    "keyed_direction": false
+  },
+  "262": {
+    "number": 262,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "263": {
+    "number": 263,
+    "scales": [
+      "Hy",
+      "Pd",
+      "Ma"
+    ],
+    "keyed_direction": false
+  },
+  "264": {
+    "number": 264,
+    "scales": [
+      "F",
+      "Pd"
+    ],
+    "keyed_direction": true
+  },
+  "265": {
+    "number": 265,
+    "scales": [
+      "Hy",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "266": {
+    "number": 266,
+    "scales": [
+      "Pd",
+      "Pa"
+    ],
+    "keyed_direction": false
+  },
+  "267": {
+    "number": 267,
+    "scales": [
+      "K",
+      "D",
+      "Pd",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "268": {
+    "number": 268,
+    "scales": [
+      "Mf",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "269": {
+    "number": 269,
+    "scales": [
+      "Ma"
+    ],
+    "keyed_direction": true
+  },
+  "270": {
+    "number": 270,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "271": {
+    "number": 271,
+    "scales": [
+      "Mf",
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "272": {
+    "number": 272,
+    "scales": [
+      "Mf"
+    ],
+    "keyed_direction": false
+  },
+  "273": {
+    "number": 273,
+    "scales": [
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "274": {
+    "number": 274,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "275": {
+    "number": 275,
+    "scales": [
+      "Pt",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "276": {
+    "number": 276,
+    "scales": [
+      "F",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "277": {
+    "number": 277,
+    "scales": [
+      "Pa",
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "278": {
+    "number": 278,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "279": {
+    "number": 279,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "280": {
+    "number": 280,
+    "scales": [
+      "Sc",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "281": {
+    "number": 281,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "282": {
+    "number": 282,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "283": {
+    "number": 283,
+    "scales": [
+      "Pa"
+    ],
+    "keyed_direction": false
+  },
+  "284": {
+    "number": 284,
+    "scales": [
+      "K",
+      "Pa",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "285": {
+    "number": 285,
+    "scales": [
+      "Pa",
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "286": {
+    "number": 286,
+    "scales": [
+      "Pa"
+    ],
+    "keyed_direction": false
+  },
+  "287": {
+    "number": 287,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "288": {
+    "number": 288,
+    "scales": [
+      "F",
+      "Pd"
+    ],
+    "keyed_direction": true
+  },
+  "289": {
+    "number": 289,
+    "scales": [
+      "Pt",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "290": {
+    "number": 290,
+    "scales": [
+      "K",
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "291": {
+    "number": 291,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "292": {
+    "number": 292,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "293": {
+    "number": 293,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": false
+  },
+  "294": {
+    "number": 294,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "295": {
+    "number": 295,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": false
+  },
+  "296": {
+    "number": 296,
+    "scales": [
+      "Sc",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "297": {
+    "number": 297,
+    "scales": [
+      "Pa"
+    ],
+    "keyed_direction": false
+  },
+  "298": {
+    "number": 298,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "299": {
+    "number": 299,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "300": {
+    "number": 300,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "301": {
+    "number": 301,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "302": {
+    "number": 302,
+    "scales": [
+      "Pt",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "303": {
+    "number": 303,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "304": {
+    "number": 304,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "305": {
+    "number": 305,
+    "scales": [
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "306": {
+    "number": 306,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "307": {
+    "number": 307,
+    "scales": [
+      "Pa",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "308": {
+    "number": 308,
+    "scales": [
+      "Pt",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "309": {
+    "number": 309,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "310": {
+    "number": 310,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "311": {
+    "number": 311,
+    "scales": [
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "312": {
+    "number": 312,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "313": {
+    "number": 313,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "314": {
+    "number": 314,
+    "scales": [
+      "Pa"
+    ],
+    "keyed_direction": false
+  },
+  "315": {
+    "number": 315,
+    "scales": [
+      "Pa"
+    ],
+    "keyed_direction": false
+  },
+  "316": {
+    "number": 316,
+    "scales": [
+      "Pt",
+      "Sc"
+    ],
+    "keyed_direction": true
+  },
+  "317": {
+    "number": 317,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "318": {
+    "number": 318,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": false
+  },
+  "319": {
+    "number": 319,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "320": {
+    "number": 320,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "321": {
+    "number": 321,
+    "scales": [
+      "Pt",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "322": {
+    "number": 322,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "323": {
+    "number": 323,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "324": {
+    "number": 324,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "325": {
+    "number": 325,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "326": {
+    "number": 326,
+    "scales": [
+      "Pt",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "327": {
+    "number": 327,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "328": {
+    "number": 328,
+    "scales": [
+      "Pt",
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "329": {
+    "number": 329,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "330": {
+    "number": 330,
+    "scales": [
+      "F",
+      "K",
+      "D"
+    ],
+    "keyed_direction": false
+  },
+  "331": {
+    "number": 331,
+    "scales": [
+      "Pt"
+    ],
+    "keyed_direction": true
+  },
+  "332": {
+    "number": 332,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "333": {
+    "number": 333,
+    "scales": [
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "334": {
+    "number": 334,
+    "scales": [
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "335": {
+    "number": 335,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "336": {
+    "number": 336,
+    "scales": [
+      "F",
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "337": {
+    "number": 337,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "338": {
+    "number": 338,
+    "scales": [
+      "K",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "339": {
+    "number": 339,
+    "scales": [
+      "K"
+    ],
+    "keyed_direction": false
+  },
+  "340": {
+    "number": 340,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "341": {
+    "number": 341,
+    "scales": [
+      "K"
+    ],
+    "keyed_direction": false
+  },
+  "342": {
+    "number": 342,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "343": {
+    "number": 343,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": false
+  },
+  "344": {
+    "number": 344,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "345": {
+    "number": 345,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "346": {
+    "number": 346,
+    "scales": [
+      "K"
+    ],
+    "keyed_direction": false
+  },
+  "347": {
+    "number": 347,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "348": {
+    "number": 348,
+    "scales": [
+      "K",
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "349": {
+    "number": 349,
+    "scales": [
+      "F"
+    ],
+    "keyed_direction": true
+  },
+  "350": {
+    "number": 350,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "351": {
+    "number": 351,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "352": {
+    "number": 352,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "353": {
+    "number": 353,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "354": {
+    "number": 354,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "355": {
+    "number": 355,
+    "scales": [
+      "F",
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "356": {
+    "number": 356,
+    "scales": [
+      "K"
+    ],
+    "keyed_direction": false
+  },
+  "357": {
+    "number": 357,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "358": {
+    "number": 358,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "359": {
+    "number": 359,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "360": {
+    "number": 360,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "361": {
+    "number": 361,
+    "scales": [
+      "F",
+      "Pa"
+    ],
+    "keyed_direction": true
+  },
+  "362": {
+    "number": 362,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "363": {
+    "number": 363,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "364": {
+    "number": 364,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "365": {
+    "number": 365,
+    "scales": [
+      "K"
+    ],
+    "keyed_direction": false
+  },
+  "366": {
+    "number": 366,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": false
+  },
+  "367": {
+    "number": 367,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "368": {
+    "number": 368,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "369": {
+    "number": 369,
+    "scales": [
+      "Si"
+    ],
+    "keyed_direction": true
+  },
+  "370": {
+    "number": 370,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "371": {
+    "number": 371,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "372": {
+    "number": 372,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "373": {
+    "number": 373,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "374": {
+    "number": 374,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "375": {
+    "number": 375,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "376": {
+    "number": 376,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "377": {
+    "number": 377,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "378": {
+    "number": 378,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "379": {
+    "number": 379,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "380": {
+    "number": 380,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "381": {
+    "number": 381,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "382": {
+    "number": 382,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "383": {
+    "number": 383,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "384": {
+    "number": 384,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "385": {
+    "number": 385,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "386": {
+    "number": 386,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "387": {
+    "number": 387,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "388": {
+    "number": 388,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "389": {
+    "number": 389,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "390": {
+    "number": 390,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "391": {
+    "number": 391,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "392": {
+    "number": 392,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "393": {
+    "number": 393,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "394": {
+    "number": 394,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "395": {
+    "number": 395,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "396": {
+    "number": 396,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "397": {
+    "number": 397,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "398": {
+    "number": 398,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "399": {
+    "number": 399,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "400": {
+    "number": 400,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "401": {
+    "number": 401,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "402": {
+    "number": 402,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "403": {
+    "number": 403,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "404": {
+    "number": 404,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "405": {
+    "number": 405,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "406": {
+    "number": 406,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "407": {
+    "number": 407,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "408": {
+    "number": 408,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "409": {
+    "number": 409,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "410": {
+    "number": 410,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "411": {
+    "number": 411,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "412": {
+    "number": 412,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "413": {
+    "number": 413,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "414": {
+    "number": 414,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "415": {
+    "number": 415,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "416": {
+    "number": 416,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "417": {
+    "number": 417,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "418": {
+    "number": 418,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "419": {
+    "number": 419,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "420": {
+    "number": 420,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "421": {
+    "number": 421,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "422": {
+    "number": 422,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "423": {
+    "number": 423,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "424": {
+    "number": 424,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "425": {
+    "number": 425,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "426": {
+    "number": 426,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "427": {
+    "number": 427,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "428": {
+    "number": 428,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "429": {
+    "number": 429,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "430": {
+    "number": 430,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "431": {
+    "number": 431,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "432": {
+    "number": 432,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "433": {
+    "number": 433,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "434": {
+    "number": 434,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "435": {
+    "number": 435,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "436": {
+    "number": 436,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "437": {
+    "number": 437,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "438": {
+    "number": 438,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "439": {
+    "number": 439,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "440": {
+    "number": 440,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "441": {
+    "number": 441,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "442": {
+    "number": 442,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "443": {
+    "number": 443,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "444": {
+    "number": 444,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "445": {
+    "number": 445,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "446": {
+    "number": 446,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "447": {
+    "number": 447,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "448": {
+    "number": 448,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "449": {
+    "number": 449,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "450": {
+    "number": 450,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "451": {
+    "number": 451,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "452": {
+    "number": 452,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "453": {
+    "number": 453,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "454": {
+    "number": 454,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "455": {
+    "number": 455,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "456": {
+    "number": 456,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "457": {
+    "number": 457,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "458": {
+    "number": 458,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "459": {
+    "number": 459,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "460": {
+    "number": 460,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "461": {
+    "number": 461,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "462": {
+    "number": 462,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "463": {
+    "number": 463,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "464": {
+    "number": 464,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "465": {
+    "number": 465,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "466": {
+    "number": 466,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "467": {
+    "number": 467,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "468": {
+    "number": 468,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "469": {
+    "number": 469,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "470": {
+    "number": 470,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "471": {
+    "number": 471,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "472": {
+    "number": 472,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "473": {
+    "number": 473,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "474": {
+    "number": 474,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "475": {
+    "number": 475,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "476": {
+    "number": 476,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "477": {
+    "number": 477,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "478": {
+    "number": 478,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "479": {
+    "number": 479,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "480": {
+    "number": 480,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "481": {
+    "number": 481,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "482": {
+    "number": 482,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "483": {
+    "number": 483,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "484": {
+    "number": 484,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "485": {
+    "number": 485,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "486": {
+    "number": 486,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "487": {
+    "number": 487,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "488": {
+    "number": 488,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "489": {
+    "number": 489,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "490": {
+    "number": 490,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "491": {
+    "number": 491,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "492": {
+    "number": 492,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "493": {
+    "number": 493,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "494": {
+    "number": 494,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "495": {
+    "number": 495,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "496": {
+    "number": 496,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "497": {
+    "number": 497,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "498": {
+    "number": 498,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "499": {
+    "number": 499,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "500": {
+    "number": 500,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "501": {
+    "number": 501,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "502": {
+    "number": 502,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "503": {
+    "number": 503,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "504": {
+    "number": 504,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "505": {
+    "number": 505,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "506": {
+    "number": 506,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "507": {
+    "number": 507,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "508": {
+    "number": 508,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "509": {
+    "number": 509,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "510": {
+    "number": 510,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "511": {
+    "number": 511,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "512": {
+    "number": 512,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "513": {
+    "number": 513,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "514": {
+    "number": 514,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "515": {
+    "number": 515,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "516": {
+    "number": 516,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "517": {
+    "number": 517,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "518": {
+    "number": 518,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "519": {
+    "number": 519,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "520": {
+    "number": 520,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "521": {
+    "number": 521,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "522": {
+    "number": 522,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "523": {
+    "number": 523,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "524": {
+    "number": 524,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "525": {
+    "number": 525,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "526": {
+    "number": 526,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "527": {
+    "number": 527,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "528": {
+    "number": 528,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "529": {
+    "number": 529,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "530": {
+    "number": 530,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "531": {
+    "number": 531,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "532": {
+    "number": 532,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "533": {
+    "number": 533,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "534": {
+    "number": 534,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "535": {
+    "number": 535,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "536": {
+    "number": 536,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "537": {
+    "number": 537,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "538": {
+    "number": 538,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "539": {
+    "number": 539,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "540": {
+    "number": 540,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "541": {
+    "number": 541,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "542": {
+    "number": 542,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "543": {
+    "number": 543,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "544": {
+    "number": 544,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "545": {
+    "number": 545,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "546": {
+    "number": 546,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "547": {
+    "number": 547,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "548": {
+    "number": 548,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "549": {
+    "number": 549,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "550": {
+    "number": 550,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "551": {
+    "number": 551,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "552": {
+    "number": 552,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "553": {
+    "number": 553,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "554": {
+    "number": 554,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "555": {
+    "number": 555,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "556": {
+    "number": 556,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "557": {
+    "number": 557,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "558": {
+    "number": 558,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "559": {
+    "number": 559,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "560": {
+    "number": 560,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "561": {
+    "number": 561,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "562": {
+    "number": 562,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "563": {
+    "number": 563,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "564": {
+    "number": 564,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "565": {
+    "number": 565,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "566": {
+    "number": 566,
+    "scales": [],
+    "keyed_direction": true
+  },
+  "567": {
+    "number": 567,
+    "scales": [],
+    "keyed_direction": true
+  }
+}

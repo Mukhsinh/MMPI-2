@@ -307,3 +307,33 @@ Sistem MMPI-2 adalah aplikasi web lengkap untuk administrasi, pemrosesan, dan pe
 5. WHEN errors occur THEN THE System SHALL display user-friendly error messages in Indonesian
 6. THE System SHALL implement keyboard shortcuts for common actions to improve efficiency
 7. WHEN the system is loading data THEN THE System SHALL display skeleton screens or progress indicators to improve perceived performance
+
+### Requirement 21: Perbaikan Mapping Soal MMPI-2
+
+**User Story:** Sebagai administrator sistem, saya ingin memastikan mapping soal MMPI-2 lengkap dan akurat, sehingga hasil scoring dapat dipercaya untuk keperluan klinis dan forensik.
+
+#### Acceptance Criteria
+
+1. WHEN the system loads questions 370-567 THEN THE System SHALL display actual MMPI-2 questions instead of placeholder text
+2. THE System SHALL map all 567 questions to the correct scales based on official MMPI-2 scoring keys
+3. WHEN calculating scale F (Infrequency) THEN THE System SHALL use exactly 60 questions as per MMPI-2 standard
+4. THE System SHALL map questions to scale Fb (Back F) with exactly 40 questions from the latter part of the test (typically questions 281-567)
+5. THE System SHALL map questions to scale Fp (Infrequency Psychopathology) with exactly 27 questions
+6. THE System SHALL map questions to scale S (Superlative Self-Presentation) with exactly 50 questions
+7. WHEN verifying question mapping THEN THE System SHALL ensure each clinical scale has the correct number of questions as per MMPI-2 standard
+8. THE System SHALL store question text, keyed direction, and scale mappings in a format that can be verified against official MMPI-2 materials
+
+### Requirement 22: Implementasi Skala Konsistensi Respons (VRIN dan TRIN)
+
+**User Story:** Sebagai psikiater, saya ingin mendeteksi respons yang inkonsisten, sehingga saya dapat mengidentifikasi profil tes yang tidak valid atau tidak reliable.
+
+#### Acceptance Criteria
+
+1. THE System SHALL implement VRIN (Variable Response Inconsistency) scale with 67 question pairs
+2. THE System SHALL implement TRIN (True Response Inconsistency) scale with 23 question pairs
+3. WHEN calculating VRIN THEN THE System SHALL compare responses to paired questions that should be answered similarly or oppositely
+4. WHEN calculating TRIN THEN THE System SHALL detect patterns of all-true or all-false responding
+5. THE System SHALL store VRIN and TRIN question pairs in a dedicated database table with expected relationships
+6. WHEN a test shows high VRIN or TRIN scores THEN THE System SHALL flag the profile as potentially invalid
+7. THE System SHALL include VRIN and TRIN scores in the validity assessment section of clinical reports
+8. WHEN displaying psychogram THEN THE System SHALL show VRIN and TRIN scores alongside other validity scales
