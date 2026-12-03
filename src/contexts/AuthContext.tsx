@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { supabase } from '../lib/supabase';
+import { supabase, setActiveAuthSession } from '../lib/supabase';
 import type { User, AuthSession, LoginCredentials, AuthContextType, UserRole } from '../types/auth.types';
 import type { Session } from '@supabase/supabase-js';
 import { logAuthEvent } from '../services/audit.service';
@@ -32,6 +32,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const profileFetchingRef = useRef<string | null>(null);
 
   function applySessionImmediately(authSession: Session, existingUser?: User | null) {
+    setActiveAuthSession(authSession);
     const userData =
       existingUser && existingUser.id === authSession.user.id
         ? existingUser
@@ -117,6 +118,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!mounted) return;
 
       if (event === 'SIGNED_OUT') {
+        setActiveAuthSession(null);
         profileFetchedForRef.current = null;
         profileFetchingRef.current = null;
         setUser(null);
@@ -126,6 +128,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       if (nextSession?.user) {
+        setActiveAuthSession(nextSession);
         setUser((currentUser) => {
           const baseUser =
             currentUser && currentUser.id === nextSession.user.id
@@ -196,6 +199,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         logAuthEvent(userId, 'logout', {}).catch(() => {});
       }
 
+      setActiveAuthSession(null);
       profileFetchedForRef.current = null;
       profileFetchingRef.current = null;
       setUser(null);
