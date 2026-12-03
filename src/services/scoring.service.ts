@@ -1,5 +1,25 @@
 import { supabase } from '../lib/supabase';
 import type { TestAnswer } from '../types/database.types';
+import {
+  SUPPLEMENTARY_SCALE_CODES,
+  OTHER_VALIDITY_SCALE_CODES,
+  SUPPLEMENTARY_SCALES_CONFIG,
+  VRIN_SCALE_CONFIG,
+  TRIN_SCALE_CONFIG,
+  OTHER_SINGLE_VALIDITY_CONFIG,
+  lookupWorkbookTScore,
+  type SupplementaryScaleCode,
+  type OtherValidityScaleCode,
+  type MMPI2AnswerCode,
+} from '../config/mmpi2Scales.config';
+
+export {
+  SUPPLEMENTARY_SCALE_CODES,
+  OTHER_VALIDITY_SCALE_CODES,
+  type SupplementaryScaleCode,
+  type OtherValidityScaleCode,
+  type MMPI2AnswerCode,
+};
 
 export interface Question {
   number: number;
@@ -11,15 +31,207 @@ export interface Question {
 // MMPI-2 Scale definitions
 export const CLINICAL_SCALES = ['Hs', 'D', 'Hy', 'Pd', 'Mf', 'Pa', 'Pt', 'Sc', 'Ma', 'Si'] as const;
 export const VALIDITY_SCALES = ['VRIN', 'TRIN', 'F', 'Fb', 'Fp', 'L', 'K', 'S'] as const;
+export const SUPPLEMENTARY_SCALES = SUPPLEMENTARY_SCALE_CODES;
 export const ALL_SCALES = [...CLINICAL_SCALES, ...VALIDITY_SCALES] as const;
 
 export type ClinicalScale = typeof CLINICAL_SCALES[number];
 export type ValidityScale = typeof VALIDITY_SCALES[number];
+export type SupplementaryScale = SupplementaryScaleCode;
 export type ScaleName = typeof ALL_SCALES[number];
+
+export interface ScaleScoreDetail {
+  code: string;
+  name: string;
+  indonesianName: string;
+  category: 'supplementary' | 'other_validity';
+  itemCount: number;
+  rawScore: number;
+  tScore: number;
+  tScoreDisplay: string;
+  direction?: 'V' | 'F';
+  description: string;
+  conceptualNote: string;
+  contextRestriction?: string;
+  hasValidatedCutoff: boolean;
+}
+
+export interface ExtendedMMPI2Scores {
+  supplementary: Record<SupplementaryScaleCode, ScaleScoreDetail>;
+  otherValidity: Record<OtherValidityScaleCode, ScaleScoreDetail>;
+  responseSummary: {
+    totalItems: number;
+    trueCount: number;
+    falseCount: number;
+    neutralOrBlankCount: number;
+  };
+}
 
 export interface RawScores {
   clinical: Record<ClinicalScale, number>;
   validity: Record<ValidityScale, number>;
+  supplementary?: Record<SupplementaryScaleCode, number>;
+}
+
+/**
+ * Normalisasi jawaban peserta ke kode workbook MMPI-2:
+ * 1 = Benar/Ya, 2 = Tidak, 3 = Netral/Kosong
+ */
+export function normalizeMMPI2Answer(
+  answer: boolean | number | null | undefined
+): MMPI2AnswerCode {
+  if (answer === true || answer === 1) return 1;
+  if (answer === false || answer === 2) return 2;
+  return 3;
+}
+
+/**
+ * Hitung 15 Supplementary Scales dan 5 Other Scales of Validity (VRIN, TRIN, FB, Fp, S)
+ * secara deterministik berdasarkan pemetaan butir, kunci Benar/Tidak per skala,
+ * pasangan VRIN (67 pasang), pasangan TRIN (14 True, 9 False, +9 dengan penanda V/F),
+ * dan tabel konversi T-score workbook.
+ */
+export function calculateExtendedMMPI2Scores(
+  answers: Array<{ question_number: number; answer: boolean | number | null | undefined }>
+): ExtendedMMPI2Scores {
+  const answerMap = new Map<number, MMPI2AnswerCode>();
+  let trueCount = 0;
+  let falseCount = 0;
+
+  for (const item of answers) {
+    const code = normalizeMMPI2Answer(item.answer);
+    answerMap.set(item.question_number, code);
+  }
+
+  for (let q = 1; q <= 567; q++) {
+    const code = answerMap.get(q) ?? 3;
+    if (code === 1) trueCount++;
+    else if (code === 2) falseCount++;
+  }
+
+  const neutralOrBlankCount = 567 - trueCount - falseCount;
+
+  // 1. Hitung 15 Supplementary Scales (memisahkan kunci Benar=1 dan Tidak=2)
+  const supplementary = {} as Record<SupplementaryScaleCode, ScaleScoreDetail>;
+  for (const code of SUPPLEMENTARY_SCALE_CODES) {
+    const cfg = SUPPLEMENTARY_SCALES_CONFIG[code];
+    let rawScore = 0;
+    for (const q of cfg.trueItems) {
+      if (answerMap.get(q) === 1) rawScore++;
+    }
+    for (const q of cfg.falseItems) {
+      if (answerMap.get(q) === 2) rawScore++;
+    }
+    const tLookup = lookupWorkbookTScore(cfg.tTable, rawScore);
+    supplementary[code] = {
+      code: cfg.code,
+      name: cfg.name,
+      indonesianName: cfg.indonesianName,
+      category: 'supplementary',
+      itemCount: cfg.itemCount,
+      rawScore,
+      tScore: tLookup.numeric,
+      tScoreDisplay: tLookup.display,
+      description: cfg.description,
+      conceptualNote: cfg.conceptualNote,
+      contextRestriction: cfg.contextRestriction,
+      hasValidatedCutoff: cfg.hasValidatedCutoff,
+    };
+  }
+
+  // 2. Hitung VRIN (67 pasangan inkonsistensi)
+  let vrinRaw = 0;
+  for (const pair of VRIN_SCALE_CONFIG.pairs) {
+    if (answerMap.get(pair.itemA) === pair.keyA && answerMap.get(pair.itemB) === pair.keyB) {
+      vrinRaw++;
+    }
+  }
+  const vrinT = lookupWorkbookTScore(VRIN_SCALE_CONFIG.tTable, vrinRaw);
+
+  // 3. Hitung TRIN ((N_True - N_False) + 9, mempertahankan tanda V/F)
+  let trinTrueCount = 0;
+  for (const pair of TRIN_SCALE_CONFIG.truePairs) {
+    if (answerMap.get(pair.itemA) === pair.keyA && answerMap.get(pair.itemB) === pair.keyB) {
+      trinTrueCount++;
+    }
+  }
+  let trinFalseCount = 0;
+  for (const pair of TRIN_SCALE_CONFIG.falsePairs) {
+    if (answerMap.get(pair.itemA) === pair.keyA && answerMap.get(pair.itemB) === pair.keyB) {
+      trinFalseCount++;
+    }
+  }
+  const trinRaw = (trinTrueCount - trinFalseCount) + TRIN_SCALE_CONFIG.baseOffset;
+  const trinT = lookupWorkbookTScore(TRIN_SCALE_CONFIG.tTable, trinRaw);
+
+  // 4. Hitung FB, Fp, S (single-item dengan pemisahan kunci Benar/Tidak)
+  const calcOtherSingle = (code: 'FB' | 'Fp' | 'S'): ScaleScoreDetail => {
+    const cfg = OTHER_SINGLE_VALIDITY_CONFIG[code];
+    let rawScore = 0;
+    for (const q of cfg.trueItems) {
+      if (answerMap.get(q) === 1) rawScore++;
+    }
+    for (const q of cfg.falseItems) {
+      if (answerMap.get(q) === 2) rawScore++;
+    }
+    const tLookup = lookupWorkbookTScore(cfg.tTable, rawScore);
+    return {
+      code: cfg.code,
+      name: cfg.name,
+      indonesianName: cfg.indonesianName,
+      category: 'other_validity',
+      itemCount: cfg.itemCount,
+      rawScore,
+      tScore: tLookup.numeric,
+      tScoreDisplay: tLookup.display,
+      description: cfg.description,
+      conceptualNote: cfg.conceptualNote,
+      hasValidatedCutoff: cfg.hasValidatedCutoff,
+    };
+  };
+
+  const otherValidity: Record<OtherValidityScaleCode, ScaleScoreDetail> = {
+    VRIN: {
+      code: 'VRIN',
+      name: VRIN_SCALE_CONFIG.name,
+      indonesianName: VRIN_SCALE_CONFIG.indonesianName,
+      category: 'other_validity',
+      itemCount: VRIN_SCALE_CONFIG.pairCount,
+      rawScore: vrinRaw,
+      tScore: vrinT.numeric,
+      tScoreDisplay: vrinT.display,
+      description: VRIN_SCALE_CONFIG.description,
+      conceptualNote: VRIN_SCALE_CONFIG.conceptualNote,
+      hasValidatedCutoff: VRIN_SCALE_CONFIG.hasValidatedCutoff,
+    },
+    TRIN: {
+      code: 'TRIN',
+      name: TRIN_SCALE_CONFIG.name,
+      indonesianName: TRIN_SCALE_CONFIG.indonesianName,
+      category: 'other_validity',
+      itemCount: TRIN_SCALE_CONFIG.truePairCount + TRIN_SCALE_CONFIG.falsePairCount,
+      rawScore: trinRaw,
+      tScore: trinT.numeric,
+      tScoreDisplay: trinT.display,
+      direction: trinT.direction,
+      description: TRIN_SCALE_CONFIG.description,
+      conceptualNote: TRIN_SCALE_CONFIG.conceptualNote,
+      hasValidatedCutoff: TRIN_SCALE_CONFIG.hasValidatedCutoff,
+    },
+    FB: calcOtherSingle('FB'),
+    Fp: calcOtherSingle('Fp'),
+    S: calcOtherSingle('S'),
+  };
+
+  return {
+    supplementary,
+    otherValidity,
+    responseSummary: {
+      totalItems: 567,
+      trueCount,
+      falseCount,
+      neutralOrBlankCount,
+    },
+  };
 }
 
 export interface RawScoreRecord {
@@ -100,10 +312,15 @@ export async function calculateRawScores(
       }
     }
 
-    // Organize scores into clinical and validity categories
+    // Hitung 15 Supplementary Scales dan 5 Other Validity Scales (VRIN, TRIN, FB, Fp, S)
+    // menggunakan pemetaan per-skala dan aturan pasangan resmi MMPI-2
+    const extendedScores = calculateExtendedMMPI2Scores(answers);
+
+    // Organize scores into clinical, validity, and supplementary categories
     const rawScores: RawScores = {
       clinical: {} as Record<ClinicalScale, number>,
-      validity: {} as Record<ValidityScale, number>
+      validity: {} as Record<ValidityScale, number>,
+      supplementary: {} as Record<SupplementaryScaleCode, number>,
     };
 
     CLINICAL_SCALES.forEach(scale => {
@@ -112,6 +329,17 @@ export async function calculateRawScores(
 
     VALIDITY_SCALES.forEach(scale => {
       rawScores.validity[scale] = scaleScores.get(scale) || 0;
+    });
+
+    // Override 5 Other Scales of Validity dengan perhitungan akurat (VRIN 67 pasang, TRIN (T-F)+9, FB, Fp, S)
+    rawScores.validity.VRIN = extendedScores.otherValidity.VRIN.rawScore;
+    rawScores.validity.TRIN = extendedScores.otherValidity.TRIN.rawScore;
+    rawScores.validity.Fb = extendedScores.otherValidity.FB.rawScore;
+    rawScores.validity.Fp = extendedScores.otherValidity.Fp.rawScore;
+    rawScores.validity.S = extendedScores.otherValidity.S.rawScore;
+
+    SUPPLEMENTARY_SCALE_CODES.forEach(scale => {
+      rawScores.supplementary![scale] = extendedScores.supplementary[scale].rawScore;
     });
 
     // Store raw scores in database
@@ -167,6 +395,19 @@ async function storeRawScores(
       });
     });
 
+    // Add supplementary scale scores if present
+    if (scores.supplementary) {
+      SUPPLEMENTARY_SCALE_CODES.forEach(scale => {
+        if (scores.supplementary && scores.supplementary[scale] !== undefined) {
+          records.push({
+            test_session_id: testSessionId,
+            scale_name: scale,
+            raw_score: scores.supplementary[scale]
+          });
+        }
+      });
+    }
+
     // Upsert all records (insert or update if exists)
     const { error } = await supabase
       .from('raw_scores')
@@ -212,18 +453,23 @@ export async function getRawScores(
       };
     }
 
-    // Organize scores into clinical and validity categories
+    // Organize scores into clinical, validity, and supplementary categories
     const rawScores: RawScores = {
       clinical: {} as Record<ClinicalScale, number>,
-      validity: {} as Record<ValidityScale, number>
+      validity: {} as Record<ValidityScale, number>,
+      supplementary: {} as Record<SupplementaryScaleCode, number>,
     };
 
     records.forEach(record => {
-      const scaleName = record.scale_name as ScaleName;
+      const scaleName = record.scale_name;
       if (CLINICAL_SCALES.includes(scaleName as ClinicalScale)) {
         rawScores.clinical[scaleName as ClinicalScale] = record.raw_score;
       } else if (VALIDITY_SCALES.includes(scaleName as ValidityScale)) {
         rawScores.validity[scaleName as ValidityScale] = record.raw_score;
+      } else if (scaleName === 'FB') {
+        rawScores.validity.Fb = record.raw_score;
+      } else if (SUPPLEMENTARY_SCALE_CODES.includes(scaleName as SupplementaryScaleCode)) {
+        rawScores.supplementary![scaleName as SupplementaryScaleCode] = record.raw_score;
       }
     });
 
@@ -263,6 +509,8 @@ export interface NormConversion {
 export interface TScores {
   clinical: Record<ClinicalScale, number>;
   validity: Record<ValidityScale, number>;
+  supplementary?: Record<SupplementaryScaleCode, number>;
+  trinDisplay?: string;
 }
 
 export interface TScoreRecord {
@@ -434,7 +682,8 @@ export function applyKCorrection(rawScores: RawScores): RawScores {
   const kScore = rawScores.validity.K;
   const correctedScores: RawScores = {
     clinical: { ...rawScores.clinical },
-    validity: { ...rawScores.validity }
+    validity: { ...rawScores.validity },
+    ...(rawScores.supplementary ? { supplementary: { ...rawScores.supplementary } } : {}),
   };
 
   // Apply K-correction to applicable clinical scales
@@ -467,7 +716,8 @@ export async function calculateTScores(
   try {
     const tScores: TScores = {
       clinical: {} as Record<ClinicalScale, number>,
-      validity: {} as Record<ValidityScale, number>
+      validity: {} as Record<ValidityScale, number>,
+      ...(rawScores.supplementary ? { supplementary: {} as Record<SupplementaryScaleCode, number> } : {}),
     };
 
     const tScoreRecords: Array<{
@@ -475,7 +725,7 @@ export async function calculateTScores(
       scale_name: string;
       raw_score: number;
       t_score: number;
-      norm_table_id: string;
+      norm_table_id: string | null;
     }> = [];
 
     // Convert clinical scales
@@ -504,6 +754,50 @@ export async function calculateTScores(
 
     // Convert validity scales
     for (const scale of VALIDITY_SCALES) {
+      const rawScore = rawScores.validity[scale];
+
+      // Untuk TRIN, VRIN, Fb(FB), Fp, S gunakan tabel workbook resmi bila tersedia agar konsisten 100%
+      if (scale === 'TRIN') {
+        const lookup = lookupWorkbookTScore(TRIN_SCALE_CONFIG.tTable, rawScore);
+        tScores.validity.TRIN = lookup.numeric;
+        tScores.trinDisplay = lookup.display;
+        tScoreRecords.push({
+          test_session_id: testSessionId,
+          scale_name: 'TRIN',
+          raw_score: rawScore,
+          t_score: lookup.numeric,
+          norm_table_id: null,
+        });
+        continue;
+      }
+
+      if (scale === 'VRIN') {
+        const lookup = lookupWorkbookTScore(VRIN_SCALE_CONFIG.tTable, rawScore);
+        tScores.validity.VRIN = lookup.numeric;
+        tScoreRecords.push({
+          test_session_id: testSessionId,
+          scale_name: 'VRIN',
+          raw_score: rawScore,
+          t_score: lookup.numeric,
+          norm_table_id: null,
+        });
+        continue;
+      }
+
+      if (scale === 'Fb' || scale === 'Fp' || scale === 'S') {
+        const cfgKey = scale === 'Fb' ? 'FB' : scale;
+        const lookup = lookupWorkbookTScore(OTHER_SINGLE_VALIDITY_CONFIG[cfgKey].tTable, rawScore);
+        tScores.validity[scale] = lookup.numeric;
+        tScoreRecords.push({
+          test_session_id: testSessionId,
+          scale_name: scale,
+          raw_score: rawScore,
+          t_score: lookup.numeric,
+          norm_table_id: null,
+        });
+        continue;
+      }
+
       const { normTable, error } = await selectNormTable(gender, age, scale);
       
       if (error || !normTable) {
@@ -513,7 +807,6 @@ export async function calculateTScores(
         };
       }
 
-      const rawScore = rawScores.validity[scale];
       const tScore = convertToTScore(rawScore, normTable);
       tScores.validity[scale] = tScore;
 
@@ -524,6 +817,24 @@ export async function calculateTScores(
         t_score: tScore,
         norm_table_id: normTable.id
       });
+    }
+
+    // Convert 15 Supplementary Scales menggunakan tabel konversi workbook
+    if (rawScores.supplementary && tScores.supplementary) {
+      for (const scale of SUPPLEMENTARY_SCALE_CODES) {
+        const rawScore = rawScores.supplementary[scale];
+        if (rawScore !== undefined) {
+          const lookup = lookupWorkbookTScore(SUPPLEMENTARY_SCALES_CONFIG[scale].tTable, rawScore);
+          tScores.supplementary[scale] = lookup.numeric;
+          tScoreRecords.push({
+            test_session_id: testSessionId,
+            scale_name: scale,
+            raw_score: rawScore,
+            t_score: lookup.numeric,
+            norm_table_id: null,
+          });
+        }
+      }
     }
 
     // Store T-scores in database
@@ -555,7 +866,7 @@ async function storeTScores(
     scale_name: string;
     raw_score: number;
     t_score: number;
-    norm_table_id: string;
+    norm_table_id: string | null;
   }>
 ): Promise<{ error?: string }> {
   try {
@@ -603,18 +914,26 @@ export async function getTScores(
       };
     }
 
-    // Organize scores into clinical and validity categories
+    // Organize scores into clinical, validity, and supplementary categories
     const tScores: TScores = {
       clinical: {} as Record<ClinicalScale, number>,
-      validity: {} as Record<ValidityScale, number>
+      validity: {} as Record<ValidityScale, number>,
+      supplementary: {} as Record<SupplementaryScaleCode, number>,
     };
 
     records.forEach(record => {
-      const scaleName = record.scale_name as ScaleName;
+      const scaleName = record.scale_name;
       if (CLINICAL_SCALES.includes(scaleName as ClinicalScale)) {
         tScores.clinical[scaleName as ClinicalScale] = record.t_score;
       } else if (VALIDITY_SCALES.includes(scaleName as ValidityScale)) {
         tScores.validity[scaleName as ValidityScale] = record.t_score;
+        if (scaleName === 'TRIN' && record.raw_score !== undefined) {
+          tScores.trinDisplay = lookupWorkbookTScore(TRIN_SCALE_CONFIG.tTable, record.raw_score).display;
+        }
+      } else if (scaleName === 'FB') {
+        tScores.validity.Fb = record.t_score;
+      } else if (SUPPLEMENTARY_SCALE_CODES.includes(scaleName as SupplementaryScaleCode)) {
+        tScores.supplementary![scaleName as SupplementaryScaleCode] = record.t_score;
       }
     });
 

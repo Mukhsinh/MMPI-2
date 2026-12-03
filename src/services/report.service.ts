@@ -9,7 +9,8 @@ import {
 import type { 
   RawScores, 
   TScores,
-  ClinicalScale
+  ClinicalScale,
+  ExtendedMMPI2Scores
 } from './scoring.service';
 import { logAction, logSensitiveDataAccess } from './audit.service';
 
@@ -78,6 +79,7 @@ export interface ReportData {
   testDate: string;
   rawScores: RawScores;
   tScores: TScores;
+  extendedScores?: ExtendedMMPI2Scores;
 }
 
 /**
@@ -361,7 +363,8 @@ function getCodeTypeInterpretation(codeType: string): string {
  * Generate validity assessment text
  */
 export function generateValidityAssessment(
-  tScores: TScores
+  tScores: TScores,
+  _rawScores?: RawScores
 ): string {
   const assessments: string[] = [];
 
@@ -371,66 +374,51 @@ export function generateValidityAssessment(
   const invalidityFactors: string[] = [];
 
   if (tScores.validity.VRIN >= 80) {
-    invalidityFactors.push('VRIN sangat tinggi');
+    invalidityFactors.push('VRIN tinggi (indikasi ketidakkonsistenan respons)');
   }
   if (tScores.validity.F >= 100) {
     invalidityFactors.push('F sangat tinggi');
   }
 
   if (invalidityFactors.length > 0) {
-    assessments.push('⚠️ **PERHATIAN**: Profil ini mungkin tidak valid karena: ' + invalidityFactors.join(', '));
-    assessments.push('\nInterpretasi klinis harus dilakukan dengan sangat hati-hati.\n');
+    assessments.push('⚠️ **PERHATIAN**: Profil ini memerlukan pemeriksaan validitas ketat sebelum interpretasi klinis karena: ' + invalidityFactors.join(', '));
+    assessments.push('\nSkor Supplementary dan Klinis tidak seharusnya langsung ditafsirkan sebelum konsistensi dan pola validitas respons dievaluasi oleh tenaga profesional.\n');
   } else {
-    assessments.push('✓ Profil menunjukkan pola jawaban yang dapat diterima untuk interpretasi klinis.\n');
+    assessments.push('✓ Pola validitas dasar telah dihitung. Tetap lakukan evaluasi menyeluruh terhadap seluruh skala validitas (L, F, K, VRIN, TRIN, FB, Fp, S) sebelum menarik kesimpulan klinis.\n');
   }
 
   // Detailed validity scale analysis
   assessments.push('## Analisis Skala Validitas:\n');
 
-  assessments.push(`**VRIN (Variable Response Inconsistency)**: T = ${tScores.validity.VRIN.toFixed(1)}`);
-  if (tScores.validity.VRIN >= 80) {
-    assessments.push('- Pola jawaban sangat tidak konsisten. Profil mungkin tidak dapat diinterpretasi.');
-  } else if (tScores.validity.VRIN >= 70) {
-    assessments.push('- Beberapa inkonsistensi dalam pola jawaban. Interpretasi dengan hati-hati.');
-  } else {
-    assessments.push('- Pola jawaban konsisten.');
-  }
+  assessments.push(`**VRIN (Variable Response Inconsistency)**: T = ${tScores.validity.VRIN.toFixed(0)}`);
+  assessments.push('- Mengidentifikasi ketidakkonsistenan pola jawaban melalui 67 pasangan pernyataan. Semakin tinggi skor VRIN, semakin kuat indikasi ketidakkonsistenan respons yang perlu diperiksa.');
 
-  assessments.push(`\n**TRIN (True Response Inconsistency)**: T = ${tScores.validity.TRIN.toFixed(1)}`);
-  if (tScores.validity.TRIN >= 80) {
-    assessments.push('- Kecenderungan menjawab "Benar" secara berlebihan (acquiescence).');
-  } else if (tScores.validity.TRIN <= 40) {
-    assessments.push('- Kecenderungan menjawab "Salah" secara berlebihan (nay-saying).');
-  } else {
-    assessments.push('- Tidak ada bias respon yang signifikan.');
-  }
+  const trinLabel = tScores.trinDisplay || tScores.validity.TRIN.toFixed(0);
+  assessments.push(`\n**TRIN (True Response Inconsistency)**: T = ${trinLabel}`);
+  assessments.push('- Mengidentifikasi kecenderungan menjawab Benar (V/T) atau Tidak (F) secara tidak konsisten. Tanda arah (V/T atau F) dipertahankan sesuai mekanisme konversi workbook.');
+
+  assessments.push(`\n**FB (Back Infrequency)**: T = ${(tScores.validity.Fb ?? 50).toFixed(0)}`);
+  assessments.push('- Memantau respons infrequency pada bagian belakang tes (mulai soal nomor 281), bukan langsung menyimpulkan gangguan psikologis.');
+
+  assessments.push(`\n**Fp (Infrequency-Psychopathology)**: T = ${(tScores.validity.Fp ?? 50).toFixed(0)}`);
+  assessments.push('- Memantau jawaban yang jarang diberikan baik oleh kelompok normatif maupun pasien psikiatri rawat inap; dibaca bersama skala validitas lainnya.');
+
+  assessments.push(`\n**S (Superlative Self-Presentation)**: T = ${(tScores.validity.S ?? 50).toFixed(0)}`);
+  assessments.push('- Mengidentifikasi kecenderungan penyajian diri secara sangat positif/superlatif dan sikap defensif di seluruh bagian tes.');
 
   assessments.push(`\n**F (Infrequency)**: T = ${tScores.validity.F.toFixed(1)}`);
   if (tScores.validity.F >= 100) {
-    assessments.push('- Sangat tinggi. Kemungkinan malingering, exaggeration, atau gangguan psikotik berat.');
+    assessments.push('- Elevasi sangat tinggi. Perlu klarifikasi klinis mendalam.');
   } else if (tScores.validity.F >= 80) {
-    assessments.push('- Tinggi. Kemungkinan exaggeration atau distress psikologis yang sangat berat.');
+    assessments.push('- Elevasi tinggi. Perlu klarifikasi kemungkinan distress berat atau pola respons tidak lazim.');
   } else if (tScores.validity.F >= 65) {
-    assessments.push('- Elevasi moderat. Menunjukkan distress psikologis atau cry for help.');
+    assessments.push('- Elevasi moderat. Menunjukkan kemungkinan distress psikologis.');
   } else {
-    assessments.push('- Dalam batas normal.');
+    assessments.push('- Dalam rentang tipikal.');
   }
 
-  assessments.push(`\n**L (Lie)**: T = ${tScores.validity.L.toFixed(1)}`);
-  if (tScores.validity.L >= 65) {
-    assessments.push('- Tinggi. Kecenderungan menyajikan diri secara terlalu positif (faking good).');
-  } else {
-    assessments.push('- Dalam batas normal.');
-  }
-
-  assessments.push(`\n**K (Correction)**: T = ${tScores.validity.K.toFixed(1)}`);
-  if (tScores.validity.K >= 65) {
-    assessments.push('- Tinggi. Defensiveness atau kurangnya insight terhadap masalah psikologis.');
-  } else if (tScores.validity.K <= 40) {
-    assessments.push('- Rendah. Self-criticism atau keterbukaan yang berlebihan.');
-  } else {
-    assessments.push('- Dalam batas normal.');
-  }
+  assessments.push(`\n**L (Lie)**: T = ${tScores.validity.L.toFixed(1)} | **K (Correction)**: T = ${tScores.validity.K.toFixed(1)}`);
+  assessments.push('- Digunakan bersama skala S untuk mengevaluasi sikap defensif atau keterbukaan peserta.');
 
   return assessments.join('\n');
 }
@@ -758,6 +746,88 @@ export async function generatePDFReport(
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
     
+    // Tambahan: Tabel Other Scales of Validity (5 Skala) & Supplementary Scales (15 Skala)
+    if (reportData.extendedScores) {
+      doc.addPage();
+      yPosition = 20;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+      doc.text('OTHER SCALES OF VALIDITY (5 SKALA)', 15, yPosition);
+      yPosition += 7;
+
+      // Table header Other Validity
+      doc.setFillColor(241, 245, 249);
+      doc.rect(15, yPosition - 4, pageWidth - 30, 7, 'F');
+      doc.setFontSize(8);
+      doc.setTextColor(30, 41, 59);
+      doc.text('Skala', 18, yPosition);
+      doc.text('Nama Skala', 38, yPosition);
+      doc.text('Butir/Pasang', 105, yPosition);
+      doc.text('Raw (P.Direct)', 132, yPosition);
+      doc.text('T-Score (P.Typical)', 162, yPosition);
+      yPosition += 6;
+
+      doc.setFont('helvetica', 'normal');
+      for (const sc of Object.values(reportData.extendedScores.otherValidity)) {
+        doc.setTextColor(30, 41, 59);
+        doc.setFont('helvetica', 'bold');
+        doc.text(sc.code, 18, yPosition);
+        doc.setFont('helvetica', 'normal');
+        doc.text(sc.name, 38, yPosition);
+        doc.text(String(sc.itemCount), 112, yPosition);
+        doc.text(String(sc.rawScore), 140, yPosition);
+        doc.setFont('helvetica', 'bold');
+        doc.text(sc.tScoreDisplay, 170, yPosition);
+        yPosition += 5.5;
+      }
+
+      yPosition += 8;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+      doc.text('SUPPLEMENTARY SCALES (15 SKALA)', 15, yPosition);
+      yPosition += 7;
+
+      // Table header Supplementary
+      doc.setFillColor(241, 245, 249);
+      doc.rect(15, yPosition - 4, pageWidth - 30, 7, 'F');
+      doc.setFontSize(8);
+      doc.setTextColor(30, 41, 59);
+      doc.text('Kode', 18, yPosition);
+      doc.text('Nama Skala', 36, yPosition);
+      doc.text('Butir', 108, yPosition);
+      doc.text('Raw (P.Direct)', 128, yPosition);
+      doc.text('T-Score (P.Typical)', 160, yPosition);
+      yPosition += 6;
+
+      for (const sc of Object.values(reportData.extendedScores.supplementary)) {
+        checkPageBreak(10);
+        doc.setTextColor(30, 41, 59);
+        doc.setFont('helvetica', 'bold');
+        doc.text(sc.code, 18, yPosition);
+        doc.setFont('helvetica', 'normal');
+        doc.text(sc.name, 36, yPosition);
+        doc.text(String(sc.itemCount), 110, yPosition);
+        doc.text(String(sc.rawScore), 138, yPosition);
+        doc.setFont('helvetica', 'bold');
+        doc.text(sc.tScoreDisplay, 168, yPosition);
+        yPosition += 5.5;
+      }
+
+      yPosition += 6;
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(7.5);
+      doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+      const disclaimerLines = doc.splitTextToSize(
+        'Catatan Metodologis: T-score merupakan hasil konversi normatif workbook, bukan persentase jawaban Ya. Batas kategori interpretasi psikologis untuk 15 Skala Supplementary dan 5 Other Scales of Validity tidak ditetapkan secara otomatis; interpretasi klinis dilakukan oleh tenaga profesional yang kompeten dengan mengevaluasi validitas respons terlebih dahulu. Skala Mt dibatasi untuk mahasiswa; skala Pk dibatasi untuk konteks pascabencana/trauma berat; MAC-R, AAS, dan APS merupakan indikator asesmen dan bukan diagnosis tunggal.',
+        pageWidth - 30
+      );
+      doc.text(disclaimerLines, 15, yPosition);
+      yPosition += disclaimerLines.length * 4 + 6;
+    }
+
     const currentDate = new Date().toLocaleDateString('id-ID', { 
       day: 'numeric', 
       month: 'long', 

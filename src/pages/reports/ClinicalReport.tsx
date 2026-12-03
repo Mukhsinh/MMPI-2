@@ -1,11 +1,21 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Icon } from '../../components/Icon';
+import { Header } from '../../components/Header';
 import type { PsychogramData } from '../../components/psychogram/PsychogramChart';
 import { PsychogramChart } from '../../components/psychogram/PsychogramChart';
 import { InterpretationEditor } from '../../components/reports/InterpretationEditor';
 import { ValidityAssessment } from '../../components/reports/ValidityAssessment';
-import { getRawScores, getTScores, CLINICAL_SCALES, VALIDITY_SCALES } from '../../services/scoring.service';
+import { OtherValidityScalesPanel } from '../../components/reports/OtherValidityScalesPanel';
+import { SupplementaryScalesPanel } from '../../components/reports/SupplementaryScalesPanel';
+import {
+  getRawScores,
+  getTScores,
+  calculateExtendedMMPI2Scores,
+  CLINICAL_SCALES,
+  VALIDITY_SCALES,
+  type ExtendedMMPI2Scores,
+} from '../../services/scoring.service';
+import type { TestAnswer } from '../../types/database.types';
 import { 
   generateReport, 
   getReportsByTestSession, 
@@ -26,6 +36,7 @@ export function ClinicalReport() {
     const [participant, setParticipant] = useState<any>(null);
     const [rawScores, setRawScores] = useState<any>(null);
     const [tScores, setTScores] = useState<any>(null);
+    const [extendedScores, setExtendedScores] = useState<ExtendedMMPI2Scores | null>(null);
     const [psychogramData, setPsychogramData] = useState<PsychogramData | null>(null);
     const [generating, setGenerating] = useState(false);
     const [report, setReport] = useState<any>(null);
@@ -84,11 +95,46 @@ export function ClinicalReport() {
                 return;
             }
 
-            setRawScores(rawScoresData);
-            setTScores(tScoresData);
+            const answers: TestAnswer[] = Array.isArray(session.answers)
+                ? (session.answers as unknown as TestAnswer[])
+                : [];
+            const ext = answers.length > 0 ? calculateExtendedMMPI2Scores(answers) : null;
+            setExtendedScores(ext);
+
+            const syncedRaw = ext
+                ? {
+                    ...rawScoresData,
+                    validity: {
+                        ...rawScoresData.validity,
+                        VRIN: ext.otherValidity.VRIN.rawScore,
+                        TRIN: ext.otherValidity.TRIN.rawScore,
+                        Fb: ext.otherValidity.FB.rawScore,
+                        Fp: ext.otherValidity.Fp.rawScore,
+                        S: ext.otherValidity.S.rawScore,
+                    },
+                }
+                : rawScoresData;
+
+            const syncedT = ext
+                ? {
+                    ...tScoresData,
+                    trinDisplay: ext.otherValidity.TRIN.tScoreDisplay,
+                    validity: {
+                        ...tScoresData.validity,
+                        VRIN: ext.otherValidity.VRIN.tScore,
+                        TRIN: ext.otherValidity.TRIN.tScore,
+                        Fb: ext.otherValidity.FB.tScore,
+                        Fp: ext.otherValidity.Fp.tScore,
+                        S: ext.otherValidity.S.tScore,
+                    },
+                }
+                : tScoresData;
+
+            setRawScores(syncedRaw);
+            setTScores(syncedT);
 
             // Generate automated interpretation
-            const autoInterpretation = generateAutomatedInterpretation(tScoresData, rawScoresData);
+            const autoInterpretation = generateAutomatedInterpretation(syncedT, syncedRaw);
             setAutomatedInterpretation(autoInterpretation);
 
             // Check if report already exists
@@ -129,7 +175,8 @@ export function ClinicalReport() {
                 participantAge: participant.age,
                 testDate: testSession.completed_at || testSession.started_at,
                 rawScores,
-                tScores
+                tScores,
+                extendedScores: extendedScores || undefined
             };
 
             const { pdfBlob, error } = await generatePDFReport(
@@ -234,20 +281,12 @@ export function ClinicalReport() {
 
     return (
         <>
-            <header className="flex h-16 flex-shrink-0 items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6">
-                <div className="flex items-center gap-4">
-                    <button className="md:hidden text-slate-500 hover:text-slate-700">
-                        <span className="material-symbols-outlined">menu</span>
-                    </button>
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Laporan Klinis</h2>
-                </div>
-                <div className="flex items-center gap-6">
-                    <button className="relative text-slate-500 hover:text-slate-700 dark:text-slate-400">
-                        <span className="material-symbols-outlined">notifications</span>
-                        <span className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-red-500"></span>
-                    </button>
-                </div>
-            </header>
+            <Header
+                breadcrumbs={[
+                    { label: 'Laporan', href: '/reports' },
+                    { label: 'Laporan Klinis MMPI-2' },
+                ]}
+            />
 
             <div className="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6">
                 <div className="mx-auto max-w-5xl space-y-6">
@@ -325,8 +364,12 @@ export function ClinicalReport() {
                         )}
                     </div>
 
-                    {/* Validity Assessment Section */}
+                    {/* Validity Assessment Section (Validity First) */}
+                    {extendedScores && <OtherValidityScalesPanel extendedScores={extendedScores} />}
                     <ValidityAssessment tScores={tScores} rawScores={rawScores} />
+
+                    {/* Supplementary Scales Section (15 Skala) */}
+                    {extendedScores && <SupplementaryScalesPanel extendedScores={extendedScores} />}
 
                     {/* Scores Table & Interpretation Grid */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -354,8 +397,8 @@ export function ClinicalReport() {
                                                     {scale === 'VRIN' && 'Variable Response Inconsistency'}
                                                     {scale === 'TRIN' && 'True Response Inconsistency'}
                                                     {scale === 'F' && 'Infrequency'}
-                                                    {scale === 'Fb' && 'Back F'}
-                                                    {scale === 'Fp' && 'Infrequency Psychopathology'}
+                                                    {scale === 'Fb' && 'Back Infrequency (FB)'}
+                                                    {scale === 'Fp' && 'Infrequency-Psychopathology'}
                                                     {scale === 'L' && 'Lie'}
                                                     {scale === 'K' && 'Correction'}
                                                     {scale === 'S' && 'Superlative Self-Presentation'}
@@ -366,7 +409,9 @@ export function ClinicalReport() {
                                                 <td className={`px-6 py-3 text-right tabular-nums font-medium ${
                                                     tScores.validity[scale] >= 65 ? 'text-red-600 dark:text-red-400' : ''
                                                 }`}>
-                                                    {tScores.validity[scale].toFixed(1)}
+                                                    {scale === 'TRIN' && tScores.trinDisplay
+                                                      ? tScores.trinDisplay
+                                                      : tScores.validity[scale].toFixed(1)}
                                                 </td>
                                             </tr>
                                         ))}

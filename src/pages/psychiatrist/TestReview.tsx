@@ -5,6 +5,10 @@ import { useQueue } from '../../hooks/useQueue';
 import { supabase } from '../../lib/supabase';
 import QueueNotes from '../../components/queue/QueueNotes';
 import { PsychogramChart } from '../../components/psychogram/PsychogramChart';
+import { OtherValidityScalesPanel } from '../../components/reports/OtherValidityScalesPanel';
+import { SupplementaryScalesPanel } from '../../components/reports/SupplementaryScalesPanel';
+import { calculateExtendedMMPI2Scores, type ExtendedMMPI2Scores } from '../../services/scoring.service';
+import type { TestAnswer } from '../../types/database.types';
 
 export default function TestReview() {
   const { testId } = useParams<{ testId: string }>();
@@ -12,6 +16,7 @@ export default function TestReview() {
   const { completeReview, updateNotes, updatePriority } = useQueue();
   const [test, setTest] = useState<any>(null);
   const [scores, setScores] = useState<any>(null);
+  const [extendedScores, setExtendedScores] = useState<ExtendedMMPI2Scores | null>(null);
   const [loading, setLoading] = useState(true);
   const [completing, setCompleting] = useState(false);
 
@@ -46,6 +51,13 @@ export default function TestReview() {
 
       if (testError) throw testError;
       setTest(testData);
+
+      const answers: TestAnswer[] = Array.isArray(testData.answers)
+        ? (testData.answers as unknown as TestAnswer[])
+        : [];
+      if (answers.length > 0) {
+        setExtendedScores(calculateExtendedMMPI2Scores(answers));
+      }
 
       // Load scores
       const { data: tScores, error: scoresError } = await supabase
@@ -322,6 +334,13 @@ export default function TestReview() {
                 </div>
               </div>
             </div>
+          )}
+
+          {extendedScores && (
+            <>
+              <OtherValidityScalesPanel extendedScores={extendedScores} compact />
+              <SupplementaryScalesPanel extendedScores={extendedScores} />
+            </>
           )}
         </div>
 

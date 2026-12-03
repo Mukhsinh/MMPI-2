@@ -1,4 +1,4 @@
-import type { TScores } from './scoring.service';
+import type { TScores, ExtendedMMPI2Scores } from './scoring.service';
 
 /**
  * Service untuk interpretasi hasil MMPI-2
@@ -33,8 +33,9 @@ const SCALE_NAMES: Record<string, string> = {
   'VRIN': 'Variable Response Inconsistency',
   'TRIN': 'True Response Inconsistency',
   'F': 'Infrequency',
-  'Fb': 'Back F',
-  'Fp': 'Infrequency Psychopathology',
+  'Fb': 'Back Infrequency (FB)',
+  'FB': 'Back Infrequency (FB)',
+  'Fp': 'Infrequency-Psychopathology',
   'L': 'Lie',
   'K': 'Correction',
   'S': 'Superlative Self-Presentation',
@@ -596,5 +597,20 @@ export function interpretMMPI2Results(
     clinical_scales: clinicalInterpretations,
     summary,
     recommendations
+  };
+}
+
+/**
+ * Ringkasan konseptual 15 Supplementary Scales & 5 Other Scales of Validity
+ * Mengikuti prinsip metodologis MMPI-2: tidak mengarang batas kategori keparahan
+ * yang tidak tercantum dalam materi referensi.
+ */
+export function getExtendedScalesConceptualSummary(extendedScores: ExtendedMMPI2Scores) {
+  return {
+    methodologicalNotice:
+      'T-score merupakan hasil konversi normatif workbook (bukan persentase jawaban Ya). Batas kategori interpretasi psikologis (rendah/normal/tinggi/sangat tinggi) untuk 15 Skala Supplementary dan 5 Other Scales of Validity tidak ditetapkan secara otomatis; interpretasi klinis harus dilakukan oleh tenaga profesional yang kompeten dengan mempertimbangkan validitas profil terlebih dahulu.',
+    otherValidity: Object.values(extendedScores.otherValidity),
+    supplementary: Object.values(extendedScores.supplementary),
+    responseSummary: extendedScores.responseSummary,
   };
 }

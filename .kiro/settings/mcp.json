@@ -1,23 +1,18 @@
 {
   "mcpServers": {
     "supabase": {
-      "url": "https://mcp.supabase.com/mcp?project_ref=bfzessmirbswhzzdvwdq",
+      "url": "https://mcp.supabase.com/mcp?project_ref=ekcvvvwfotgcgfrruopz",
       "disabled": false,
       "autoApprove": [
         "list_tables",
         "list_migrations",
-        "apply_migration",
-        "apply_migration",
         "apply_migration",
         "generate_typescript_types",
         "get_project_url",
         "get_publishable_keys",
         "get_logs",
         "execute_sql",
-        "execute_sql",
-        "get_advisors",
-        "get_logs",
-        "execute_sql"
+        "get_advisors"
       ]
     }
   }
