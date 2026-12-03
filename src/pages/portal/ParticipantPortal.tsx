@@ -72,16 +72,10 @@ export function ParticipantPortal() {
         .from('participants')
         .select('*')
         .eq('test_token', token || '')
-        .single();
+        .maybeSingle();
 
       if (participantError || !participantData) {
         setError('Token tidak valid atau tidak ditemukan');
-        setLoading(false);
-        return;
-      }
-
-      if (participantData.test_mode === 'ljk') {
-        setError('Token ini hanya untuk tes LJK (offline). Silakan hubungi administrator untuk mengerjakan tes secara offline.');
         setLoading(false);
         return;
       }
@@ -98,7 +92,7 @@ export function ParticipantPortal() {
         .from('test_sessions')
         .select('*')
         .eq('participant_id', participantData.id)
-        .single();
+        .maybeSingle();
 
       if (sessionData) {
         setSession(sessionData);
@@ -233,43 +227,50 @@ export function ParticipantPortal() {
   const nextSteps = getNextSteps();
 
   return (
-    <div className="min-h-screen bg-background-light dark:bg-background-dark">
-      <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white">
-                <span className="material-symbols-outlined text-xl">psychology</span>
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Portal Peserta</h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400">MMPI-2 Assessment</p>
-              </div>
+    <div className="min-h-screen bg-[#f4f7f8] dark:bg-slate-950 pb-12">
+      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/85 backdrop-blur-lg dark:border-slate-800/80 dark:bg-slate-900/85">
+        <div className="mx-auto max-w-5xl px-4 h-16 flex items-center justify-between sm:px-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-md shadow-teal-600/25">
+              <span className="material-symbols-outlined text-[22px]">psychology</span>
             </div>
-            <button
-              onClick={() => navigate('/')}
-              className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
-            >
-              <span className="material-symbols-outlined text-lg">home</span>
-              Beranda
-            </button>
+            <div>
+              <h1 className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">Portal Peserta</h1>
+              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">MMPI-2 Online Assessment</p>
+            </div>
           </div>
+          <button
+            onClick={() => navigate('/')}
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
+            <span className="material-symbols-outlined text-[17px]">home</span>
+            <span>Beranda</span>
+          </button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-lg bg-white p-6 shadow-sm dark:bg-slate-900">
-              <h2 className="mb-2 text-xl font-bold text-slate-900 dark:text-white">
-                Selamat Datang, {participant.name}!
-              </h2>
-              <p className="text-slate-600 dark:text-slate-400">
-                Ini adalah portal pribadi Anda untuk tes MMPI-2. Di sini Anda dapat melihat status tes dan mengakses informasi penting.
-              </p>
+      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+        <div className="grid gap-5 lg:grid-cols-3">
+          <div className="lg:col-span-2 space-y-5">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-teal-950 to-emerald-900 p-6 text-white shadow-lg">
+              <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-teal-400/20 blur-2xl" />
+              <div className="relative z-10 flex items-center gap-4">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-teal-200 backdrop-blur-sm">
+                  <span className="material-symbols-outlined text-3xl">person</span>
+                </div>
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-300">Peserta Terdaftar</span>
+                  <h2 className="text-xl font-extrabold tracking-tight">
+                    Halo, {participant.name}!
+                  </h2>
+                  <p className="mt-0.5 text-xs text-teal-100/80">
+                    Token: <span className="font-mono font-bold text-white">{participant.test_token}</span>
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="rounded-lg bg-white p-6 shadow-sm dark:bg-slate-900">
+            <div className="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Status Tes</h3>
                 <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
@@ -306,20 +307,20 @@ export function ParticipantPortal() {
               {(participant.test_status || 'pending') === 'pending' && (
                 <button
                   onClick={handleStartTest}
-                  className="w-full rounded-lg bg-primary px-4 py-3 font-medium text-white hover:bg-primary/90 flex items-center justify-center gap-2"
+                  className="w-full rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-teal-600/25 hover:from-teal-700 hover:to-emerald-700 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
                 >
                   <span className="material-symbols-outlined">play_arrow</span>
-                  Mulai Tes
+                  Mulai Tes Online Sekarang
                 </button>
               )}
 
               {(participant.test_status || 'pending') === 'in_progress' && (
                 <button
                   onClick={handleContinueTest}
-                  className="w-full rounded-lg bg-primary px-4 py-3 font-medium text-white hover:bg-primary/90 flex items-center justify-center gap-2"
+                  className="w-full rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-teal-600/25 hover:from-teal-700 hover:to-emerald-700 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
                 >
                   <span className="material-symbols-outlined">resume</span>
-                  Lanjutkan Tes
+                  Lanjutkan Tes ({completionPercentage}%)
                 </button>
               )}
 

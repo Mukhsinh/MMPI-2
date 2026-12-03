@@ -18,28 +18,26 @@ export function Sidebar() {
 
   const navItems: NavItem[] = [
     { name: 'Dashboard', icon: 'dashboard', path: '/dashboard', roles: ['admin', 'psikiater', 'operator'] },
-    { name: 'Batches', icon: 'folder', path: '/batches', roles: ['admin', 'operator'] },
-    { name: 'Pasien', icon: 'group', path: '/patients', roles: ['admin', 'psikiater'] },
-    { name: 'Assessments', icon: 'clinical_notes', path: '/assessments', roles: ['admin', 'psikiater', 'operator'] },
+    { name: 'Batch Tes Online', icon: 'folder_managed', path: '/batches', roles: ['admin', 'operator'] },
+    { name: 'Data Pasien', icon: 'group', path: '/patients', roles: ['admin', 'psikiater'] },
     { name: 'Antrean Interpretasi', icon: 'assignment', path: '/psychiatrist/queue', roles: ['psikiater'] },
     { name: 'Jadwal Wawancara', icon: 'videocam', path: '/interview/schedule', roles: ['psikiater'] },
-    { name: 'Laporan', icon: 'description', path: '/reports', roles: ['admin', 'psikiater'] },
-    { name: 'Tools LJK', icon: 'build', path: '/tools/ljk-generator', roles: ['admin', 'operator'] },
+    { name: 'Laporan Klinis', icon: 'description', path: '/reports', roles: ['admin', 'psikiater'] },
   ];
 
   const assessmentItems: NavItem[] = [
-    { name: 'Tes Online', icon: 'psychology', path: '/assessments/online-test', roles: ['admin', 'operator'] },
-    { name: 'Prosesor OMR', icon: 'scanner', path: '/assessments/omr-processor', roles: ['admin', 'operator'] },
+    { name: 'Monitor Asesmen', icon: 'monitoring', path: '/assessments', roles: ['admin', 'psikiater', 'operator'] },
+    { name: 'Preview Tes Online', icon: 'quiz', path: '/assessments/online-test', roles: ['admin', 'operator'] },
     { name: 'Hasil Klinis', icon: 'analytics', path: '/assessments/clinical-results', roles: ['admin', 'psikiater', 'operator'] },
   ];
 
   const settingsItems: NavItem[] = [
+    { name: 'Bank Soal MMPI-2', icon: 'library_books', path: '/admin/questions', roles: ['admin'] },
+    { name: 'Import / Export Soal', icon: 'upload_file', path: '/admin/questions/bulk', roles: ['admin'] },
     { name: 'Tabel Norma', icon: 'tune', path: '/settings/norms', roles: ['admin'] },
     { name: 'Manajemen User', icon: 'manage_accounts', path: '/settings/users', roles: ['admin'] },
+    { name: 'Pengaturan & Kop', icon: 'settings', path: '/settings/app', roles: ['admin'] },
     { name: 'Log Audit', icon: 'history_edu', path: '/settings/audit-logs', roles: ['admin'] },
-    { name: 'Pengaturan Aplikasi', icon: 'settings', path: '/settings/app', roles: ['admin'] },
-    { name: 'Manajemen Pertanyaan', icon: 'quiz', path: '/admin/questions', roles: ['admin'] },
-    { name: 'Import/Export Soal', icon: 'upload_file', path: '/admin/questions/bulk', roles: ['admin'] },
   ];
 
   const helpItems: NavItem[] = [
@@ -132,8 +130,8 @@ export function Sidebar() {
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-4 custom-scrollbar">
-        {renderNavSection(null, visibleNavItems)}
-        {renderNavSection('Asesmen', visibleAssessmentItems)}
+        {renderNavSection('Utama', visibleNavItems)}
+        {renderNavSection('Tes Online', visibleAssessmentItems)}
         {renderNavSection('Administrasi', visibleSettingsItems)}
         {renderNavSection('Dukungan', visibleHelpItems)}
       </nav>

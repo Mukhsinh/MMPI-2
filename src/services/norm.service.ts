@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { supabase, getAuthenticatedUser } from '../lib/supabase';
 
 export interface NormConversion {
   raw_score: number;
@@ -111,7 +111,7 @@ export async function uploadNormTable(normTable: NormTableUpload): Promise<NormT
   }
 
   // Get current user
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   if (!user) {
     throw new Error('User tidak terautentikasi');
   }

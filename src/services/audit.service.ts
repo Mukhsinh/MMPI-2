@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { supabase, getAuthenticatedUser } from '../lib/supabase';
 
 export interface AuditLog {
   id: string;
@@ -27,7 +27,7 @@ export const auditService = {
    */
   async logEvent(params: CreateAuditLogParams): Promise<{ data: string | null; error: any }> {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await getAuthenticatedUser();
       
       const { data, error } = await supabase.from('audit_logs').insert({
         user_id: user?.id || null,

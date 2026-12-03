@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { supabase, getAuthenticatedUser } from '../lib/supabase';
 import { logAction } from './audit.service';
 
 export interface CreateBatchData {
@@ -43,7 +43,7 @@ export interface BatchStatistics {
  * Requirements: 2.1
  */
 export async function createBatch(data: CreateBatchData): Promise<Batch> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   
   if (!user) {
     throw new Error('User tidak terautentikasi');
@@ -85,7 +85,7 @@ export async function updateBatch(
   batchId: string,
   data: UpdateBatchData
 ): Promise<Batch> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   
   if (!user) {
     throw new Error('User tidak terautentikasi');
@@ -136,7 +136,7 @@ export async function deleteBatch(batchId: string): Promise<void> {
  * Requirements: 2.4
  */
 export async function archiveBatch(batchId: string): Promise<Batch> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   
   if (!user) {
     throw new Error('User tidak terautentikasi');

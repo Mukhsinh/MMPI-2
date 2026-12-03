@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { supabase, getAuthenticatedUser } from '../lib/supabase';
 import { jsPDF } from 'jspdf';
 import { 
   getRawScores, 
@@ -473,46 +473,99 @@ export async function generatePDFReport(
       checkPageBreak(10);
     };
 
-    // Header dengan gradient effect dan logo
-    doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.rect(0, 0, pageWidth, 55, 'F');
-    
-    // Add logo if available
+    // Top institutional accent bar
+    doc.setFillColor(13, 148, 136); // Teal-600 clinical accent
+    doc.rect(0, 0, pageWidth, 3.5, 'F');
+
+    // Executive Letterhead (Kop Surat)
+    let logoLoaded = false;
     if (settings.logo_url) {
       try {
         const img = new Image();
+        img.crossOrigin = 'anonymous';
         img.src = settings.logo_url;
         await new Promise((resolve) => {
-          img.onload = resolve;
-          img.onerror = resolve; // Continue even if logo fails to load
+          img.onload = () => {
+            logoLoaded = true;
+            resolve(null);
+          };
+          img.onerror = () => resolve(null);
         });
-        doc.addImage(img, 'PNG', 15, 10, 20, 20);
+        if (logoLoaded) {
+          doc.addImage(img, 'PNG', 15, 9, 20, 20);
+        }
       } catch (e) {
         console.error('Failed to load logo:', e);
       }
     }
-    
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(24);
-    doc.setFont('helvetica', 'bold');
-    doc.text('LAPORAN KLINIS MMPI-2', pageWidth / 2, 18, { align: 'center' });
-    
-    doc.setFontSize(11);
-    doc.setFont('helvetica', 'normal');
-    doc.text(`Laporan ${reportType === 'clinical' ? 'Klinis' : reportType === 'forensic' ? 'Forensik' : 'Kepegawaian'}`, pageWidth / 2, 27, { align: 'center' });
-    
-    doc.setFontSize(9);
-    doc.text(settings.institution_name || 'Portal Asesmen Nasional', pageWidth / 2, 35, { align: 'center' });
-    
-    if (settings.institution_address) {
-      doc.setFontSize(7);
-      doc.text(settings.institution_address, pageWidth / 2, 41, { align: 'center' });
-    }
-    
-    doc.setFontSize(8);
-    doc.text(`Tanggal Cetak: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, pageWidth / 2, 48, { align: 'center' });
 
-    yPosition = 65;
+    const headerTextX = logoLoaded ? 40 : 15;
+    doc.setTextColor(15, 23, 42); // Slate-900
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13.5);
+    doc.text((settings.institution_name || 'PORTAL ASESMEN PSIKOMETRI NASIONAL').toUpperCase(), headerTextX, 15);
+
+    doc.setTextColor(13, 148, 136); // Teal-600
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.text(settings.app_name || 'MMPI-2 Clinical Assessment System', headerTextX, 20.5);
+
+    doc.setTextColor(100, 116, 139); // Slate-500
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    if (settings.institution_address) {
+      const addrLines = doc.splitTextToSize(settings.institution_address, 100);
+      doc.text(addrLines, headerTextX, 25);
+    } else {
+      doc.text('Layanan Evaluasi Psikodiagnostik & Kesehatan Mental Profesional', headerTextX, 25);
+    }
+
+    // Right side metadata badge on letterhead
+    const reportTypeLabel =
+      reportType === 'clinical'
+        ? 'LAPORAN KLINIS'
+        : reportType === 'forensic'
+        ? 'LAPORAN FORENSIK'
+        : 'LAPORAN KEPEGAWAIAN';
+
+    doc.setFillColor(240, 253, 250); // Teal-50
+    doc.setDrawColor(153, 246, 228); // Teal-200
+    doc.roundedRect(pageWidth - 57, 9, 42, 7.5, 1.5, 1.5, 'FD');
+    doc.setTextColor(15, 118, 110); // Teal-700
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.5);
+    doc.text(reportTypeLabel, pageWidth - 36, 14, { align: 'center' });
+
+    doc.setTextColor(100, 116, 139);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7);
+    doc.text(
+      `Cetak: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}`,
+      pageWidth - 15,
+      21.5,
+      { align: 'right' }
+    );
+    doc.text(`Ref: #${reportData.testSessionId.slice(0, 8).toUpperCase()}`, pageWidth - 15, 26, { align: 'right' });
+
+    // Classic double-rule official kop divider
+    doc.setDrawColor(15, 23, 42);
+    doc.setLineWidth(0.9);
+    doc.line(15, 32.5, pageWidth - 15, 32.5);
+    doc.setDrawColor(13, 148, 136);
+    doc.setLineWidth(0.35);
+    doc.line(15, 34, pageWidth - 15, 34);
+
+    // Document Main Title
+    doc.setTextColor(15, 23, 42);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14);
+    doc.text('LAPORAN HASIL PEMERIKSAAN MMPI-2', pageWidth / 2, 43, { align: 'center' });
+    doc.setTextColor(100, 116, 139);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.text('Minnesota Multiphasic Personality Inventory-2 (567 Pernyataan · Tes Online)', pageWidth / 2, 48.5, { align: 'center' });
+
+    yPosition = 58;
 
     // Informasi Peserta Section
     doc.setFillColor(245, 245, 245);
@@ -577,14 +630,14 @@ export async function generatePDFReport(
     doc.setTextColor(0, 0, 0);
     
     const validityDetails = [
-      { scale: 'VRIN', name: 'Variable Response Inconsistency', t: reportData.tScores.validity.VRIN },
-      { scale: 'TRIN', name: 'True Response Inconsistency', t: reportData.tScores.validity.TRIN },
-      { scale: 'F', name: 'Infrequency', t: reportData.tScores.validity.F },
-      { scale: 'Fb', name: 'Back F', t: reportData.tScores.validity.Fb },
-      { scale: 'Fp', name: 'Infrequency Psychopathology', t: reportData.tScores.validity.Fp },
-      { scale: 'L', name: 'Lie', t: reportData.tScores.validity.L },
-      { scale: 'K', name: 'Correction', t: reportData.tScores.validity.K },
-      { scale: 'S', name: 'Superlative Self-Presentation', t: reportData.tScores.validity.S }
+      { scale: 'VRIN', name: 'Variable Response Inconsistency', t: reportData.tScores.validity.VRIN, display: reportData.tScores.validity.VRIN.toFixed(0) },
+      { scale: 'TRIN', name: 'True Response Inconsistency', t: reportData.tScores.validity.TRIN, display: reportData.tScores.trinDisplay || reportData.tScores.validity.TRIN.toFixed(0) },
+      { scale: 'F', name: 'Infrequency', t: reportData.tScores.validity.F, display: reportData.tScores.validity.F.toFixed(1) },
+      { scale: 'FB', name: 'Back Infrequency', t: reportData.tScores.validity.Fb, display: (reportData.tScores.validity.Fb ?? 50).toFixed(0) },
+      { scale: 'Fp', name: 'Infrequency-Psychopathology', t: reportData.tScores.validity.Fp, display: (reportData.tScores.validity.Fp ?? 50).toFixed(0) },
+      { scale: 'L', name: 'Lie', t: reportData.tScores.validity.L, display: reportData.tScores.validity.L.toFixed(1) },
+      { scale: 'K', name: 'Correction', t: reportData.tScores.validity.K, display: reportData.tScores.validity.K.toFixed(1) },
+      { scale: 'S', name: 'Superlative Self-Presentation', t: reportData.tScores.validity.S, display: (reportData.tScores.validity.S ?? 50).toFixed(0) }
     ];
 
     validityDetails.forEach((detail) => {
@@ -592,13 +645,12 @@ export async function generatePDFReport(
       doc.setFont('helvetica', 'bold');
       doc.text(`${detail.scale}`, 25, yPosition);
       doc.setFont('helvetica', 'normal');
-      doc.text(`${detail.name}`, 40, yPosition);
+      doc.text(`${detail.name}`, 42, yPosition);
       
-      const tScore = detail.t.toFixed(1);
       const isElevated = detail.t >= 65;
-      doc.setTextColor(isElevated ? warningColor[0] : 0, isElevated ? warningColor[1] : 0, isElevated ? warningColor[2] : 0);
+      doc.setTextColor(isElevated ? warningColor[0] : 15, isElevated ? warningColor[1] : 23, isElevated ? warningColor[2] : 42);
       doc.setFont('helvetica', 'bold');
-      doc.text(`T = ${tScore}`, pageWidth - 30, yPosition);
+      doc.text(`T = ${detail.display}`, pageWidth - 25, yPosition, { align: 'right' });
       doc.setTextColor(0, 0, 0);
       
       yPosition += 6;
@@ -858,48 +910,47 @@ export async function generatePDFReport(
     doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
     doc.text('Psikolog/Psikiater Klinis', pageWidth - 25, yPosition, { align: 'right' });
 
-    // Footer on all pages
+    // Footer on all pages (professional clinical footer)
     const totalPages = doc.getNumberOfPages();
     for (let i = 1; i <= totalPages; i++) {
       doc.setPage(i);
-      
-      // Footer background
-      doc.setFillColor(245, 245, 245);
-      doc.rect(0, pageHeight - 25, pageWidth, 25, 'F');
-      
-      // Footer line
-      doc.setDrawColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+
+      // Subtle footer surface
+      doc.setFillColor(248, 250, 252); // Slate-50
+      doc.rect(0, pageHeight - 23, pageWidth, 23, 'F');
+
+      // Crisp top divider
+      doc.setDrawColor(13, 148, 136); // Teal-600
       doc.setLineWidth(0.5);
-      doc.line(15, pageHeight - 24, pageWidth - 15, pageHeight - 24);
-      
-      // Footer content
-      doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+      doc.line(15, pageHeight - 22.5, pageWidth - 15, pageHeight - 22.5);
+
+      // Left side - Institution & Responsible Doctor
+      doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold');
       doc.setFontSize(7);
+      doc.text(appSettings.institution_name || 'Portal Asesmen Psikometri Nasional', 15, pageHeight - 16.5);
+
+      doc.setTextColor(100, 116, 139);
       doc.setFont('helvetica', 'normal');
-      
-      // Left side - Institution info
-      doc.text(appSettings.institution_name || 'Portal Asesmen Nasional', 15, pageHeight - 18);
-      if (appSettings.institution_address) {
-        doc.setFontSize(6);
-        doc.text(appSettings.institution_address, 15, pageHeight - 13);
-      }
+      doc.setFontSize(6.5);
       if (appSettings.responsible_doctor) {
-        doc.setFontSize(6);
-        doc.text(`Penanggung Jawab: ${appSettings.responsible_doctor}`, 15, pageHeight - 8);
+        doc.text(`Penanggung Jawab: ${appSettings.responsible_doctor}`, 15, pageHeight - 12);
       }
-      
-      // Center - Footer text
-      doc.setFontSize(6);
-      doc.text(appSettings.footer_text || 'MMPI-2 Assessment System@2025.Mukhsin Hadi. Hak Cipta DIlindungi oleh Undang-Undang.', pageWidth / 2, pageHeight - 10, { align: 'center' });
-      
-      // Right side - Page number
-      doc.setFontSize(7);
-      doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - 15, pageHeight - 13, { align: 'right' });
-      
-      // Confidentiality notice
-      doc.setFontSize(6);
-      doc.setTextColor(warningColor[0], warningColor[1], warningColor[2]);
-      doc.text('DOKUMEN RAHASIA - HANYA UNTUK KEPERLUAN KLINIS', pageWidth - 15, pageHeight - 8, { align: 'right' });
+      doc.text(
+        appSettings.footer_text || 'MMPI-2 Clinical Assessment System · Dokumen Asesmen Psikologi Resmi',
+        15,
+        pageHeight - 7.5
+      );
+
+      // Right side - Page number & confidentiality
+      doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - 15, pageHeight - 15, { align: 'right' });
+
+      doc.setFontSize(6.5);
+      doc.setTextColor(185, 28, 28); // Red-700
+      doc.text('DOKUMEN MEDIS RAHASIA · HANYA UNTUK KEPERLUAN KLINIS', pageWidth - 15, pageHeight - 9, { align: 'right' });
     }
 
     const pdfBlob = doc.output('blob');
@@ -1023,7 +1074,7 @@ export async function generateReport(
       .getPublicUrl(fileName);
 
     // Get current user
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUser();
     
     if (!user) {
       return {
@@ -1099,7 +1150,7 @@ export async function getReport(
     }
 
     // Get current user
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUser();
     
     if (user) {
       // Log sensitive data access
@@ -1163,7 +1214,7 @@ export async function updateCustomInterpretation(
   customInterpretation: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUser();
     
     if (!user) {
       return {
@@ -1629,7 +1680,7 @@ export async function publishLegalReport(
       .getPublicUrl(fileName);
 
     // Get current user
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUser();
     
     if (!user) {
       return {
@@ -1722,7 +1773,7 @@ export async function verifyLegalReport(
     }
 
     // Log verification attempt
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUser();
     if (user) {
       await logAction(
         user.id,
@@ -1791,7 +1842,7 @@ export async function revokeLegalReport(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     // Get current user
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUser();
     
     if (!user) {
       return {
@@ -1848,7 +1899,7 @@ export async function deleteReport(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     // Get current user
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUser();
     
     if (!user) {
       return {
@@ -1938,7 +1989,7 @@ export async function deleteReportsByTestSession(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     // Get current user
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUser();
     
     if (!user) {
       return {

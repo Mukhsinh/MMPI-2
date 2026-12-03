@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { supabase, getAuthenticatedUser } from '../lib/supabase';
 
 export interface HelpCategory {
   id: string;
@@ -144,7 +144,7 @@ export async function searchHelpArticles(query: string): Promise<HelpArticle[]> 
  * Track article view
  */
 export async function trackArticleView(articleId: string): Promise<void> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
 
   const { error } = await supabase
     .from('help_article_views')
@@ -165,7 +165,7 @@ export async function submitContactForm(data: {
   subject: string;
   message: string;
 }): Promise<ContactSubmission> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
 
   const { data: submission, error } = await supabase
     .from('help_contact_submissions')
@@ -209,7 +209,7 @@ export async function createHelpArticle(article: {
   is_published?: boolean;
   display_order?: number;
 }): Promise<HelpArticle> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
 
   const { data, error } = await supabase
     .from('help_articles')
@@ -284,7 +284,7 @@ export async function updateContactSubmissionStatus(
   status: ContactSubmission['status'],
   response?: string
 ): Promise<ContactSubmission> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
 
   const { data, error } = await supabase
     .from('help_contact_submissions')

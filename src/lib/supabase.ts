@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type User as AuthUser } from '@supabase/supabase-js';
 import type { Database } from '../types/database.types';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -12,14 +12,29 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-  },
-  global: {
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-    },
+    detectSessionInUrl: true,
   },
   db: {
     schema: 'public',
   },
 });
+
+/**
+ * Mengambil user yang sedang terautentikasi secara cepat dan aman:
+ * 1. Membaca sesi lokal terlebih dahulu (tanpa memicu request ekstra ke /auth/v1/user
+ *    yang sering menyebabkan rate-limit 429 pada Supabase).
+ * 2. Hanya fallback ke supabase.auth.getUser() bila sesi lokal belum tersedia.
+ */
+export async function getAuthenticatedUser(): Promise<AuthUser | null> {
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.user) {
+      return session.user;
+    }
+    const { data: { user } } = await supabase.auth.getUser();
+    return user ?? null;
+  } catch (error) {
+    console.error('Error getting authenticated user:', error);
+    return null;
+  }
+}

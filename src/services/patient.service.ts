@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { supabase, getAuthenticatedUser } from '../lib/supabase';
 import { logPatientAccess, logPatientModification, logClinicalNoteAdded, logTestLinkedToPatient } from './audit.service';
 
 export interface CreatePatientData {
@@ -47,7 +47,7 @@ export interface PatientSearchParams {
  * Requirements: 6.1
  */
 export async function createPatient(data: CreatePatientData): Promise<Patient> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   
   if (!user) {
     throw new Error('User tidak terautentikasi');
@@ -86,7 +86,7 @@ export async function updatePatient(
   patientId: string,
   data: UpdatePatientData
 ): Promise<Patient> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   
   if (!user) {
     throw new Error('User tidak terautentikasi');
@@ -167,7 +167,7 @@ export async function getPatients(params?: PatientSearchParams): Promise<Patient
  * Requirements: 6.2
  */
 export async function getPatientById(patientId: string): Promise<Patient> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   
   const { data, error } = await supabase
     .from('patients')
@@ -195,7 +195,7 @@ export async function linkTestToPatient(
   testSessionId: string,
   patientId: string
 ): Promise<void> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   
   if (!user) {
     throw new Error('User tidak terautentikasi');
@@ -272,7 +272,7 @@ export async function addClinicalNote(
   noteText: string,
   testSessionId?: string
 ): Promise<void> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   
   if (!user) {
     throw new Error('User tidak terautentikasi');

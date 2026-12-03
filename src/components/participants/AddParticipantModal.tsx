@@ -191,18 +191,10 @@ export function AddParticipantModal({ isOpen, onClose, onSubmit, batchId }: AddP
                 disabled={isSubmitting}
               />
 
-              <FormSelect
-                label="Mode Test"
-                name="test_mode"
-                value={formData.test_mode}
-                onChange={(e) => setFormData({ ...formData, test_mode: e.target.value as 'online' | 'ljk' })}
-                options={[
-                  { value: 'online', label: 'Online' },
-                  { value: 'ljk', label: 'LJK (Lembar Jawaban Komputer)' },
-                ]}
-                required
-                disabled={isSubmitting}
-              />
+              <div className="rounded-xl border border-teal-200/80 bg-teal-50/70 px-3.5 py-2.5 text-xs text-teal-800 dark:border-teal-800/60 dark:bg-teal-950/30 dark:text-teal-300 flex items-center gap-2">
+                <span className="material-symbols-outlined text-[18px]">language</span>
+                <span>Mode tes otomatis ditetapkan ke <strong>Tes Online MMPI-2</strong>.</span>
+              </div>
             </div>
 
             {/* Footer */}
