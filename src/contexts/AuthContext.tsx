@@ -28,58 +28,125 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Guard untuk mencegah loop / pemanggilan berulang ke user_profiles
-  const loadingUserIdRef = useRef<string | null>(null);
-  const loadedUserIdRef = useRef<string | null>(null);
+  const profileFetchedForRef = useRef<string | null>(null);
+  const profileFetchingRef = useRef<string | null>(null);
+
+  function applySessionImmediately(authSession: Session, existingUser?: User | null) {
+    const userData =
+      existingUser && existingUser.id === authSession.user.id
+        ? existingUser
+        : buildFallbackUser(authSession);
+
+    setUser(userData);
+    setSession({
+      user: userData,
+      access_token: authSession.access_token,
+      refresh_token: authSession.refresh_token || '',
+      expires_at: authSession.expires_at || 0,
+    });
+    setLoading(false);
+  }
+
+  async function enrichUserProfile(authSession: Session, force = false) {
+    const userId = authSession.user.id;
+    if (!force && (profileFetchedForRef.current === userId || profileFetchingRef.current === userId)) {
+      return;
+    }
+
+    profileFetchingRef.current = userId;
+
+    try {
+      const { data: profile, error } = await supabase
+        .from('user_profiles')
+        .select('*')
+        .eq('id', userId)
+        .maybeSingle();
+
+      // Tandai sudah dicoba agar tidak pernah mengulang-ulang request bila row kosong/RLS
+      profileFetchedForRef.current = userId;
+
+      if (!error && profile) {
+        const enrichedUser: User = {
+          id: profile.id,
+          email: authSession.user.email || '',
+          full_name: profile.full_name,
+          role: profile.role as UserRole,
+          phone: profile.phone || undefined,
+          avatar_url: profile.avatar_url || undefined,
+          created_at: profile.created_at || new Date().toISOString(),
+          updated_at: profile.updated_at || new Date().toISOString(),
+        };
+
+        setUser(enrichedUser);
+        setSession((prev) =>
+          prev
+            ? { ...prev, user: enrichedUser }
+            : {
+                user: enrichedUser,
+                access_token: authSession.access_token,
+                refresh_token: authSession.refresh_token || '',
+                expires_at: authSession.expires_at || 0,
+              }
+        );
+      }
+    } catch {
+      profileFetchedForRef.current = userId;
+    } finally {
+      profileFetchingRef.current = null;
+    }
+  }
 
   useEffect(() => {
     let mounted = true;
 
-    const handleSession = (authSession: Session | null, forceReload = false) => {
+    // 1. Cek sesi aktif awal
+    supabase.auth.getSession().then(({ data: { session: activeSession } }) => {
       if (!mounted) return;
-      if (authSession?.user) {
-        loadUserProfile(authSession, forceReload);
+      if (activeSession?.user) {
+        applySessionImmediately(activeSession);
+        enrichUserProfile(activeSession, false);
       } else {
-        loadedUserIdRef.current = null;
-        loadingUserIdRef.current = null;
-        setUser(null);
-        setSession(null);
         setLoading(false);
       }
-    };
-
-    // Check active session once
-    supabase.auth.getSession().then(({ data: { session: activeSession } }) => {
-      handleSession(activeSession, false);
     });
 
-    // Listen for auth changes (hindari spam saat TOKEN_REFRESHED / INITIAL_SESSION berulang)
+    // 2. Dengarkan perubahan auth secara terukur
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (!mounted) return;
+
       if (event === 'SIGNED_OUT') {
-        handleSession(null, false);
+        profileFetchedForRef.current = null;
+        profileFetchingRef.current = null;
+        setUser(null);
+        setSession(null);
+        setLoading(false);
         return;
       }
 
       if (nextSession?.user) {
-        // Jika token hanya direfresh dan profil user yang sama sudah termuat, cukup perbarui token sesi
-        if (event === 'TOKEN_REFRESHED' && loadedUserIdRef.current === nextSession.user.id) {
-          setSession((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  access_token: nextSession.access_token,
-                  refresh_token: nextSession.refresh_token || prev.refresh_token,
-                  expires_at: nextSession.expires_at || prev.expires_at,
-                }
-              : prev
-          );
-          return;
+        setUser((currentUser) => {
+          const baseUser =
+            currentUser && currentUser.id === nextSession.user.id
+              ? currentUser
+              : buildFallbackUser(nextSession);
+
+          setSession({
+            user: baseUser,
+            access_token: nextSession.access_token,
+            refresh_token: nextSession.refresh_token || '',
+            expires_at: nextSession.expires_at || 0,
+          });
+          return baseUser;
+        });
+        setLoading(false);
+
+        if (event !== 'TOKEN_REFRESHED') {
+          enrichUserProfile(nextSession, event === 'SIGNED_IN');
         }
-        handleSession(nextSession, event === 'SIGNED_IN');
-      } else {
-        handleSession(null, false);
+      } else if (event === 'INITIAL_SESSION') {
+        setLoading(false);
       }
     });
 
@@ -89,66 +156,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  async function loadUserProfile(authSession: Session, forceReload = false) {
-    const userId = authSession.user.id;
-
-    // Cegah pemanggilan paralel / berulang untuk user yang sama
-    if (!forceReload && (loadingUserIdRef.current === userId || loadedUserIdRef.current === userId)) {
-      setLoading(false);
-      return;
-    }
-
-    loadingUserIdRef.current = userId;
-
-    try {
-      const { data: profile, error } = await supabase
-        .from('user_profiles')
-        .select('*')
-        .eq('id', userId)
-        .maybeSingle();
-
-      if (error) {
-        console.warn('Tidak dapat memuat user_profiles, menggunakan fallback sesi:', error.message);
-      }
-
-      const userData: User = profile
-        ? {
-            id: profile.id,
-            email: authSession.user.email || '',
-            full_name: profile.full_name,
-            role: profile.role as UserRole,
-            phone: profile.phone || undefined,
-            avatar_url: profile.avatar_url || undefined,
-            created_at: profile.created_at || new Date().toISOString(),
-            updated_at: profile.updated_at || new Date().toISOString(),
-          }
-        : buildFallbackUser(authSession);
-
-      loadedUserIdRef.current = userId;
-      setUser(userData);
-      setSession({
-        user: userData,
-        access_token: authSession.access_token,
-        refresh_token: authSession.refresh_token || '',
-        expires_at: authSession.expires_at || 0,
-      });
-    } catch (error) {
-      console.warn('Fallback ke metadata sesi karena error memuat profil:', error);
-      const fallbackUser = buildFallbackUser(authSession);
-      loadedUserIdRef.current = userId;
-      setUser(fallbackUser);
-      setSession({
-        user: fallbackUser,
-        access_token: authSession.access_token,
-        refresh_token: authSession.refresh_token || '',
-        expires_at: authSession.expires_at || 0,
-      });
-    } finally {
-      loadingUserIdRef.current = null;
-      setLoading(false);
-    }
-  }
-
   async function signIn(credentials: LoginCredentials) {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
@@ -157,18 +164,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
 
       if (error) {
-        await logAuthEvent(null, 'login_failed', {
+        logAuthEvent(null, 'login_failed', {
           email: credentials.email,
           error: error.message,
-        });
+        }).catch(() => {});
         throw error;
       }
 
       if (data.session) {
-        await loadUserProfile(data.session, true);
-        await logAuthEvent(data.session.user.id, 'login', {
+        // Set user & session secara sinkron seketika agar tidak pernah terlempar dari ProtectedRoute
+        applySessionImmediately(data.session);
+        // Lengkapi profil dari DB di background tanpa memblokir navigasi
+        enrichUserProfile(data.session, true);
+        logAuthEvent(data.session.user.id, 'login', {
           email: credentials.email,
-        });
+        }).catch(() => {});
       }
     } catch (error) {
       console.error('Error signing in:', error);
@@ -183,11 +193,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (error) throw error;
 
       if (userId) {
-        await logAuthEvent(userId, 'logout', {});
+        logAuthEvent(userId, 'logout', {}).catch(() => {});
       }
 
-      loadedUserIdRef.current = null;
-      loadingUserIdRef.current = null;
+      profileFetchedForRef.current = null;
+      profileFetchingRef.current = null;
       setUser(null);
       setSession(null);
     } catch (error) {

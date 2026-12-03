@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { RoleGuard } from './components/auth/RoleGuard';
@@ -67,16 +67,8 @@ function App() {
                 <OnlineTestPreview />
               </RoleGuard>
             } />
-            <Route path="/assessments/omr-scan" element={
-              <RoleGuard allowedRoles={['operator', 'admin']}>
-                <OMRScanProcessor />
-              </RoleGuard>
-            } />
-            <Route path="/assessments/omr-processor" element={
-              <RoleGuard allowedRoles={['operator', 'admin']}>
-                <OMRProcessorPage />
-              </RoleGuard>
-            } />
+            <Route path="/assessments/omr-scan" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/assessments/omr-processor" element={<Navigate to="/dashboard" replace />} />
             <Route path="/assessments/clinical-results" element={
               <RoleGuard allowedRoles={['psikiater', 'admin', 'operator']}>
                 <ClinicalResultsList />
@@ -104,16 +96,8 @@ function App() {
                 <BatchDashboard />
               </RoleGuard>
             } />
-            <Route path="/batches/:batchId/omr-processor" element={
-              <RoleGuard allowedRoles={['operator', 'admin']}>
-                <OMRProcessor />
-              </RoleGuard>
-            } />
-            <Route path="/batches/omr/:id" element={
-              <RoleGuard allowedRoles={['operator', 'admin']}>
-                <OMRProcessor />
-              </RoleGuard>
-            } />
+            <Route path="/batches/:batchId/omr-processor" element={<Navigate to="/batches" replace />} />
+            <Route path="/batches/omr/:id" element={<Navigate to="/batches" replace />} />
             
             {/* Psychiatrist Queue - Psikiater only */}
             <Route path="/psychiatrist/queue" element={
@@ -173,12 +157,8 @@ function App() {
               </RoleGuard>
             } />
             
-            {/* Tools - Operator, Admin */}
-            <Route path="/tools/ljk-generator" element={
-              <RoleGuard allowedRoles={['operator', 'admin']}>
-                <LJKGenerator />
-              </RoleGuard>
-            } />
+            {/* Redirect legacy offline LJK tool to Dashboard */}
+            <Route path="/tools/ljk-generator" element={<Navigate to="/dashboard" replace />} />
             
             {/* Settings - Admin only */}
             <Route path="/settings/norms" element={
